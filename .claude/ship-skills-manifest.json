@@ -4,7 +4,6 @@
   "sourceCommit": "3b03491e79d491104e8da28408ad4ca8fa1ff6d5",
   "skills": [
     "product-prd-builder",
-    "base-app-setup",
     "app-make-it-yours",
     "feature-planner",
     "feature-builder",
@@ -13,7 +12,6 @@
     "go-live",
     "product-hardener",
     "pilot-reviewer",
-    "start-app-setup",
     "start-week-13",
     "start-week-14",
     "start-week-15",
@@ -32,14 +30,7 @@
     "product-prd-builder/references/on-screen.md": "063cbbc9ee5526ed5990d3e6e1678db68efbf0932701d6d5a91c0fe4e704a6b5",
     "product-prd-builder/references/save-rules.md": "15d924a148532b02d79739174630a9967b6daa6d911e9d40ef114f6c9b0ee7da",
     "product-prd-builder/references/task-rules.md": "85143a2f6df63d541b24d4f8311824c6dcff6ddfad742a268e8568d883776f94",
-    "base-app-setup/SKILL.md": "cce2dee500c51ca14926f634763432bd2af71133506d7254c167f59ffb691872",
-    "base-app-setup/references/house-style.md": "75c6da6e5d226f95ac65b5836c6534b659a22270edbf59c06b3665e943038c95",
-    "base-app-setup/references/make-it-yours.md": "02b9c1e9a2e96c32130c8176d5904d2eb97910ad2eea3a00993d4c8888e11f64",
-    "base-app-setup/references/method.md": "f774787542d46215c4e47e10860b9224bd4d1cbab369da2b393ad34ef6c5e7c3",
-    "base-app-setup/references/on-screen.md": "063cbbc9ee5526ed5990d3e6e1678db68efbf0932701d6d5a91c0fe4e704a6b5",
-    "base-app-setup/references/save-rules.md": "15d924a148532b02d79739174630a9967b6daa6d911e9d40ef114f6c9b0ee7da",
-    "base-app-setup/references/task-rules.md": "85143a2f6df63d541b24d4f8311824c6dcff6ddfad742a268e8568d883776f94",
-    "app-make-it-yours/SKILL.md": "d9464612174a4307bc9208132737304ae25ea93631a01628c56ff9dd59c8f46f",
+    "app-make-it-yours/SKILL.md": "0bdef04b95b9d1f7f36e1141e1c8f897a3beb81f6ebd3fad7459e0facfdd767c",
     "app-make-it-yours/references/house-style.md": "75c6da6e5d226f95ac65b5836c6534b659a22270edbf59c06b3665e943038c95",
     "app-make-it-yours/references/make-it-yours.md": "7089926f2965827688ee2947fcf2bf1f76b9e015156619d42ec2e607ce302880",
     "app-make-it-yours/references/method.md": "d1a624d9ff5f5d5e4df8f7746f67bdc3e2ff7ab15f0614d0e0884210adf23536",
@@ -93,12 +84,6 @@
     "pilot-reviewer/references/on-screen.md": "063cbbc9ee5526ed5990d3e6e1678db68efbf0932701d6d5a91c0fe4e704a6b5",
     "pilot-reviewer/references/save-rules.md": "15d924a148532b02d79739174630a9967b6daa6d911e9d40ef114f6c9b0ee7da",
     "pilot-reviewer/references/task-rules.md": "85143a2f6df63d541b24d4f8311824c6dcff6ddfad742a268e8568d883776f94",
-    "start-app-setup/SKILL.md": "e8c573ee0aff832d043248b3d54b44e07f021865ac10c1f748a507d80d766ba0",
-    "start-app-setup/references/lab-rules.md": "233579ac02b09e706c506210fb0589835fa8d0d65883d0fb955890e491939cc6",
-    "start-app-setup/references/save-rules.md": "15d924a148532b02d79739174630a9967b6daa6d911e9d40ef114f6c9b0ee7da",
-    "start-app-setup/references/scenario/README.md": "6f167c1e5118e6f7dddfdc77749e5b021a263fd1cffc7a183d1a71d5770f83b3",
-    "start-app-setup/references/scenario/practice-app-setup.md": "16d9d1ebcfc3d790cd20bc51138c57702ac8e2819231069ed0eb16ad74542b36",
-    "start-app-setup/references/task-rules.md": "58cbce8820a43f42e31b13c6791a764a7e4ce2bfc433c3d8750a8688ce23e3f3",
     "start-week-13/SKILL.md": "71d1de8bcec9a0a2030dea1ea11cb3e7cee66581b5065e89d212c2284c766d5d",
     "start-week-13/references/lab-rules.md": "233579ac02b09e706c506210fb0589835fa8d0d65883d0fb955890e491939cc6",
     "start-week-13/references/save-rules.md": "15d924a148532b02d79739174630a9967b6daa6d911e9d40ef114f6c9b0ee7da",
@@ -153,5 +138,6 @@
     "start-week-21/references/scenario/README.md": "94509508ffcbb52354d145c3059775664773d513b21f35d44fdeb2c1b4b78775",
     "start-week-21/references/scenario/practice-pilot.md": "8404631807833866c8a06e1352872eb7b911f84054b7ec90885af78db05c324a",
     "start-week-21/references/task-rules.md": "58cbce8820a43f42e31b13c6791a764a7e4ce2bfc433c3d8750a8688ce23e3f3"
-  }
+  },
+  "templateEdits": ["app-make-it-yours/SKILL.md"]
 }
