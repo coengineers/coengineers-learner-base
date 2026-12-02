@@ -12,9 +12,9 @@ import shutil
 import subprocess
 import tempfile
 
-TASKS = ["product-prd-builder", "base-app-setup", "app-make-it-yours", "feature-planner", "feature-builder",
+TASKS = ["product-prd-builder", "app-make-it-yours", "feature-planner", "feature-builder",
          "feature-checker", "uat-builder", "go-live", "product-hardener", "pilot-reviewer"]
-SKILLS = TASKS + ["start-app-setup"] + [f"start-week-{week}" for week in range(13, 22)]
+SKILLS = TASKS + [f"start-week-{week}" for week in range(13, 22)]
 
 
 def changed_since_vendored(output: Path, receipt: Path):
@@ -45,8 +45,11 @@ def check(destination: Path):
     if drift:
         raise ValueError(f"{len(drift)} vendored skill file(s) differ from the manifest (edited, added or missing): "
                          + ", ".join(drift[:10]) + ". Skills are changed only by running this script against the plugin.")
+    source = f"plugin {manifest['version']} at {manifest['sourceCommit']}"
+    if edits := manifest.get("templateEdits"):
+        source += f" with {len(edits)} template edit(s)"
     print(f"Vendored Ship skills match the manifest: {len(SKILLS)} skills / {len(manifest['files'])} files, "
-          f"plugin {manifest['version']} at {manifest['sourceCommit']}.")
+          f"{source}.")
 
 
 def vendor(source: Path, destination: Path, replace: bool = False):
