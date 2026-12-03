@@ -10,7 +10,7 @@ import { pnpmCommand } from "./local-tools.mjs";
 import {
   hostedSettings,
   httpsAddress,
-  readMembers,
+  readMember,
 } from "./hosted-settings.mjs";
 
 const usage =
@@ -169,7 +169,7 @@ async function captureScreens(address, stepsPath, out, member) {
   }
   const reviewer =
     target !== "production" && signedInSteps
-      ? readMembers(target)[member ?? "a"]
+      ? readMember(target, member ?? "a")
       : null;
 
   const browser = await openChromium();

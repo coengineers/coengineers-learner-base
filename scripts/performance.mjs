@@ -92,9 +92,9 @@ async function localSpeed(seconds) {
               signal: AbortSignal.timeout(10000),
             },
           );
+          await response.arrayBuffer();
           if (!response.ok) errors++;
           statuses[response.status] = (statuses[response.status] ?? 0) + 1;
-          await response.arrayBuffer();
         } catch {
           errors++;
         } finally {
@@ -125,7 +125,7 @@ async function localSpeed(seconds) {
       errors,
       statuses,
       dropped,
-      p95Ms: latencies[Math.floor(latencies.length * 0.95)],
+      p95Ms: latencies[Math.ceil(latencies.length * 0.95) - 1],
       elapsedSeconds: (Date.now() - started) / 1000,
     };
     receipt.passed =

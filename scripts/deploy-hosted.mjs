@@ -508,9 +508,9 @@ async function paymentSettings({
   };
 }
 
-function remember(versions, version, note, address) {
+function remember(versions, version, note) {
   if (version && versions.at(-1)?.id !== version.id)
-    versions.push({ ...version, note, address });
+    versions.push({ ...version, note });
 }
 
 async function change(args) {
@@ -613,17 +613,17 @@ async function change(args) {
       throw new StepError(
         "Cloudflare did not report the requested version as live.",
       );
-    if (entry.domain && previous.address !== address)
+    if (entry.domain)
       uploadWorkerSettings(target, name, { APP_ORIGIN: address });
     await checkAddress(address);
     entry.versions.length = previousIndex + 1;
-    if (entry.domain && previous.address !== address)
-      remember(
-        entry.versions,
-        liveVersion(target, name),
-        "Restored with the current address",
-        address,
-      );
+    if (entry.domain) {
+      entry.versions[previousIndex] = {
+        ...previous,
+        id: liveVersion(target, name).id,
+        note: "Restored with the current address",
+      };
+    }
     save();
     console.log(
       "Put back the version from " +
@@ -642,7 +642,7 @@ async function change(args) {
     if (other.address && httpsAddress(other.address) === next)
       throw new StepError("Choose a different address from staging.");
     const current = liveVersion(target, name);
-    remember(entry.versions, current, "Before the address change", address);
+    remember(entry.versions, current, "Before the address change");
     save();
     await workerSource(target, name, args.domain, entry.domain);
     requireTool(
@@ -664,7 +664,7 @@ async function change(args) {
     }
     await checkAddress(next);
     Object.assign(entry, { domain: args.domain, address: next });
-    remember(entry.versions, liveVersion(target, name), "Custom domain", next);
+    remember(entry.versions, liveVersion(target, name), "Custom domain");
     save();
     console.log("Your live app is running: " + next);
     return;
@@ -676,7 +676,7 @@ async function change(args) {
     "The app did not build. Run the source checks before trying again.",
   );
   const current = liveVersion(target, name, entry.versions.length === 0);
-  remember(entry.versions, current, "Before the next update", address);
+  remember(entry.versions, current, "Before the next update");
   Object.assign(entry, { workerName: name, address });
   save();
   const { publishable, secret } = await projectKeys(
@@ -701,7 +701,7 @@ async function change(args) {
   });
   if (target === "production") rmSync(liveKeyFile, { force: true });
   await checkAddress(address);
-  remember(entry.versions, liveVersion(target, name), "App update", address);
+  remember(entry.versions, liveVersion(target, name), "App update");
   save();
   console.log("Your " + label + " app is running: " + address);
 }

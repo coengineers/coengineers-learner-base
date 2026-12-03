@@ -31,24 +31,20 @@ export function stagingAddress() {
   return httpsAddress(hostedSettings().staging?.address);
 }
 
-export function readMembers(target) {
+export function readMember(target, which) {
   const read = (file) => JSON.parse(readFileSync(".local/" + file, "utf8"));
   try {
-    const { a, b } =
+    const member =
       target === "staging"
-        ? read("hosted-staging-members.json")
-        : { a: read("reviewer.json"), b: read("member-b.json") };
+        ? read("hosted-staging-members.json")[which]
+        : read(which === "a" ? "reviewer.json" : "member-b.json");
     if (
-      [a, b].some(
-        (member) =>
-          !member?.email?.endsWith?.("@example.test") ||
-          typeof member.password !== "string" ||
-          member.password.length < 12,
-      ) ||
-      a.email === b.email
+      !member?.email?.endsWith?.("@example.test") ||
+      typeof member.password !== "string" ||
+      member.password.length < 12
     )
       throw Error();
-    return { a, b };
+    return member;
   } catch {
     throw Error(
       target === "staging"
@@ -56,4 +52,11 @@ export function readMembers(target) {
         : "Start the app to prepare both local members.",
     );
   }
+}
+
+export function readMembers(target) {
+  const a = readMember(target, "a");
+  const b = readMember(target, "b");
+  if (a.email === b.email) throw Error("Use two separate practice accounts.");
+  return { a, b };
 }

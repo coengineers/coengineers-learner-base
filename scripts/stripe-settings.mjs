@@ -26,7 +26,7 @@ export function readPayment() {
     !payment.name.trim() ||
     payment.name.length > 200 ||
     !Number.isSafeInteger(payment.amount) ||
-    payment.amount < 1 ||
+    payment.amount < 0 ||
     payment.amount > 99_999_999 ||
     !/^[a-z]{3}$/.test(payment.currency) ||
     !["month", "year", null].includes(payment.interval)
@@ -35,7 +35,7 @@ export function readPayment() {
       "Check the name, amount, currency and payment interval in payments.json.",
     );
   const zeroDecimal =
-    /^(bif|clp|djf|gnf|jpy|kmf|krw|mga|pyg|rwf|ugx|vnd|vuv|xaf|xof|xpf)$/.test(
+    /^(bif|clp|djf|gnf|jpy|kmf|krw|mga|pyg|rwf|vnd|vuv|xaf|xof|xpf)$/.test(
       payment.currency,
     );
   const label = new Intl.NumberFormat("en-GB", {

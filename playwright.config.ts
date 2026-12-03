@@ -1,16 +1,11 @@
 import { defineConfig, devices } from "@playwright/test";
-import { readFileSync } from "node:fs";
+import { stagingAddress } from "./scripts/hosted-settings.mjs";
 const target = process.env.APP_TARGET ?? "local";
 const staging = target === "staging";
 const journeys = process.env.APP_JOURNEYS === "1";
 if (!staging && target !== "local")
   throw Error("Choose local or staging for journey tests.");
-const baseURL = staging
-  ? JSON.parse(readFileSync("hosted.json", "utf8")).staging?.address
-  : "http://127.0.0.1:4310";
-if (staging && (!baseURL || !/^https:\/\/[a-z0-9.-]+\/?$/i.test(baseURL))) {
-  throw Error("Set the staging HTTPS address in hosted.json.");
-}
+const baseURL = staging ? stagingAddress() : "http://127.0.0.1:4310";
 export default defineConfig({
   testDir: "./tests/e2e",
   globalSetup: staging || journeys ? undefined : "./tests/e2e/setup.ts",

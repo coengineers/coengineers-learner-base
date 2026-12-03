@@ -7,6 +7,19 @@ import {
   stagingAddress,
 } from "./hosted-settings.mjs";
 
+function publicKey(value) {
+  if (typeof value !== "string") return false;
+  if (value.startsWith("sb_publishable_")) return true;
+  try {
+    return (
+      JSON.parse(Buffer.from(value.split(".")[1], "base64url").toString())
+        .role === "anon"
+    );
+  } catch {
+    return false;
+  }
+}
+
 async function check(target) {
   const base =
     target === "staging" ? stagingAddress() : "http://127.0.0.1:4310";
@@ -24,7 +37,7 @@ async function check(target) {
     if (
       !/^[a-z0-9]{20}$/.test(ref) ||
       url !== "https://" + ref + ".supabase.co" ||
-      /^(?:sb_secret_|service_role)/.test(publishableKey)
+      !publicKey(publishableKey)
     ) {
       return "The app did not give a public sign-in setting for the staging database.";
     }
@@ -56,7 +69,11 @@ async function check(target) {
     return "Could not sign in as two separate members.";
   const profile = "/api/trpc/profile";
   for (const actor of [a, b]) {
-    const response = await request(profile, { headers: actor.headers });
+    const path =
+      actor === b
+        ? profile + "?input=" + encodeURIComponent(JSON.stringify({ id: a.id }))
+        : profile;
+    const response = await request(path, { headers: actor.headers });
     if (!response.ok) return "Could not check the member profiles.";
     if ((await response.json()).result?.data?.id !== actor.id)
       return "The app returned a profile for the wrong member.";

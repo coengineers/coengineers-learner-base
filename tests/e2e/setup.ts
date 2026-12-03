@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { readFile } from "node:fs/promises";
+import { memberA } from "./members";
 import { createClient } from "@supabase/supabase-js";
 export default async function setup() {
   const status = JSON.parse(
@@ -10,7 +10,7 @@ export default async function setup() {
   );
   if (new URL(status.API_URL).hostname !== "127.0.0.1")
     throw Error("Tests require local Supabase.");
-  const fixture = JSON.parse(await readFile(".local/reviewer.json", "utf8"));
+  const fixture = memberA();
   const client = createClient(status.API_URL, status.ANON_KEY, {
     auth: { persistSession: false, autoRefreshToken: false },
   });

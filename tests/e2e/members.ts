@@ -1,18 +1,10 @@
-import { readFileSync } from "node:fs";
+import { readMember } from "../../scripts/hosted-settings.mjs";
 
-type Member = { email: string; password: string };
-
-function member(which: "a" | "b"): Member {
+function member(which: "a" | "b") {
   const target = process.env.APP_TARGET ?? "local";
-  if (target === "staging") {
-    return JSON.parse(
-      readFileSync(".local/hosted-staging-members.json", "utf8"),
-    )[which];
-  }
-  if (target !== "local")
+  if (target !== "local" && target !== "staging")
     throw Error("Choose local or staging for journey tests.");
-  const name = which === "a" ? "reviewer" : "member-b";
-  return JSON.parse(readFileSync(".local/" + name + ".json", "utf8"));
+  return readMember(target, which);
 }
 
 export const memberA = () => member("a");
