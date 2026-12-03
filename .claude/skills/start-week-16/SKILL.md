@@ -9,7 +9,7 @@ metadata:
   author: "CoEngineers"
 ---
 
-# Week 16: Epic 3, next journey
+# Week 16: Epic 3: next journey
 
 **Write nothing to the founder while you read or save.** One reply when the reads, or the save, are done. During a long build, a short plain progress line now and then is fine, never naming a command, branch or tool.
 

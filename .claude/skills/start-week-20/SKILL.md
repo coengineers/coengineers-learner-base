@@ -9,7 +9,7 @@ metadata:
   author: "CoEngineers"
 ---
 
-# Week 20: Epic 7, harden the app
+# Week 20: Epic 7: harden the app
 
 **Write nothing to the founder while you read or save.** One reply when the reads, or the save, are done. During a long build, a short plain progress line now and then is fine, never naming a command, branch or tool.
 

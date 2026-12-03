@@ -8,7 +8,7 @@
 
 ## 1. Open
 
-"Hi <first name>. This week we're writing the plan for your app. A PRD, or product requirements document, says who your app is for, what it does and the eight epics, each one big piece of the app built in one week from Week 14. You'll finish with a walkthrough page and prd.md in your vault. What is the one thing a member must be able to do?"
+"Hi <first name>. This week we're writing the plan for your app. A PRD, or product requirements document, says who your app is for, what it does and the eight epics, one big piece a week, to build it. You'll finish with a walkthrough page and prd.md in your vault. What is the one thing a member must be able to do?"
 
 ## 2. Agree
 

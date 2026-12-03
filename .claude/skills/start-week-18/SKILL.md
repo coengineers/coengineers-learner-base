@@ -9,7 +9,7 @@ metadata:
   author: "CoEngineers"
 ---
 
-# Week 18: Epic 5, test every feature
+# Week 18: Epic 5: test every feature
 
 **Write nothing to the founder while you read or save.** One reply when the reads, or the save, are done. During a long build, a short plain progress line now and then is fine, never naming a command, branch or tool.
 
@@ -116,7 +116,7 @@ Good means: every feature in `prd.md` has a row; every result ran this week.
 
 ## 5. Build Now
 
-Only if the done test passed and both saves read back right. If its tools are here and the task was found: "Would you like me to save the test results page on your Week 18 task in Build Now and mark it done?" By `build-now.md`, output title "My test results". Tools not here: "If you use Build Now, mark Epic 5: test every feature done there and paste this link on it: <page link>."
+Only if the done test passed and both saves read back right. If its tools are here and the task was found: "Would you like me to save the screenshots page on your Week 18 task in Build Now and mark it done?" By `build-now.md`, output title "My test results". Tools not here: "If you use Build Now, mark Epic 5: test every feature done there and paste this link on it: <page link>."
 
 ## Close
 

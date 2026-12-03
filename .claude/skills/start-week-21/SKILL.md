@@ -9,7 +9,7 @@ metadata:
   author: "CoEngineers"
 ---
 
-# Week 21: Epic 8, go live
+# Week 21: Epic 8: go live
 
 **Write nothing to the founder while you read or save.** One reply when the reads, or the save, are done. During a long build, a short plain progress line now and then is fine, never naming a command, branch or tool.
 
