@@ -33,8 +33,9 @@ The founder does not type commands or read code. You run every command and say w
 1. **The vault.** Its address is in the app's `docs/vault.txt`. Not there: first ask only "Please paste your vault's address from GitHub, so I can read your plan.", wait, then read; the address goes in `docs/vault.txt` in this week's app save. Read from main with the GitHub connector if its tools are here, otherwise with `gh` as `code-save.md` says: `prd.md` (Epic 8), `what-i-learnt-epic-7.md`, `staging.md` (What runs where, How a change gets to staging), `hardening.md` (Security checks, Still to watch), `offer-facts.md` (Price and terms), `design.md`, `README.md` (My app).
 2. **The app.** `docs/epics/epic-7/`, `docs/DEVELOPING.md` (Going live), `docs/RECOVERY.md` (How to go back), `hosted.json`, `payments.json`.
 3. **Docker.** `docker info`. Not running: open with "Open Docker Desktop, then tell me." and wait.
-4. **Start the app** so it keeps running after your reply: `mkdir -p .local && nohup node scripts/start-local.mjs > .local/start.log 2>&1 &`. Wait until `.local/start.log` says "Your app is running".
+4. **Start the app** so it keeps running after your reply: `mkdir -p .local && nohup node scripts/start-local.mjs > .local/start.log 2>&1 &`. Wait until `.local/start.log` says "Your app is running"; an error line in the log, or nothing after five minutes: follow "When something fails".
 5. **Build Now**, only if its tools are here: find the Week 21 task by `build-now.md`.
+6. **Week 20 first.** `hardening.md` has a member-data item under "Still to watch", or there is no `hardening.md`: your first reply is only "Hi <first name>. Your app still has a gap between members from Week 20, so it can't go live yet. Week 20 is still open." and nothing else this session.
 
 ## 1. Session
 
@@ -44,12 +45,10 @@ No domain: "You can buy one in Cloudflare, under **Domain Registration**, as the
 
 ## 2. Questions and goal
 
-**Week 20 first.** `hardening.md` has a member-data item under "Still to watch", or no `hardening.md`: stop here. "Your app still has a gap between members from Week 20, so it can't go live yet. Week 20 is still open." Nothing else this session.
-
 Start a new branch from the latest main, as `code-save.md` says. Up to two rounds, up to three questions a round, each with your proposal:
 
 - The domain: the one they named.
-- The live price: from Price and terms in `offer-facts.md` (as in `payments.json`).
+- The live price: from Price and terms in `offer-facts.md`. If it differs from `payments.json`, the agreed price goes into `payments.json` as part of this week's app change.
 - Who joins first to check it: "You, with your own email address."
 
 Write the questions and answers to `docs/epics/epic-8/questions.md`. Then write `docs/epics/epic-8/goal.md`, up to ten lines, and show it:
@@ -70,7 +69,7 @@ My app is live at my own address, a new member can join and use it, and producti
 
 **How every live change goes.** Every hosted step is `node scripts/deploy-hosted.mjs <step> --target production`. Run a changing step first without `--yes`: it prints what it would do and changes nothing. Say that in one plain line: "I'm about to <change> on your live app. Shall I?" Wait. Only that change's yes counts; the goal's yes does not. On yes, run the same step with `--yes`. A no: stop the live steps and ask what to change. A retry is a new change and needs a new yes.
 
-1. **Checks first.** `pnpm verify:source` (record the package audit, do not chase it) and `node scripts/journeys.mjs --target staging`. Anything failing is fixed and on staging before anything goes live.
+1. **Checks first.** `pnpm verify:source` (record the package audit, do not chase it) and `node scripts/journeys.mjs --target staging`. A journey failing on staging: nothing goes live. Fix it on your computer, put it on staging as Week 20 does (`--target staging`, its own yes) and run the journeys again; still failing, "Week 21 is still open."
 2. **The live Stripe key.** "In Stripe, turn on live payments: it asks for your business and bank details. Tell me when it's done." Then `node scripts/deploy-hosted.mjs key-file --target production --name stripe`: "I've opened a file. Paste your live secret key after the equals sign, save and close the file, then tell me." Never read it out. A key pasted in the chat: "Please delete that from this chat. I'll open the file for it." and never use it.
 3. **Ready?** `node scripts/deploy-hosted.mjs check --target production`. Cloudflare or the Supabase token missing: sign in as in Week 19. No live key, or Stripe not yet turned on for live payments: stop before any live change. Say what is left in one line, then "Week 21 is still open."
 4. **The plan.** `node scripts/deploy-hosted.mjs plan --target production`. Say in up to four plain lines what will go live.
@@ -78,9 +77,9 @@ My app is live at my own address, a new member can join and use it, and producti
    - `create`: the live app's own hosted Supabase project, in London, apart from staging. Already recorded in `hosted.json`: say so and skip it.
    - `database`: a backup of the live data first, then the app's database changes, on the live project only.
    - `deploy`: the live app, with live payments. It sends the keys to Cloudflare's settings and deletes the key file. It ends "Your live app is running: <address>".
-   - `domain --domain <domain>`: the live app at the founder's own domain, with sign-in set to it.
-6. **The join.** "Open <your address> signed out, join as a new member and use the app. Tell me how it went." Any real payment is the founder's own, made by them; or they stop at the payment step and say so. Ask whether the sign-up email arrived.
-7. **The way back.** A live change that breaks the join: "Shall I put back the version that worked?" On yes, `back --yes`, check the address answers, ask them to try the join again, and say which version is running. Write the version to go back to in `production.md` either way.
+   - `domain --domain <domain>`: the live app at the founder's own domain (it must be in the same Cloudflare account), with sign-in and payments moved to it. It needs the live key again: open the key file as in step 2 first.
+6. **The join.** "Open <your address> signed out, join as a new member and use the app. Tell me how it went." Any real payment is the founder's own, made by them; or they stop at the payment step and say so. Ask whether the sign-up email arrived. Supabase's own email sender reaches only you and your Supabase team, so real members need an email sender set up before you invite anyone: say so in one line and write it in `production.md` under Checks on the live app as still to do.
+7. **The way back.** Write in `production.md` the version whose join passed. A live change that breaks the join and there is an earlier version whose join passed: "Shall I put back the version that worked?" On yes, `back --yes`, check the address answers, ask them to try the join again, and say which version is running (the script names it). No version has passed the join yet: say so; the way back is not proven, and the week stays open until a join passes.
 
 **Screenshots.** Write `docs/epics/epic-8/steps.json` (shape: `docs/epics/example/steps.json`) with the signed-out steps only, each with `"signedOut": true`: the first page at the founder's address, Create an account with the form empty. Run `node scripts/screens.mjs --url <your address> --steps docs/epics/epic-8/steps.json --out docs/epics/epic-8/screens/`. For the steps after joining: "Please take a screenshot of the app after you joined, and of the payment step if you reached it, with no card or personal details showing, and drop them in docs/epics/epic-8/screens/. Then tell me." Look at each picture; anything with an email address, a card number or a name: ask for it again. Name them `01-<step>.png` and so on, in order, and write `screens.json` in that folder yourself (`file`, `name`, `caption` for each).
 
@@ -130,7 +129,7 @@ Good means: the join ran this week at the founder's own address; the way back na
 
 Only if the done test passed and both saves read back right. If its tools are here and the task was found: "Would you like me to save the screenshots page on your Week 21 task in Build Now and mark it done?" By `build-now.md`, output title "My app, live". Tools not here: "If you use Build Now, mark Epic 8: go live done there and paste this link on it: <page link>."
 
-Then, in one line: "Claude's Supabase token is still in your app folder, so I can make changes with you later. Shall I delete it? You can make a new one any time." On yes: `node scripts/deploy-hosted.mjs forget --target production`.
+Then, in one line: "Your Supabase token is still in a private file in your app folder, so I can make changes with you later. Shall I delete the file? You can make a new token any time, and remove this one in Supabase's Access Tokens page." On yes: `node scripts/deploy-hosted.mjs forget --target production`, then check the file is gone.
 
 ## Close
 

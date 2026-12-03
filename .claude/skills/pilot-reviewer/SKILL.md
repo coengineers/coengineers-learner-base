@@ -1,6 +1,6 @@
 ---
 name: pilot-reviewer
-description: "The paid pilot is no longer part of the course. Redirects to Week 21, going live."
+description: "Retired. Points to the Week 21 lab, going live, in Claude Code."
 license: Proprietary. CoEngineers apprenticeship use only.
 metadata:
   version: "4.0.0"
@@ -11,4 +11,4 @@ metadata:
 
 Reply with exactly this and stop:
 
-"The paid pilot is no longer part of the course. Week 21 is going live: open your app folder in Claude Code and type `start week 21`."
+"Week 21 is going live: open your app folder in Claude Code and type `start week 21`."

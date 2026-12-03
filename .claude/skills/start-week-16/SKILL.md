@@ -33,7 +33,7 @@ The founder does not type commands or read code. You run every command and say w
 1. **The vault.** Its address is in the app's `docs/vault.txt`. If it is missing, ask once: "Please paste your vault's address from GitHub, so I can read your plan." Wait for the answer; the address goes in `docs/vault.txt` in this week's app save. Read from main with the GitHub connector if its tools are here, otherwise with `gh` as `code-save.md` says: `prd.md` (Epic 3), `what-i-learnt-epic-2.md` (What we built, What broke and how we fixed it), `design.md` and `README.md` (My app).
 2. **The app.** `docs/epics/epic-2/goal.md`, `tests/e2e/journeys/` if it is there, `apps/web/src/brand.ts`, `docs/EXTENDING.md`.
 3. **Docker.** Run `docker info`. If it is not running: "Open Docker Desktop, then tell me." Wait until it is running.
-4. **Start the app** so it keeps running after your reply: `mkdir -p .local && nohup node scripts/start-local.mjs > .local/start.log 2>&1 &`. Wait until `.local/start.log` says "Your app is running".
+4. **Start the app** so it keeps running after your reply: `mkdir -p .local && nohup node scripts/start-local.mjs > .local/start.log 2>&1 &`. Wait until `.local/start.log` says "Your app is running"; an error line in the log, or nothing after five minutes: follow "When something fails".
 5. **Build Now**, only if its tools are here: find the Week 16 task by `build-now.md`.
 
 ## 1. Session

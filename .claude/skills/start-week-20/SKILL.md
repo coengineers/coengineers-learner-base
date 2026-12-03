@@ -33,7 +33,7 @@ The founder does not type commands or read code. You run every command and say w
 1. **The vault.** Its address is in the app's `docs/vault.txt`. Not there: first ask only "Please paste your vault's address from GitHub, so I can read your plan.", wait, then read; the address goes in `docs/vault.txt` in this week's app save. Read from main with the GitHub connector if its tools are here, otherwise with `gh` as `code-save.md` says: `prd.md` (Epic 7), `what-i-learnt-epic-6.md`, `testing.md` (Results, Still open), `staging.md` (The staging address, How a change gets to staging), `design.md`, `README.md` (My app).
 2. **The app.** `docs/epics/epic-6/`, `hosted.json`, `tests/e2e/journeys/`.
 3. **Docker.** `docker info`. Not running: open with "Open Docker Desktop, then tell me." and wait.
-4. **Start the app** so it keeps running after your reply: `mkdir -p .local && nohup node scripts/start-local.mjs > .local/start.log 2>&1 &`. Wait until `.local/start.log` says "Your app is running".
+4. **Start the app** so it keeps running after your reply: `mkdir -p .local && nohup node scripts/start-local.mjs > .local/start.log 2>&1 &`. Wait until `.local/start.log` says "Your app is running"; an error line in the log, or nothing after five minutes: follow "When something fails".
 5. **Build Now**, only if its tools are here: find the Week 20 task by `build-now.md`.
 
 ## 1. Session
@@ -65,7 +65,7 @@ The check that members are kept apart and the speed check both pass, the fixes a
 
 1. **Fix, worst first,** on that branch, small and following `docs/EXTENDING.md`. Each fix that closes a gap between members gets a test in `tests/e2e/journeys/` that fails without it.
 2. **Check again on your computer.** Restart with `node scripts/start-local.mjs --stop`, then start it again as in Reads step 4, so it keeps running after your reply, and wait for "Your app is running" in `.local/start.log`. Then `node scripts/member-check.mjs`, `node scripts/performance.mjs --seconds 60`, `node scripts/journeys.mjs`, and `pnpm verify:source` (record the package audit, do not chase it). Write each result and its date as you go.
-3. **Staging.** `node scripts/deploy-hosted.mjs check --target staging` should end "Ready for staging." (Cloudflare signed out: `login`, and "Sign in and press **Allow**, then tell me." The Supabase token missing: the token file, as in Week 19.) Then, one yes each: `database` if a fix changed the database, then `deploy`. It ends "Your staging app is running: <address>".
+3. **Staging**, only when the member check and every journey test that keeps two members apart pass on your computer; a gap between members that is still open stops the week here. `node scripts/deploy-hosted.mjs check --target staging` should end "Ready for staging." (Cloudflare signed out: `login`, and "Sign in and press **Allow**, then tell me." The Supabase token missing: the token file, as in Week 19.) Then, one yes each: `database` if a fix changed the database, then `deploy`. It ends "Your staging app is running: <address>".
 4. **Check again on staging.** `node scripts/member-check.mjs --target staging`, `node scripts/performance.mjs --target staging`, `node scripts/journeys.mjs --target staging`. Each fix needs its own staging result. Then: "Open <staging address> and try <fixed journey>. Tell me how it went."
 5. A staging change that broke a journey that passed before, and one fix did not work: "Shall I put back the version that worked?" On yes, `back --yes`, check again and say which version is running.
 
