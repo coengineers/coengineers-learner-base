@@ -28,10 +28,10 @@ The founder does not type commands or read code. You run every command and say w
 
 ## Reads, before your first reply
 
-1. **The vault.** Its address is in the app's `docs/vault.txt`. Not there: first ask only "Please paste your vault's address from GitHub, so I can read your plan.", wait, then read. Read with the GitHub connector's tools if they are here, otherwise with `gh` as `code-save.md` says: `prd.md` (epic 2), `what-i-learnt-epic-1.md`, `design.md`, `README.md`.
+1. **The vault.** Its address is in the app's `docs/vault.txt`. Not there: first ask only "Please paste your vault's address from GitHub, so I can read your plan.", wait, then read, and write the address to `docs/vault.txt`. Read with the GitHub connector's tools if they are here, otherwise with `gh` as `code-save.md` says: `prd.md` (epic 2), `what-i-learnt-epic-1.md`, `design.md`, `README.md`.
 2. **The app.** `docs/epics/epic-1/` if it is there, `apps/web/src/brand.ts`, `docs/EXTENDING.md`.
 3. **Docker.** `docker info`. Not running: open with "Open Docker Desktop, then tell me." and wait.
-4. **Start the app** in the background: `node scripts/start-local.mjs`, to check it starts. It should print "Your app is running".
+4. **Start the app** so it keeps running after your reply: `mkdir -p .local && nohup node scripts/start-local.mjs > .local/start.log 2>&1 &`. Wait until `.local/start.log` says "Your app is running".
 5. **Build Now**, only if its tools are here: find the Week 15 task by `build-now.md`.
 
 ## 1. Session
@@ -59,7 +59,7 @@ Then write `docs/epics/epic-2/goal.md`, up to ten lines, and show it:
 1. Build in small steps on that branch, following `docs/EXTENDING.md`, in the founder's brand.
 2. Anything a member saves is theirs. A new table gets row level security, so a member sees only their own rows, and a test in `tests/e2e/security.spec.ts` that a second member cannot read them.
 3. Run the app's checks: `pnpm verify:source` (code style, types, unit tests, build, secret scan, package audit). Fix what this week's work broke and run them again once. The package audit may report problems in packages the base app came with: record them, do not chase them. If the journey keeps member data, also run `pnpm exec playwright test tests/e2e/security.spec.ts --project=desktop`.
-4. Restart the app with the new build: `node scripts/start-local.mjs --stop`, then `node scripts/start-local.mjs` in the background. It applies new database changes. Wait for "Your app is running". Then: "It's running. Open http://127.0.0.1:4310 and try this: <done test>. Tell me how it went." First time on this app: "Choose **Create an account**, with an address ending in @example.test and a password of 12 or more characters."
+4. Restart the app with the new build: `node scripts/start-local.mjs --stop`, then start it again as in Reads step 4, so it keeps running after your reply. It applies new database changes. Wait for "Your app is running" in `.local/start.log`. Then: "It's running. Open http://127.0.0.1:4310 and try this: <done test>. Tell me how it went." First time on this app: "Choose **Create an account**, with an address ending in @example.test and a password of 12 or more characters."
 5. Fix what they find and ask again, once. Still failing: the result is "Not passed yet".
 6. **Screenshots.** Write `docs/epics/epic-2/steps.json`, three to six steps of the journey (shape: `docs/epics/example/steps.json`). Run `node scripts/screens.mjs --url http://127.0.0.1:4310 --steps docs/epics/epic-2/steps.json --out docs/epics/epic-2/screens/`. Choose steps whose screens show no email address or person's name. Check it ends "Saved X of X screenshots" and look at each picture. It fails: "Please take a screenshot of each step and drop them in docs/epics/epic-2/screens/, then tell me." Then name them `01-<step>.png` and so on, in journey order, and write `screens.json` in that folder yourself (`file`, `name`, `caption` for each).
 7. **The page.** Write `docs/epics/epic-2/page.json` and run `node scripts/screens.mjs --page docs/epics/epic-2/page.json --out docs/week-15.html`. If you have a tool that publishes a Claude artifact, publish `docs/week-15.html` with it: that is the page link. If not, or it fails, open the file for the founder; the page link is `docs/week-15.html` on GitHub after the save.

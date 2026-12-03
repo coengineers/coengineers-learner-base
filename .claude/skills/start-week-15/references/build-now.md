@@ -24,9 +24,9 @@ On yes:
 
 1. `set_output` with `taskId`, `title` (the artifact's name) and `url` (the link). If it fails, skip step 2.
 2. `complete_task` with `taskId` and `result`, one line: "<Artifact> made. Link: <link>. Saved in my vault: <vault file link>."
-3. `get_task` with `taskId`. Read the output link and whether it is done.
+3. `get_task` with `taskId`, always, even when `complete_task` returned the task. Read the output link and whether it is done.
 
-Say only what that read shows:
+Say only what that `get_task` read shows:
 
 - Link on the task and done: "The link is on your Week N task and it is marked done."
 - Link on the task, not done: "The link is on your Week N task. Build Now would not let me mark it done: press **Mark done** on the task."

@@ -1,7 +1,7 @@
 {
   "plugin": "coengineers",
   "version": "0.17.0",
-  "sourceCommit": "45cd8a6f855d204ac5cb92ffcd290dd195eec31a",
+  "sourceCommit": "3cc08d9436aca68179963388ef51fa4793fb97cd",
   "skills": [
     "product-prd-builder",
     "app-make-it-yours",
@@ -201,11 +201,11 @@
     "start-week-14/references/setup-method.md": "31e67cc9c0b8ea892155af80df19fb3f61528a71b6aff51875a9ea57c4069509",
     "start-week-14/references/task-rules.md": "105a0ec9324b2822b42f23a0745e94c16d4dd46b9676212f603bd1b31db68e4c",
     "start-week-14/scripts/source_fingerprint.py": "ca933be897df7b3b7cf6635dc49e9559e41de62e15fb1f1a0818f194f468569b",
-    "start-week-15/SKILL.md": "b66ce351582e79716b4664a2208c238f42a8106b85fce6a793c4fcc0274aecbd",
-    "start-week-15/references/build-now.md": "cee2f09981397dc5b41b03d48c261143e9f2295b65a5c82773351a9dbc15e2d6",
+    "start-week-15/SKILL.md": "05f756fe323398259103535c49b62922b1f46b1f17ed0827a02d09d498bb3d9d",
+    "start-week-15/references/build-now.md": "3a31951e0cd8a725cc826b7ccdf0f273b33f8ff8a6093fa94b21eb3c608dbd3b",
     "start-week-15/references/code-save.md": "671c290a8e1897e0ecef62be19ac185f2ae6c445ed61b8b2aa8e815bcb153f50",
-    "start-week-15/references/session-rules.md": "549689e264b50dba8a03800c2fa7e572286baa1f66a57a518a4da748003cb472",
-    "start-week-15/references/vault-save.md": "6718e8a931381d9e4a98abe31d6e69a11299dd697ef025ed4e49c939c09ba083",
+    "start-week-15/references/session-rules.md": "b7762be48fe2ab79f0f0c29c65d2c8f9d401abf1371abf0359281b70d5a16f22",
+    "start-week-15/references/vault-save.md": "e3bbfec626113f4596d45af05b4585e52b4e46831344a9b3ebcb1e4d1fb207fb",
     "start-week-16/SKILL.md": "cd7b6b72de1d4cb9992e59554150f7d48bd4c502e350c51d674f7b3d77a4b03e",
     "start-week-16/references/app-handover.md": "5770e2e9c3ff76a9304fbd6daaf531e9f045f1c8215fe3e9816fbba3ec82b274",
     "start-week-16/references/feature-method.md": "2bf971568b47abea8652b61b42159972062bdfad11d9fa85e35f3195ff2e8e78",
@@ -278,8 +278,8 @@
     "start-week-21/references/task-rules.md": "4c7e073f9957a3cb32f064b2eaba38c36a836bc6e3372b3236722cc59286013c",
     "start-week-21/scripts/source_fingerprint.py": "ca933be897df7b3b7cf6635dc49e9559e41de62e15fb1f1a0818f194f468569b",
     "start-my-app/SKILL.md": "9c985bc3ee93e1b337d96a4cd07e1934ca2722e03a0f92da1c594cb028a53205",
-    "start-my-app/references/build-now.md": "cee2f09981397dc5b41b03d48c261143e9f2295b65a5c82773351a9dbc15e2d6",
-    "start-my-app/references/session-rules.md": "549689e264b50dba8a03800c2fa7e572286baa1f66a57a518a4da748003cb472",
-    "start-my-app/references/vault-save.md": "6718e8a931381d9e4a98abe31d6e69a11299dd697ef025ed4e49c939c09ba083"
+    "start-my-app/references/build-now.md": "3a31951e0cd8a725cc826b7ccdf0f273b33f8ff8a6093fa94b21eb3c608dbd3b",
+    "start-my-app/references/session-rules.md": "b7762be48fe2ab79f0f0c29c65d2c8f9d401abf1371abf0359281b70d5a16f22",
+    "start-my-app/references/vault-save.md": "e3bbfec626113f4596d45af05b4585e52b4e46831344a9b3ebcb1e4d1fb207fb"
   }
 }
