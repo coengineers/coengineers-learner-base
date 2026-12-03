@@ -21,10 +21,10 @@ The canonical preview uses Supabase project ID `coengineers-learner-base`, datab
 The founder owns the GitHub, Cloudflare and Supabase accounts. Follow [Staging and Going live](DEVELOPING.md#staging) with `scripts/deploy-hosted.mjs`. Dry runs show what the command would do. Live changes need `--yes`.
 
 - The script sets the Worker names from the app's repository name. Staging uses `APP_ENV=uat`. Live uses `APP_ENV=production`. Each has its own Supabase project and password.
-- The script reads `.local/supabase-token` for the Supabase CLI and Management API. It sets hosted sign-in through the Management API. The checked-in Supabase config is for the local stack.
-- The script sends Worker settings through standard input. The base app needs the public Supabase key. An app that reads a server-only Supabase key gets it as a Worker secret.
+- The script reads `.local/supabase-token` for the Supabase CLI and Management API. It sets hosted sign-in through the Management API. The checked-in Supabase config is for the local stack. [Supabase Auth settings](https://supabase.com/docs/reference/api/v1-update-auth-service-config)
+- The script sends Worker settings through standard input. The base app needs the public Supabase key. An app that reads a server-only Supabase key gets it as a Worker secret. [Worker secrets](https://developers.cloudflare.com/workers/configuration/secrets/)
 - Keep `hosted.json` in Git. It records addresses, project references and Worker versions. Keep `.local/`, `.dev.vars` and `.prod.vars` private.
-- A live database change starts with a private export in `.local/backups/`. For a code rollback, use `back` and check the matching app journey afterwards. See [How to go back](RECOVERY.md).
+- A live database change starts with a private export in `.local/backups/`. For a code rollback, use `back` and check the matching app journey afterwards. See [How to go back](RECOVERY.md). [Cloudflare rollback](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/)
 
 These commands need an account-backed rehearsal before the first live run. Check sign-up, confirmation mail, password recovery, a second deploy and a rollback on the rehearsal copy.
 

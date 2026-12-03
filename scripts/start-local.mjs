@@ -28,7 +28,7 @@ const dockerHelp =
 const supabaseHelp =
   "The local database could not start. Check Docker Desktop and your internet connection, then run this again.";
 const startHelp =
-  "The app did not open. Run node scripts/start-local.mjs again, or email john@coengineers.ai.";
+  "The app did not open. Run node scripts/start-local.mjs again. Ask at Saturday office hours in Everyday, with a screenshot of what you see.";
 const children = new Set();
 const control = createServer();
 let endpoint;

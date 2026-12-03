@@ -32,7 +32,7 @@ On "stop my app": run `node scripts/start-local.mjs --stop` and wait for "Stoppe
 
 ## When it fails
 
-The script prints one plain line on what is wrong and the fix. Say it in plain words, without commands, try the fix yourself once, and run it again. Still failing: "<what is wrong>. Email john@coengineers.ai with this message."
+The script prints one plain line on what is wrong and the fix. Say it in plain words, without commands, try the fix yourself once, and run it again. Still failing: "<what is wrong>. Ask at Saturday office hours in Everyday, with a screenshot of what you see."
 
 ## Checks
 

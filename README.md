@@ -20,7 +20,7 @@ Your copy must be **private**, so only you can see your app's code.
 2. Pick an empty folder for your app.
 3. Paste this, with your address in it:
 
-> Clone my app at <your address> into this folder, then follow .claude/skills/start-week-14/SKILL.md.
+> My app is a private copy on GitHub at <your address>. Sign me in to GitHub, clone it into this folder, then follow .claude/skills/start-week-14/SKILL.md.
 
 Claude Code installs what your app needs, one at a time: Git, Node, pnpm, Docker Desktop, the Supabase CLI and the GitHub CLI. Approve each step it asks about. When GitHub asks you to sign in, follow the page in your browser.
 
@@ -52,7 +52,7 @@ Claude shows you what will change and saves it when you say yes.
 
 ## Stuck?
 
-Email john@coengineers.ai with a screenshot of what you see.
+Ask at Saturday office hours in Everyday, with a screenshot of what you see.
 
 ## For developers
 

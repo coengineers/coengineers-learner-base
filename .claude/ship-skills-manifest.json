@@ -49,7 +49,7 @@
     "app-make-it-yours/references/save-rules.md": "7e1245bdf48890c85652af8c966767eea8cd6c9257ce2481b376b8e3d0d584e9",
     "app-make-it-yours/references/scenario/README.md": "725b97211e86d5e5cc86bd42e161d4018d44656b421240e2ca70e622e7d49f9f",
     "app-make-it-yours/references/scenario/practice-app-at-week-14.md": "41bc3ad0cd92b69c889799fbe2d47264a1fe33d64596159983f997e9480cc8fa",
-    "app-make-it-yours/references/setup-method.md": "31e67cc9c0b8ea892155af80df19fb3f61528a71b6aff51875a9ea57c4069509",
+    "app-make-it-yours/references/setup-method.md": "12cc63f0073d9b0c931c4caff79ee85d9ab8a127660e9ffbee5b1c117fcb065d",
     "app-make-it-yours/references/task-rules.md": "105a0ec9324b2822b42f23a0745e94c16d4dd46b9676212f603bd1b31db68e4c",
     "app-make-it-yours/scripts/source_fingerprint.py": "ca933be897df7b3b7cf6635dc49e9559e41de62e15fb1f1a0818f194f468569b",
     "feature-planner/SKILL.md": "943a2d857522e2d2abbba2b57c5c8bc27ce139edf8e9eeec74aaea87da0792a8",
@@ -198,10 +198,10 @@
     "start-week-14/references/save-rules.md": "7e1245bdf48890c85652af8c966767eea8cd6c9257ce2481b376b8e3d0d584e9",
     "start-week-14/references/scenario/README.md": "725b97211e86d5e5cc86bd42e161d4018d44656b421240e2ca70e622e7d49f9f",
     "start-week-14/references/scenario/practice-app-at-week-14.md": "41bc3ad0cd92b69c889799fbe2d47264a1fe33d64596159983f997e9480cc8fa",
-    "start-week-14/references/setup-method.md": "31e67cc9c0b8ea892155af80df19fb3f61528a71b6aff51875a9ea57c4069509",
+    "start-week-14/references/setup-method.md": "12cc63f0073d9b0c931c4caff79ee85d9ab8a127660e9ffbee5b1c117fcb065d",
     "start-week-14/references/task-rules.md": "105a0ec9324b2822b42f23a0745e94c16d4dd46b9676212f603bd1b31db68e4c",
     "start-week-14/scripts/source_fingerprint.py": "ca933be897df7b3b7cf6635dc49e9559e41de62e15fb1f1a0818f194f468569b",
-    "start-week-15/SKILL.md": "05f756fe323398259103535c49b62922b1f46b1f17ed0827a02d09d498bb3d9d",
+    "start-week-15/SKILL.md": "94a2c4e2229e49a7982fb6fe363d0d78f0959008ada3aedb576a4a87dd24a3f1",
     "start-week-15/references/build-now.md": "3a31951e0cd8a725cc826b7ccdf0f273b33f8ff8a6093fa94b21eb3c608dbd3b",
     "start-week-15/references/code-save.md": "671c290a8e1897e0ecef62be19ac185f2ae6c445ed61b8b2aa8e815bcb153f50",
     "start-week-15/references/session-rules.md": "b7762be48fe2ab79f0f0c29c65d2c8f9d401abf1371abf0359281b70d5a16f22",
@@ -277,9 +277,15 @@
     "start-week-21/references/scenario/practice-pilot.md": "e177388789a7e14102bfefa37f97cb72e3b94e28a7f501cebabc34a3ee65443b",
     "start-week-21/references/task-rules.md": "4c7e073f9957a3cb32f064b2eaba38c36a836bc6e3372b3236722cc59286013c",
     "start-week-21/scripts/source_fingerprint.py": "ca933be897df7b3b7cf6635dc49e9559e41de62e15fb1f1a0818f194f468569b",
-    "start-my-app/SKILL.md": "9c985bc3ee93e1b337d96a4cd07e1934ca2722e03a0f92da1c594cb028a53205",
+    "start-my-app/SKILL.md": "2ee1590438d5caf5afc2981e62db69ca692bf9663113a25004e1790634477560",
     "start-my-app/references/build-now.md": "3a31951e0cd8a725cc826b7ccdf0f273b33f8ff8a6093fa94b21eb3c608dbd3b",
     "start-my-app/references/session-rules.md": "b7762be48fe2ab79f0f0c29c65d2c8f9d401abf1371abf0359281b70d5a16f22",
     "start-my-app/references/vault-save.md": "e3bbfec626113f4596d45af05b4585e52b4e46831344a9b3ebcb1e4d1fb207fb"
-  }
+  },
+  "templateEdits": [
+    "start-my-app/SKILL.md",
+    "start-week-15/SKILL.md",
+    "app-make-it-yours/references/setup-method.md",
+    "start-week-14/references/setup-method.md"
+  ]
 }

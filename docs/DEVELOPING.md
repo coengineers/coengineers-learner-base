@@ -1,6 +1,6 @@
 # Developing the base app
 
-How the app is built, run and checked on your own computer. Founders on the course do not need this page: start at the [README](../README.md).
+How the app is built, run and checked on your own computer. Start at the [README](../README.md) to run your app for the first time.
 
 ## Documentation
 
