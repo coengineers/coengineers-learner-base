@@ -1,5 +1,6 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { chmod, mkdir, readFile, writeFile } from "node:fs/promises";
 import { randomBytes } from "node:crypto";
+import { setPrivateVars } from "./private-settings.mjs";
 import { createClient } from "@supabase/supabase-js";
 import { commandOutput, supabaseCommand } from "./local-tools.mjs";
 const output = commandOutput(supabaseCommand(), "status", "-o", "json");
@@ -11,42 +12,48 @@ if (
 )
   throw new Error("Refusing non-local setup.");
 await mkdir(".local", { recursive: true, mode: 0o700 });
-const path = ".local/reviewer.json";
-let fixture;
-try {
-  fixture = JSON.parse(await readFile(path, "utf8"));
-} catch {
-  fixture = {
-    email: "learner@example.test",
-    password: randomBytes(24).toString("base64url"),
-  };
-}
+const fixtures = await Promise.all([
+  member("reviewer.json", "learner@example.test"),
+  member("member-b.json", "member-b@example.test"),
+]);
 const admin = createClient(status.API_URL, status.SERVICE_ROLE_KEY, {
   auth: { persistSession: false },
 });
-let reviewerExists = false;
+const found = new Set();
 let page = 1;
-while (page) {
+while (page && found.size < fixtures.length) {
   const { data, error } = await admin.auth.admin.listUsers({
     page,
     perPage: 100,
   });
-  if (error) throw new Error("Cannot read local accounts.");
-  reviewerExists = data.users.some((user) => user.email === fixture.email);
-  if (reviewerExists) break;
+  if (error) throw Error("Could not read the local accounts.");
+  for (const { email } of fixtures) {
+    if (data.users.some((user) => user.email === email)) found.add(email);
+  }
   page = data.nextPage;
 }
-if (!reviewerExists) {
-  const result = await admin.auth.admin.createUser({
+for (const fixture of fixtures) {
+  if (found.has(fixture.email)) continue;
+  const { error } = await admin.auth.admin.createUser({
     ...fixture,
     email_confirm: true,
   });
-  if (result.error) throw new Error("Cannot create synthetic local account.");
+  if (error) throw Error("Could not create a local practice account.");
 }
-await writeFile(path, JSON.stringify(fixture), { mode: 0o600 });
-await writeFile(
-  ".dev.vars",
-  'SUPABASE_PUBLISHABLE_KEY="' + status.ANON_KEY + '"\n',
-  { mode: 0o600 },
-);
-console.log("The local reviewer account is ready.");
+setPrivateVars(".dev.vars", { SUPABASE_PUBLISHABLE_KEY: status.ANON_KEY });
+console.log("Both local practice accounts are ready.");
+
+async function member(file, email) {
+  const path = ".local/" + file;
+  try {
+    const fixture = JSON.parse(await readFile(path, "utf8"));
+    await chmod(path, 0o600);
+    return fixture;
+  } catch (error) {
+    if (error.code !== "ENOENT")
+      throw Error("Could not read a local practice account.");
+  }
+  const fixture = { email, password: randomBytes(24).toString("base64url") };
+  await writeFile(path, JSON.stringify(fixture), { mode: 0o600, flag: "wx" });
+  return fixture;
+}

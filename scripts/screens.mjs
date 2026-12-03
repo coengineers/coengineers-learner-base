@@ -7,6 +7,11 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { pnpmCommand } from "./local-tools.mjs";
+import {
+  hostedSettings,
+  httpsAddress,
+  readMembers,
+} from "./hosted-settings.mjs";
 
 const usage =
   "Use --url with --steps and --out to take screenshots, or use --page with --out to make a page.";
@@ -29,62 +34,62 @@ function text(value) {
   return typeof value === "string" && value.trim().length > 0;
 }
 
-function oneLine(value) {
-  return value.replace(/[\u0000-\u001f\u007f]+/g, " ").replaceAll("—", "-");
-}
-
-function localUrl(address) {
+function screenshotTarget(address) {
   const url = URL.parse(address);
   if (
-    !url ||
-    !["http:", "https:"].includes(url.protocol) ||
-    !["127.0.0.1", "localhost", "[::1]"].includes(url.hostname) ||
-    url.username ||
-    url.password
-  ) {
-    throw Error(
-      "Use the local app address printed by node scripts/start-local.mjs.",
-    );
+    url &&
+    ["http:", "https:"].includes(url.protocol) &&
+    ["127.0.0.1", "localhost", "[::1]"].includes(url.hostname) &&
+    !url.username &&
+    !url.password
+  )
+    return { url, target: "local" };
+  const origin = httpsAddress(address);
+  const settings = hostedSettings();
+  for (const target of ["production", "staging"]) {
+    if (
+      [
+        settings[target]?.address,
+        settings[target]?.domain && "https://" + settings[target].domain,
+      ].some((value) => value && httpsAddress(value) === origin)
+    )
+      return { url, target };
   }
-  return url;
+  throw Error("Use an address saved in hosted.json or the local app address.");
 }
 
 function visibleText(page, name) {
   return page.getByText(name, { exact: true }).filter({ visible: true });
 }
 
-async function act(page, action) {
+async function act(page, action, masks) {
   if (!action || Object.keys(action).length !== 1) {
-    throw Error("Use one of click, fill, press or waitFor in each action.");
-  }
-  let operation;
-  let missing;
-  if (text(action.click)) {
-    operation = () => visibleText(page, action.click).click();
-    missing =
-      'Could not click the visible text "' + oneLine(action.click) + '".';
-  } else if (
-    text(action.fill?.label) &&
-    typeof action.fill.value === "string"
-  ) {
-    operation = () =>
-      page
-        .getByLabel(action.fill.label, { exact: true })
-        .fill(action.fill.value);
-    missing = 'Could not fill the field "' + oneLine(action.fill.label) + '".';
-  } else if (text(action.press)) {
-    operation = () => page.keyboard.press(action.press);
-    missing = 'Could not press "' + oneLine(action.press) + '".';
-  } else if (text(action.waitFor)) {
-    operation = () => visibleText(page, action.waitFor).first().waitFor();
-    missing = 'Could not see "' + oneLine(action.waitFor) + '".';
-  } else {
-    throw Error("Check the action in steps.json.");
+    throw Error("Use one action at a time in the steps file.");
   }
   try {
-    await operation();
+    if (text(action.click)) {
+      await visibleText(page, action.click).click();
+    } else if (
+      text(action.fill?.label) &&
+      typeof action.fill.value === "string"
+    ) {
+      await page
+        .getByLabel(action.fill.label, { exact: true })
+        .fill(action.fill.value);
+    } else if (text(action.press)) {
+      await page.keyboard.press(action.press);
+    } else if (text(action.waitFor)) {
+      await visibleText(page, action.waitFor).first().waitFor();
+    } else if (text(action.mask)) {
+      masks.push(
+        page.getByLabel(action.mask, { exact: true }),
+        visibleText(page, action.mask),
+      );
+    } else {
+      throw Error();
+    }
   } catch {
-    throw Error(missing);
+    throw Error("Could not complete an action. Check the step and try again.");
   }
 }
 
@@ -138,46 +143,57 @@ async function signIn(page, url, reviewer) {
     await page.getByRole("button", { name: "Sign out", exact: true }).waitFor();
   } catch {
     throw Error(
-      "The local reviewer could not sign in. Start the app again and check that it opens.",
+      "The practice member could not sign in. Check that the app and practice account are ready.",
     );
   }
 }
 
-async function captureScreens(address, stepsPath, out) {
-  const url = localUrl(address);
+async function captureScreens(address, stepsPath, out, member) {
+  const { url, target } = screenshotTarget(address);
   const steps = await readJson(stepsPath, "the steps file");
   if (!Array.isArray(steps) || steps.length === 0) {
     throw Error("List at least one step in steps.json.");
   }
-  const reviewer = await readJson(
-    ".local/reviewer.json",
-    "the local reviewer details",
-  );
-  if (
-    !reviewer?.email?.endsWith?.("@example.test") ||
-    !text(reviewer.password)
-  ) {
-    throw Error(
-      "The local reviewer details are missing. Start the app again to prepare them.",
-    );
+  if (member && member !== "b")
+    throw Error("Use --member b for the second member.");
+  const signedInSteps = steps.some((step) => step?.signedOut !== true);
+  if (target === "production" && signedInSteps) {
+    console.log("The founder takes the signed-in shots on the live app.");
   }
+  const eligible = steps.filter(
+    (step) => target !== "production" || step?.signedOut === true,
+  ).length;
+  if (!eligible) {
+    console.log("Saved 0 of 0 screenshots");
+    return;
+  }
+  const reviewer =
+    target !== "production" && signedInSteps
+      ? readMembers(target)[member ?? "a"]
+      : null;
 
   const browser = await openChromium();
   const screens = [];
   try {
-    const page = await browser.newPage({
-      viewport: { width: 1280, height: 800 },
-    });
-    page.setDefaultTimeout(8000);
-    page.setDefaultNavigationTimeout(15_000);
-    await signIn(page, url, reviewer);
+    const newPage = async () => {
+      const page = await browser.newPage({
+        viewport: { width: 1280, height: 800 },
+      });
+      page.setDefaultTimeout(8000);
+      page.setDefaultNavigationTimeout(15_000);
+      return page;
+    };
+    const signedIn = reviewer ? await newPage() : null;
+    if (signedIn) await signIn(signedIn, url, reviewer);
     await mkdir(out, { recursive: true });
 
     for (const [index, step] of steps.entries()) {
       const number = String(index + 1).padStart(2, "0");
       const name = step?.name;
-      const label = text(name) ? oneLine(name) : "step " + number;
+      if (target === "production" && step?.signedOut !== true) continue;
+      let page;
       try {
+        page = step?.signedOut === true ? await newPage() : signedIn;
         if (
           !text(name) ||
           !/^[a-z0-9][a-z0-9-]*$/.test(name) ||
@@ -191,8 +207,13 @@ async function captureScreens(address, stepsPath, out) {
           );
         }
         const target = URL.parse(step.path, url);
-        if (!target || target.origin !== url.origin) {
-          throw Error("Use a path on the local app.");
+        if (
+          !target ||
+          target.origin !== url.origin ||
+          target.username ||
+          target.password
+        ) {
+          throw Error("Use a path on this app.");
         }
         if (page.url() !== target.href) {
           try {
@@ -202,9 +223,17 @@ async function captureScreens(address, stepsPath, out) {
             throw Error("The page did not open. Check the path in steps.json.");
           }
         }
-        for (const action of step.actions) await act(page, action);
+        const masks = [];
+        for (const action of step.actions) await act(page, action, masks);
+        for (let i = 0; i < masks.length; i += 2) {
+          if (!(await masks[i].count()) && !(await masks[i + 1].count())) {
+            throw Error(
+              "Could not find something marked to be covered in the shot.",
+            );
+          }
+        }
         if (new URL(page.url()).origin !== url.origin) {
-          throw Error("This step left the local app.");
+          throw Error("This step left the app.");
         }
 
         const file = number + "-" + name + ".png";
@@ -212,6 +241,8 @@ async function captureScreens(address, stepsPath, out) {
           await page.screenshot({
             path: join(out, file),
             animations: "disabled",
+            mask: masks,
+            maskColor: "#737373",
           });
         } catch {
           throw Error(
@@ -220,17 +251,24 @@ async function captureScreens(address, stepsPath, out) {
         }
         screens.push({ file, name, caption: step.caption, path: step.path });
       } catch (error) {
-        console.error("Could not capture " + label + ". " + error.message);
+        console.error(
+          "Could not capture step " +
+            number +
+            ". " +
+            (error.constructor === Error && !error.code
+              ? error.message
+              : "Check the step and try again."),
+        );
         process.exitCode = 1;
+      } finally {
+        if (page && page !== signedIn) await page.close();
       }
     }
     await writeFile(
       join(out, "screens.json"),
       JSON.stringify(screens, null, 2) + "\n",
     );
-    console.log(
-      "Saved " + screens.length + " of " + steps.length + " screenshots.",
-    );
+    console.log("Saved " + screens.length + " of " + eligible + " screenshots");
   } finally {
     await browser.close();
   }
@@ -406,6 +444,7 @@ try {
       options: {
         url: { type: "string" },
         steps: { type: "string" },
+        member: { type: "string" },
         page: { type: "string" },
         out: { type: "string" },
       },
@@ -413,10 +452,21 @@ try {
   } catch {
     throw Error(usage);
   }
-  if (options.page && options.out && !options.url && !options.steps) {
+  if (
+    options.page &&
+    options.out &&
+    !options.url &&
+    !options.steps &&
+    !options.member
+  ) {
     await buildPage(options.page, options.out);
   } else if (options.url && options.steps && options.out && !options.page) {
-    await captureScreens(options.url, options.steps, options.out);
+    await captureScreens(
+      options.url,
+      options.steps,
+      options.out,
+      options.member,
+    );
   } else {
     throw Error(usage);
   }
