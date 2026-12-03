@@ -8,6 +8,7 @@
     "node": ">=22.19.0"
   },
   "scripts": {
+    "start": "node scripts/start-local.mjs",
     "dev": "vite --config apps/web/vite.config.ts --host 127.0.0.1",
     "dev:api": "wrangler dev --port 8787",
     "build": "vite build --config apps/web/vite.config.ts && wrangler deploy --dry-run --outdir .local/worker",

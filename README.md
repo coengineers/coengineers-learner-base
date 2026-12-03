@@ -30,11 +30,19 @@ Claude Code is the building tool. It can only work on the copies you allow.
 
 You only do this once.
 
-## 3. Your app's accounts
+## 3. Start it
 
-Your app needs two more free accounts: Supabase for your members' details and Cloudflare for your app's web address. You make both in the Week 13 readiness check. In Week 14, Claude Code gives you the steps to join them up, and your app opens at its test address.
+In Week 14, follow the guided install for your Mac. It covers Claude Desktop, Git, Node 22.19 or newer, pnpm 10.33.2, Docker Desktop, the Supabase CLI and the GitHub CLI. Open Docker Desktop and wait for it to be ready.
 
-Free plans only. You never need a card. If a page asks for one, stop and tell John.
+In the Claude desktop app, choose **Code**, then **Local**, and open your app's folder. Type **start my app**. You can also run this from a terminal in your app's folder.
+
+```sh
+node scripts/start-local.mjs
+```
+
+Open the link it gives you. Choose **Create an account** and use an email address ending in `@example.test` and a password of at least 12 characters. The next time you type **start my app**, your local work is there.
+
+You set up Supabase and Cloudflare for the online app in the deployment weeks.
 
 ## Each week after that
 
