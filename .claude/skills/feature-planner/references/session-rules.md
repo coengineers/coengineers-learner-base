@@ -33,6 +33,8 @@ Read silently. Ask nothing while you read.
 4. **Save.** Show every file, then save on a yes, by `vault-save.md`.
 5. **Build Now.** Only if it is linked and the task was found, and only after the save is confirmed on main. By `build-now.md`.
 
+**The save always happens.** End the build turn by going straight to the save in the same reply: show every file and ask for the yes (turn 4). Never end a turn with only an offer to change the page; if they ask for a change, make it and show the save again. Never hold, refuse or make optional a save because something is missing (a link, a note, a test, an account, someone's answer): save what there is, mark each gap in the file as still open ("To find out", "Not passed yet", "Not posted yet", "Not given"), and say the week stays open. In a second sitting, fill the page and the files from the founder's notes and the vault; never ask again for what they already answer, and save anything still missing as "Not given".
+
 Say the week's close line only when the save is confirmed on main and the done test is met. Otherwise name in one line what is left and end with "Week N is still open." Never offer a second save. The close agrees with Build Now: a task you marked done means the week's close line; a week still open means you did not mark the task done.
 
 ## When something is missing

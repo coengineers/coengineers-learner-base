@@ -42,7 +42,7 @@ The founder does not type commands or read code. You run every command and say w
 
 "Hi <first name>. Last week you built epic 5: <What we built, one line>. This week is epic 6: a private copy of your app online, called staging, where you test before members see it. Here is epic 6 from your PRD:" Then up to five lines. Say "Cloudflare (the service that runs your app on the internet)" and "hosted Supabase (Supabase running online, with its own data, apart from your computer's)" the first time. "Do you have a Cloudflare and a Supabase account yet?"
 
-No account yet: "Make a free one of each, as the Do page shows, then tell me." Carry on with the questions while they do.
+No account yet: "Make a free one of each, as the Do page shows, then tell me." Carry on with the questions while they do. Still no accounts by the end: do what runs on this computer, then show the save, with the staging steps saved as "Not passed yet".
 
 ## 2. Questions and goal
 

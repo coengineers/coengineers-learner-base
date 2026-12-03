@@ -38,7 +38,7 @@ A file missing: ask in round 1 for what it would hold, with a proposal from the 
 
 ## 3. Build: the PRD walkthrough
 
-"Here's your PRD walkthrough." Then the way of working, in one line: "From Week 14, each epic is built the same way: a session where I read the epic and sum it up, up to two rounds of questions, a goal (a short note of what will be built and its done test) that you approve with a yes, then the run, where Claude Code (the part of the Claude desktop app that works on the files on your computer) builds it, tests it and shows it to you working." Make any change they ask for. If Build Now is linked: "To save it in Build Now later, copy this page's link and paste it here."
+"Here's your PRD walkthrough." Then the way of working, in one line: "From Week 14, each epic is built the same way: a session where I read the epic and sum it up, up to two rounds of questions, a goal (a short note of what will be built and its done test) that you approve with a yes, then the run, where Claude Code (the part of the Claude desktop app that works on the files on your computer) builds it, tests it and shows it to you working." If Build Now is linked: "To save it in Build Now later, copy this page's link and paste it here." Then, in the same reply, go straight to the save (turn 4). If they ask for a change, make it and show the save again.
 
 One page, in the founder's look, with their mark in the header. No code file names, tools or service names: those come in Weeks 14 to 21.
 

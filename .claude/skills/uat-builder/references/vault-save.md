@@ -4,6 +4,8 @@ One save a session, on the founder's yes. Never save before the yes. Never write
 
 ## Show it first
 
+Show it at the end of the build turn, every time, even when the week cannot finish today: gaps go in the file marked as still open.
+
 Say the week's save line, for example: "Would you like me to save the key points to your vault? Here is everything I'll save:" Then show every file:
 
 - A new file: in full, in a code block, with its name above.
@@ -23,7 +25,7 @@ Make every call in steps 1 to 7 first, writing nothing in between; then give the
 3. `create_branch` named `week-NN-YYYYMMDD-HHMM` (two-digit week, UK date and time now) from the default branch.
 4. `push_files` to that branch: every file in one commit, message "Week N: <deliverable>".
 5. `create_pull_request`: title "Week N: <deliverable>", from that branch into the default branch, body listing the files.
-6. `merge_pull_request`: merge method `squash`, with `expectedHeadSha` set to the pull request's head commit when the tool takes it. Refused: wait five seconds and try once more.
+6. `merge_pull_request`: merge method `squash`, with `expectedHeadSha` set to the pull request's head commit when the tool takes it. Refused: wait five seconds and try once more. Then step 7 at once: no "Merged" line, no word to the founder in between.
 7. `get_file_contents` from the default branch for every file you saved. Compare each with what you showed. A missing final newline is the only difference allowed.
 
 ## Say what happened
