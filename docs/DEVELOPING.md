@@ -24,15 +24,22 @@ Try adding your name, saving a file, downloading it, signing out and signing bac
 node scripts/start-local.mjs --stop
 ```
 
-The first start sets a database project ID for this folder in `supabase/config.toml`. Keep that change local. The two practice members live under `.local/`. Keep that folder private.
+The first start sets a database project ID for this folder in `supabase/config.toml`. Keep that change local. The two test members live under `.local/`. Keep that folder private.
 
 ## Take screenshots
 
-Start the app, then run the example from the app folder. Copy the two JSON files to describe your own journey.
+Start the app, then run the example from the app folder. Copy the JSON files to describe your own journey. Use `page-sections.json` as a guide for showing pictures from two folders and adding notes below them.
 
 ```sh
 node scripts/screens.mjs --url http://127.0.0.1:4310 --steps docs/epics/example/steps.json --out docs/epics/example/screens/
 node scripts/screens.mjs --page docs/epics/example/page.json --out docs/week-example.html
+```
+
+For the page that shows both members, take the second set of pictures and build the page.
+
+```sh
+node scripts/screens.mjs --url http://127.0.0.1:4310 --member b --steps docs/epics/example/steps.json --out docs/epics/example/screens-b/
+node scripts/screens.mjs --page docs/epics/example/page-sections.json --out docs/week-example-members.html
 ```
 
 ## Understand the pieces
@@ -59,7 +66,7 @@ node scripts/integration.mjs
 node scripts/performance.mjs
 ```
 
-The ten-minute performance smoke runs locally and saves its receipt under `.local/`. The integration check creates and removes one synthetic account. The browser test creates and removes a synthetic file and changes the synthetic reviewer's display name.
+The ten-minute performance smoke runs locally and saves its receipt under `.local/`. The integration check creates and removes one test account. The browser test creates and removes a test file and changes the test member's display name.
 
 To deliberately erase **all local data in this project**, run this command.
 
@@ -71,18 +78,18 @@ This is irreversible for local data. It cannot target hosted Supabase. Save anyt
 
 ## Staging
 
-Staging is a copy online for you to try before you invite customers. It uses its own practice database and Stripe test mode. The sign-in page is reachable at its address. New sign-ups are closed and practice accounts keep member pages private. Use practice data here.
+Staging is a copy online for you to try before you invite customers. It uses its own database and Stripe test mode. Open the staging address and create an account with your own email address. Confirm it from your inbox before you sign in. Use test data here.
 
-1. In Cloudflare, open **Workers & Pages** and register a **workers.dev** subdomain. Claude Code saves the subdomain name in `workersDevSubdomain` in `hosted.json`. Use the name before `.workers.dev`.
-2. Say yes when Claude Code asks to sign in and open your token file. On the Cloudflare page, press **Allow**. Make a personal access token in your Supabase account. Paste it into the file Claude opens, then save and close it. If you have more than one Supabase organisation, choose the one you own. Claude Code saves its slug as `supabaseOrganisation` in `hosted.json`.
-3. Claude Code shows what it will do in the plan. On your yes, it makes the staging database, applies the app's database changes, puts the app online and prepares two practice members.
-4. Open the staging address and try your journey. Ask Claude Code to run the member and speed checks and try the journeys again.
+1. In Cloudflare, open **Workers & Pages** and choose a name for your free address. Then tell Claude Code the name. Claude Code saves it in `workersDevSubdomain` in `hosted.json`.
+2. On the Cloudflare sign-in page, press **Allow**. Make a personal access token in your Supabase account. Paste it into the file Claude Code opens, then save and close it. Claude Code uses your Supabase organisation automatically if you have one. If you have several, choose the one that should own the app. Claude Code saves the short name shown in Supabase as `supabaseOrganisation` in `hosted.json`.
+3. Claude Code shows what it will do in the plan. On your yes, it makes the staging database, applies the app's database changes, puts the app online and prepares two test members.
+4. Sign in with your own account and try your journey. If the confirmation email does not arrive, ask Claude Code to check the email sender settings in Supabase. Ask Claude Code to run the member and speed checks and try the journeys again.
 
 Claude Code runs these commands.
 
 ```sh
-node scripts/deploy-hosted.mjs login --target staging --yes
-node scripts/deploy-hosted.mjs key-file --target staging --name supabase-token --yes
+node scripts/deploy-hosted.mjs login --target staging
+node scripts/deploy-hosted.mjs key-file --target staging --name supabase-token
 node scripts/deploy-hosted.mjs check --target staging
 node scripts/deploy-hosted.mjs plan --target staging
 node scripts/deploy-hosted.mjs create --target staging --yes
@@ -102,7 +109,7 @@ node scripts/deploy-hosted.mjs back --target staging --yes
 
 ## Going live
 
-Go live after you have tried the staging journeys. The live app gets its own database and, if you take payments, your live Stripe settings. Keep your staging accounts and practice data on staging.
+Go live after you have tried the staging journeys. The live app gets its own database and, if you take payments, your live Stripe settings. Keep your staging accounts and test data on staging.
 
 1. Claude Code checks the sign-ins and shows the live plan. On your yes, it makes the live database. Before applying database changes, it saves a private backup on your computer.
 2. For payments, open the live Stripe key file. Paste your live key after the equals sign, save it and close the editor. Claude Code sends the settings to Cloudflare and removes the file. On a later deploy, open it and paste the key again.
@@ -116,9 +123,9 @@ node scripts/deploy-hosted.mjs check --target production
 node scripts/deploy-hosted.mjs plan --target production
 node scripts/deploy-hosted.mjs create --target production --yes
 node scripts/deploy-hosted.mjs database --target production --yes
-node scripts/deploy-hosted.mjs key-file --target production --name stripe --yes
+node scripts/deploy-hosted.mjs key-file --target production --name stripe
 node scripts/deploy-hosted.mjs deploy --target production --yes
-node scripts/deploy-hosted.mjs key-file --target production --name stripe --yes
+node scripts/deploy-hosted.mjs key-file --target production --name stripe
 node scripts/deploy-hosted.mjs domain --target production --domain example.co.uk --yes
 ```
 
@@ -131,7 +138,7 @@ node scripts/deploy-hosted.mjs back --target production --yes
 When you finish, you can ask Claude Code to remove the saved access token and any live Stripe key file left on this computer.
 
 ```sh
-node scripts/deploy-hosted.mjs forget --target production --yes
+node scripts/deploy-hosted.mjs forget --target production
 ```
 
 ## A second working copy on one computer

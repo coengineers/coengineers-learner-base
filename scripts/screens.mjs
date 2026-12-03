@@ -143,7 +143,7 @@ async function signIn(page, url, reviewer) {
     await page.getByRole("button", { name: "Sign out", exact: true }).waitFor();
   } catch {
     throw Error(
-      "The practice member could not sign in. Check that the app and practice account are ready.",
+      "The test member could not sign in. Check that the app and test account are ready.",
     );
   }
 }
@@ -311,9 +311,20 @@ async function embeddedFonts() {
 
 async function buildPage(pagePath, out) {
   const page = await readJson(pagePath, "the page file");
+  const folders = Array.isArray(page?.screens) ? page.screens : [page?.screens];
+  const sections = page?.sections === undefined ? [] : page.sections;
   if (
     !page ||
-    ![page.title, page.sentence, page.screens, page.doneTest].every(text) ||
+    ![page.title, page.sentence, page.doneTest].every(text) ||
+    !folders.length ||
+    !folders.every(text) ||
+    !Array.isArray(sections) ||
+    !sections.every(
+      (section) =>
+        text(section?.title) &&
+        Array.isArray(section.lines) &&
+        section.lines.every(text),
+    ) ||
     !results.includes(page.result) ||
     !/^\d{4}-\d{2}-\d{2}$/.test(page.date) ||
     !Array.isArray(page.checks) ||
@@ -328,23 +339,6 @@ async function buildPage(pagePath, out) {
     );
   }
 
-  const folder = resolve(page.screens);
-  const screens = await readJson(
-    join(folder, "screens.json"),
-    "the screenshot list",
-  );
-  if (
-    !Array.isArray(screens) ||
-    !screens.every(
-      (screen) =>
-        fileName.test(screen?.file) &&
-        text(screen.name) &&
-        text(screen.caption),
-    )
-  ) {
-    throw Error("Check screens.json or take the screenshots again.");
-  }
-
   const maxBytes = 10_000_000;
   let imageBytes = 0;
   const tooLarge = () =>
@@ -352,21 +346,39 @@ async function buildPage(pagePath, out) {
       "The page would be 10 MB or more. Use smaller screenshots and try again.",
     );
   const figures = [];
-  for (const { file, name, caption } of screens) {
-    const png = await readFile(join(folder, file)).catch(() => {
-      throw Error("Could not find " + file + ". Take the screenshots again.");
-    });
-    imageBytes += Math.ceil(png.length / 3) * 4;
-    if (imageBytes >= maxBytes) throw tooLarge();
-    figures.push(
-      '<figure><img src="data:image/png;base64,' +
-        png.toString("base64") +
-        '" alt="' +
-        escapeHtml(name.replaceAll("-", " ")) +
-        '"><figcaption>' +
-        escapeHtml(caption) +
-        "</figcaption></figure>",
+  for (const path of folders) {
+    const folder = resolve(path);
+    const screens = await readJson(
+      join(folder, "screens.json"),
+      "the screenshot list",
     );
+    if (
+      !Array.isArray(screens) ||
+      !screens.every(
+        (screen) =>
+          fileName.test(screen?.file) &&
+          text(screen.name) &&
+          text(screen.caption),
+      )
+    ) {
+      throw Error("Check screens.json or take the screenshots again.");
+    }
+    for (const { file, name, caption } of screens) {
+      const png = await readFile(join(folder, file)).catch(() => {
+        throw Error("Could not find " + file + ". Take the screenshots again.");
+      });
+      imageBytes += Math.ceil(png.length / 3) * 4;
+      if (imageBytes >= maxBytes) throw tooLarge();
+      figures.push(
+        '<figure><img src="data:image/png;base64,' +
+          png.toString("base64") +
+          '" alt="' +
+          escapeHtml(name.replaceAll("-", " ")) +
+          '"><figcaption>' +
+          escapeHtml(caption) +
+          "</figcaption></figure>",
+      );
+    }
   }
   const { brand } = await import("../apps/web/src/brand.ts");
   const theme = Object.entries(brand.theme)
@@ -387,6 +399,15 @@ async function buildPage(pagePath, out) {
       "</strong></li>",
   );
   const learnt = page.learnt.map((item) => "<li>" + escapeHtml(item) + "</li>");
+
+  const extraSections = sections.map(
+    ({ title, lines }) =>
+      '<section class="details"><h2>' +
+      escapeHtml(title) +
+      "</h2>" +
+      lines.map((line) => "<p>" + escapeHtml(line) + "</p>").join("") +
+      "</section>",
+  );
 
   const html = `<!doctype html>
 <html lang="en-GB">
@@ -422,6 +443,7 @@ async function buildPage(pagePath, out) {
   <main>
     <header><h1>${escapeHtml(page.title)}</h1><p>${escapeHtml(page.sentence)}</p></header>
     <section><h2>The journey</h2>${figures.join("\n")}</section>
+    ${extraSections.join("\n")}
     <section class="details"><h2>Done test</h2><p>${escapeHtml(page.doneTest)}</p>
       <strong>${escapeHtml(page.result)}</strong> <time datetime="${page.date}">${page.date}</time>
     </section>
