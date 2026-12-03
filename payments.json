@@ -1,0 +1,6 @@
+{
+  "name": "Membership",
+  "amount": 800,
+  "currency": "gbp",
+  "interval": "month"
+}
