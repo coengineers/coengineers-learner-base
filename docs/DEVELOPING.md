@@ -24,7 +24,7 @@ Try adding your name, saving a file, downloading it, signing out and signing bac
 node scripts/start-local.mjs --stop
 ```
 
-The first start sets a database project ID for this folder in `supabase/config.toml`. Keep that change local. The two test members live under `.local/`. Keep that folder private.
+The first start sets this folder's database project ID in `supabase/config.toml` and marks the file `skip-worktree` in Git to keep the change out of commits. The two test members live under `.local/`. Keep that folder private.
 
 ## Take screenshots
 
@@ -111,19 +111,19 @@ node scripts/deploy-hosted.mjs back --target staging --yes
 
 Go live after you have tried the staging journeys. The live app gets its own database and, if you take payments, your live Stripe settings. Keep your staging accounts and test data on staging.
 
-1. Claude Code checks the sign-ins and shows the live plan. On your yes, it makes the live database. Before applying database changes, it saves a private backup on your computer.
-2. For payments, open the live Stripe key file. Paste your live key after the equals sign, save it and close the editor. Claude Code sends the settings to Cloudflare and removes the file. On a later deploy, open it and paste the key again.
+1. If your app has a `payments.json` file, open the live Stripe key file. Paste your live key after the equals sign, save it and close the editor. Claude Code checks that Stripe has enabled live payments on your account.
+2. Claude Code checks the sign-ins and shows the live plan. On your yes, it makes the live database. Before applying database changes, it saves a private backup on your computer. When it deploys the app, it sends the payment settings to Cloudflare and removes the live key file. On a later deploy, open it and paste the key again.
 3. Put your domain in the same Cloudflare account. Ask Claude Code to connect the app to it. If payments are in use, open the live key file again so Claude Code can move the webhook to the new address. The app returns people to the new address when they confirm their email or reset a password.
 4. Set up an email sender in Supabase before inviting customers. Try sign-up, email confirmation, password recovery and sign-in on your own address. If you take payments, check the live price and webhook in Stripe before inviting anyone. [Hosted email sign-in](MAINTAINER.md#hosted-email-sign-in)
 
-Claude Code runs these commands. Replace `example.co.uk` with your own domain. Use the key-file command before deploy and again before domain if the app takes payments.
+Claude Code runs these commands. Replace `example.co.uk` with your own domain. Use the key-file command before the first check and again before attaching the domain if the app takes payments.
 
 ```sh
+node scripts/deploy-hosted.mjs key-file --target production --name stripe
 node scripts/deploy-hosted.mjs check --target production
 node scripts/deploy-hosted.mjs plan --target production
 node scripts/deploy-hosted.mjs create --target production --yes
 node scripts/deploy-hosted.mjs database --target production --yes
-node scripts/deploy-hosted.mjs key-file --target production --name stripe
 node scripts/deploy-hosted.mjs deploy --target production --yes
 node scripts/deploy-hosted.mjs key-file --target production --name stripe
 node scripts/deploy-hosted.mjs domain --target production --domain example.co.uk --yes

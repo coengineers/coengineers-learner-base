@@ -23,12 +23,13 @@ const url = "http://127.0.0.1:" + webPort;
 const configPath = "supabase/config.toml";
 const projectRecord = ".local/supabase-project.json";
 const docker = [windows ? "docker.exe" : "docker"];
+const git = [windows ? "git.exe" : "git"];
 const dockerHelp =
   "Open Docker Desktop, wait until it says it is running, then run this again.";
 const supabaseHelp =
   "The local database could not start. Check Docker Desktop and your internet connection, then run this again.";
 const startHelp =
-  "The app did not open. Run node scripts/start-local.mjs again. Ask at Saturday office hours in Everyday, with a screenshot of what you see.";
+  "The app did not open. Run node scripts/start-local.mjs again. Ask at Saturday office hours in Everyday, with the one line Claude showed you.";
 const children = new Set();
 const control = createServer();
 let endpoint;
@@ -300,11 +301,22 @@ async function start(folder, hash) {
   await checkPorts([webPort, apiPort]);
   await checkPorts([...new Set(project.ports)], ownedPorts);
   if (stopping) return;
-  if (project.id !== project.project[1]) {
+  const changedId = project.id !== project.project[1];
+  if (changedId) {
     const line = project.project[0].replace(project.project[1], project.id);
     await writeFile(
       configPath,
       project.config.replace(project.project[0], line),
+    );
+  }
+  if (
+    commandOutput(git, "ls-files", "--error-unmatch", "--", configPath) !==
+      null &&
+    commandOutput(git, "update-index", "--skip-worktree", configPath) === null
+  ) {
+    if (changedId) await writeFile(configPath, project.config);
+    throw Error(
+      "Git could not keep the local database project ID out of commits. Check this folder's Git settings and try again.",
     );
   }
   const manifest = JSON.parse(await readFile("package.json", "utf8"));
