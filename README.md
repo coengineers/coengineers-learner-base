@@ -60,4 +60,6 @@ How the app is built, run and checked: [docs/DEVELOPING.md](docs/DEVELOPING.md) 
 
 ## For Claude Code
 
+Use the words test account, test member, test data and test file when describing the app checks to the founder.
+
 To bring the skills up to date: on a new branch from main, run `git fetch https://github.com/coengineers/coengineers-learner-base.git main && git restore --source=FETCH_HEAD --staged --worktree -- .claude/skills .claude/ship-skills-manifest.json`. Show the founder which weeks change, in plain words. On their yes, save it by a pull request you merge, never straight to main, and read main back. Touch nothing else.

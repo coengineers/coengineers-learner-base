@@ -57,6 +57,6 @@ export function readMember(target, which) {
 export function readMembers(target) {
   const a = readMember(target, "a");
   const b = readMember(target, "b");
-  if (a.email === b.email) throw Error("Use two separate practice accounts.");
+  if (a.email === b.email) throw Error("Use two separate test accounts.");
   return { a, b };
 }

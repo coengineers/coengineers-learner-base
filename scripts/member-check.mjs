@@ -86,13 +86,13 @@ async function check(target) {
   const uploaded = await request(file, {
     method: "PUT",
     headers: { ...a.headers, "Content-Type": "text/plain" },
-    body: "Practice file for the member check.",
+    body: "Test file for the member check.",
   });
-  if (uploaded.status !== 201) return "Could not save the practice file.";
+  if (uploaded.status !== 201) return "Could not save the test file.";
   let failure;
   try {
     if (!(await request(file, { headers: a.headers })).ok)
-      failure = "The file owner could not open the practice file.";
+      failure = "The file owner could not open the test file.";
     const other = await request(file, { headers: b.headers });
     if (other.ok) failure = "Member B could open member A's private file.";
     const listing = await request("/api/files", { headers: b.headers });
@@ -103,7 +103,7 @@ async function check(target) {
       failure = "Member B could see member A's private file in the list.";
   } finally {
     if (!(await request(file, { method: "DELETE", headers: a.headers })).ok)
-      failure ??= "Could not remove the practice file.";
+      failure ??= "Could not remove the test file.";
   }
   return failure;
 }
@@ -118,7 +118,7 @@ try {
     : "Choose local or staging.";
 } catch {
   failure =
-    "Could not finish the check. Open the app and check that both practice members are ready.";
+    "Could not finish the check. Open the app and check that both test members are ready.";
 }
 if (failure) process.exitCode = 1;
 console.log(

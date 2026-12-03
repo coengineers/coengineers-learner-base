@@ -68,8 +68,8 @@ export function cliFixture() {
     const ref = target === "staging" ? fake.stagingRef : fake.productionRef;
     data[target] = {
       ...data[target],
-      workerName: "practice-" + target,
-      address: "https://practice-" + target + ".example.test",
+      workerName: "test-" + target,
+      address: "https://test-" + target + ".example.test",
       supabaseProjectRef: ref,
       ...overrides,
     };
@@ -225,10 +225,10 @@ global.fetch = async (input, init = {}) => {
   if (state.fetchFails) throw Error(fake.token + fake.liveKey);
   if (url.hostname === "api.supabase.com") {
     assert.equal(init.headers.Authorization, "Bearer " + fake.token);
-    if (url.pathname === "/v1/organizations") return reply([{ slug: "practice-organisation" }]);
+    if (url.pathname === "/v1/organizations") return reply(state.organisations || [{ slug: "test-organisation" }]);
     if (url.pathname === "/v1/projects") {
       if (method === "POST") {
-        assert.equal(body.organization_slug, "practice-organisation");
+        assert.equal(body.organization_slug, "test-organisation");
         assert.ok(body.db_pass.length > 30);
         assert.equal(body.region, state.region || "eu-west-2");
         return reply({ id: state.newRef || fake.stagingRef });
@@ -237,12 +237,12 @@ global.fetch = async (input, init = {}) => {
     }
     if (url.pathname.endsWith("/config/auth")) {
       if (method === "PATCH") {
-        const expected = state.authAddress || "https://practice-staging.example.test";
+        const expected = state.authAddress || "https://test-staging.example.test";
         assert.equal(body.site_url, expected);
         assert.ok(body.uri_allow_list.split(",").includes(expected + "/account"));
         assert.equal(body.password_min_length, 12);
         assert.equal(body.mailer_autoconfirm, false);
-        assert.equal(body.disable_signup, url.pathname.includes(fake.stagingRef) ? true : undefined);
+        assert.equal(body.disable_signup, state.authAddress ? undefined : false);
       }
       return reply({ uri_allow_list: "https://another.example.test/account" });
     }
@@ -287,7 +287,7 @@ global.fetch = async (input, init = {}) => {
     if (url.pathname === "/auth/v1/admin/users") {
       assert.equal(init.headers.apikey, fake.supabaseSecret);
       assert.equal(body.email_confirm, true);
-      assert.ok(body.email.endsWith("@example.test"));
+      assert.match(body.email, /^member-[ab]-[0-9a-f]{12}@example\.test$/);
       state.members = [...members, body.email];
       save();
       return reply({});
@@ -296,7 +296,7 @@ global.fetch = async (input, init = {}) => {
       const headers = new Headers(init.headers);
       assert.equal(headers.get("apikey"), fake.publishable);
       if (state.memberCheck) {
-        const id = body.email.includes("-a@") ? fake.first : fake.second;
+        const id = body.email.startsWith("member-a-") ? fake.first : fake.second;
         return reply({
           access_token: id, refresh_token: "FAKE_REFRESH", expires_in: 3600,
           token_type: "bearer", user: { id, email: body.email },
@@ -316,7 +316,10 @@ global.fetch = async (input, init = {}) => {
     if (url.pathname === "/api/files" || url.pathname.startsWith("/api/files/")) {
       if (!bearer) return reply({}, 401);
       if (url.pathname === "/api/files") return reply([]);
-      if (method === "PUT") return reply({}, 201);
+      if (method === "PUT") {
+        assert.equal(init.body, "Test file for the member check.");
+        return reply({}, 201);
+      }
       return reply({}, bearer.endsWith(fake.first) ? 200 : 404);
     }
     if (["/", "/api/health", "/api/ready"].includes(url.pathname)) return reply({ status: "ok" });

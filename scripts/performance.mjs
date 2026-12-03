@@ -119,7 +119,7 @@ async function localSpeed(seconds) {
         targetRequestsPerSecond: rps,
         maxConcurrency,
         authenticatedPath: "/api/trpc/profile",
-        note: "Repeated authenticated requests from one synthetic identity; not 100 distinct sessions or a hosted CPU guarantee.",
+        note: "Repeated authenticated requests from one test account.",
       },
       requests: latencies.length,
       errors,

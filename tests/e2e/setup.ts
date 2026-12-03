@@ -29,6 +29,6 @@ export default async function setup() {
     .map((file) => data.user.id + "/" + file.name);
   if (generated.length) {
     const removed = await bucket.remove(generated);
-    if (removed.error) throw Error("Cannot clean synthetic test uploads.");
+    if (removed.error) throw Error("Could not remove the test files.");
   }
 }

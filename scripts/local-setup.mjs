@@ -25,8 +25,8 @@ async function setup() {
     throw new Error("Use the local app database for this setup.");
   await mkdir(".local", { recursive: true, mode: 0o700 });
   const fixtures = await Promise.all([
-    member("reviewer.json", "learner@example.test"),
-    member("member-b.json", "member-b@example.test"),
+    member("reviewer.json", "a"),
+    member("member-b.json", "b"),
   ]);
   const admin = createClient(status.API_URL, status.SERVICE_ROLE_KEY, {
     auth: { persistSession: false },
@@ -50,13 +50,13 @@ async function setup() {
       ...fixture,
       email_confirm: true,
     });
-    if (error) throw Error("Could not create a local practice account.");
+    if (error) throw Error("Could not create a local test account.");
   }
   setPrivateVars(".dev.vars", { SUPABASE_PUBLISHABLE_KEY: status.ANON_KEY });
-  console.log("Both local practice accounts are ready.");
+  console.log("Both local test accounts are ready.");
 }
 
-async function member(file, email) {
+async function member(file, letter) {
   const path = ".local/" + file;
   try {
     const fixture = JSON.parse(await readFile(path, "utf8"));
@@ -64,9 +64,17 @@ async function member(file, email) {
     return fixture;
   } catch (error) {
     if (error.code !== "ENOENT")
-      throw Error("Could not read a local practice account.");
+      throw Error("Could not read a local test account.");
   }
-  const fixture = { email, password: randomBytes(24).toString("base64url") };
+  const fixture = {
+    email:
+      "member-" +
+      letter +
+      "-" +
+      randomBytes(6).toString("hex") +
+      "@example.test",
+    password: randomBytes(24).toString("base64url"),
+  };
   await writeFile(path, JSON.stringify(fixture), { mode: 0o600, flag: "wx" });
   return fixture;
 }

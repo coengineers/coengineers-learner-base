@@ -18,7 +18,7 @@ The canonical preview uses Supabase project ID `coengineers-learner-base`, datab
 
 ## Putting a copy online
 
-The founder owns the GitHub, Cloudflare and Supabase accounts. Follow [Staging and Going live](DEVELOPING.md#staging) with `scripts/deploy-hosted.mjs`. Dry runs show what the command would do. Live changes need `--yes`.
+The founder owns the GitHub, Cloudflare and Supabase accounts. Follow [Staging and Going live](DEVELOPING.md#staging) with `scripts/deploy-hosted.mjs`. Dry runs show what the command would do. Changes to the copies online need `--yes`.
 
 - The script sets the Worker names from the app's repository name. Staging uses `APP_ENV=uat`. Live uses `APP_ENV=production`. Each has its own Supabase project and password.
 - The script reads `.local/supabase-token` for the Supabase CLI and Management API. It sets hosted sign-in through the Management API. The checked-in Supabase config is for the local stack. [Supabase Auth settings](https://supabase.com/docs/reference/api/v1-update-auth-service-config)

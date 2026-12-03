@@ -33,7 +33,7 @@ import {
   hostedAuth,
   prepareStagingMembers,
   projectKeys,
-  supabaseApi,
+  supabaseOrganisation,
   supabaseRef,
 } from "./hosted-supabase.mjs";
 import {
@@ -54,15 +54,16 @@ const descriptions = {
   create: "Make a separate Supabase database and set up email sign-in.",
   database: "Apply this app's database changes to this copy.",
   deploy: "Build the app, record the way back and put this version online.",
-  members:
-    "Make two practice members in staging so you can check member privacy.",
+  members: "Make two test members in staging so you can check member privacy.",
   back: "Put back the previous app version and check the address.",
   domain:
     "Move the live app to your own address and update sign-in and payments.",
   forget:
     "Remove the saved Supabase token and any live Stripe key file left here.",
 };
-const readOnly = ["check", "plan"];
+const needsYes = ["create", "database", "deploy", "members", "back", "domain"];
+const freeAddressHelp =
+  "In Cloudflare, open Workers & Pages and choose a name for your free address. Then tell Claude Code the name.";
 
 function options() {
   let parsed;
@@ -97,7 +98,7 @@ function options() {
       "Choose a hosted step and use --target staging or --target production.",
     );
   if (step === "members" && target !== "staging")
-    throw new StepError("Practice members are for staging only.");
+    throw new StepError("Test members are for staging only.");
   if (step === "domain" && target !== "production")
     throw new StepError("A custom domain is for the live app only.");
   if (
@@ -181,7 +182,7 @@ function preview(args) {
       "supabase --version",
       "pnpm --version",
       "wrangler whoami --json",
-      "Supabase: GET /v1/projects with [hidden]",
+      "Supabase: GET /v1/organizations with [hidden]",
       "Read the entry in hosted.json.",
     ],
     "key-file": [
@@ -232,9 +233,9 @@ function preview(args) {
     ],
     members: [
       "Supabase: GET /v1/projects/<project-ref>/api-keys with [hidden]",
-      "Supabase: POST /auth/v1/token to check both practice sign-ins.",
-      "Supabase: POST /auth/v1/admin/users if either practice member needs an account.",
-      "Save the practice sign-ins [hidden] privately.",
+      "Supabase: POST /auth/v1/token to check both test sign-ins.",
+      "Supabase: POST /auth/v1/admin/users if either test member needs an account.",
+      "Save the test sign-ins [hidden] privately.",
     ],
     back: [
       status,
@@ -351,9 +352,7 @@ function resolveWorker({ target, settings, entry, other }) {
     return { name, address: httpsAddress(entry.address) };
   }
   if (!dnsLabel(settings.workersDevSubdomain))
-    throw new StepError(
-      "In Cloudflare, open Workers & Pages and register your workers.dev subdomain. Save its name in hosted.json.",
-    );
+    throw new StepError(freeAddressHelp);
   return {
     name,
     address:
@@ -395,21 +394,29 @@ async function check(args) {
     missing.push("the Supabase tool. Follow the local setup instructions.");
   if (tool("pnpm", ["--version"]).status !== 0)
     missing.push("pnpm. Follow the local setup instructions.");
+  let config;
+  try {
+    config = configuration(args.target);
+    if (!dnsLabel(config.settings.workersDevSubdomain))
+      missing.push(freeAddressHelp);
+    else resolveWorker({ ...args, ...config });
+  } catch {
+    missing.push(
+      "a valid entry in hosted.json. Check the names and addresses for both copies.",
+    );
+  }
   if (!readOptional(tokenFile).trim())
     missing.push("your Supabase access token. Open the token file first.");
   else {
     try {
-      await supabaseApi("projects");
-    } catch {
-      missing.push("a working Supabase access token. Check it in Supabase.");
+      await supabaseOrganisation(config?.settings.supabaseOrganisation);
+    } catch (error) {
+      missing.push(
+        error instanceof StepError
+          ? error.message
+          : "a working Supabase access token. Check it in Supabase.",
+      );
     }
-  }
-  try {
-    resolveWorker({ ...args, ...configuration(args.target) });
-  } catch {
-    missing.push(
-      "a valid entry in hosted.json. Check the two copies and your workers.dev subdomain.",
-    );
   }
   if (!missing.length) console.log("Ready for " + args.target + ".");
   else {
@@ -554,7 +561,7 @@ async function change(args) {
       privateState,
       otherRef: other.supabaseProjectRef,
     });
-    await hostedAuth(created, address, target);
+    await hostedAuth(created, address, { enableSignup: true });
     Object.assign(entry, {
       workerName: name,
       address,
@@ -576,7 +583,7 @@ async function change(args) {
   }
   if (step === "members") {
     await prepareStagingMembers(ref);
-    console.log("Both staging practice members are ready.");
+    console.log("Both staging test members are ready.");
     return;
   }
   const { name, address } = resolveWorker(args);
@@ -650,7 +657,7 @@ async function change(args) {
       "Cloudflare could not attach the domain. Check that the domain is on this Cloudflare account.",
     );
     uploadWorkerSettings(target, name, { APP_ORIGIN: next });
-    await hostedAuth(ref, next, target, address);
+    await hostedAuth(ref, next, { previousAddress: address });
     if (entry.stripeWebhookEndpointId) {
       if (!stripeId(entry.stripeWebhookEndpointId, "we_"))
         throw new StepError("Check the Stripe webhook entry in hosted.json.");
@@ -709,11 +716,7 @@ async function change(args) {
 async function main() {
   const args = options();
   const { step, target, yes } = args;
-  if (
-    args["dry-run"] ||
-    step === "plan" ||
-    (!readOnly.includes(step) && !yes)
-  ) {
+  if (args["dry-run"] || step === "plan" || (needsYes.includes(step) && !yes)) {
     preview(args);
     return;
   }

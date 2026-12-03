@@ -28,16 +28,12 @@ function passes(result: ReturnType<typeof fixture.hosted>) {
 
 describe("hosted app commands", () => {
   it.each([
-    ["key-file", "staging", "--name", "supabase-token"],
-    ["key-file", "production", "--name", "stripe"],
-    ["login", "staging"],
     ["create", "staging"],
     ["database", "production"],
     ["deploy", "staging"],
     ["members", "staging"],
     ["back", "production"],
     ["domain", "production", "--domain", "example.test"],
-    ["forget", "staging"],
   ])(
     "previews %s for %s until the founder says yes",
     (step, target, ...args) => {
@@ -52,30 +48,38 @@ describe("hosted app commands", () => {
     },
   );
 
-  it("opens private paste files without replacing a saved value and forgets them on request", () => {
-    passes(
-      fixture.hosted(
-        "key-file",
-        "staging",
-        "--name",
-        "supabase-token",
-        "--yes",
-      ),
-    );
+  it("runs local sign-in and file steps without yes and accepts the old flag", () => {
+    passes(fixture.hosted("login", "staging"));
+    passes(fixture.hosted("login", "production", "--yes"));
+    passes(fixture.hosted("key-file", "staging", "--name", "supabase-token"));
     expect(fixture.read(".local/supabase-token")).toBe(fake.token);
+    passes(fixture.hosted("key-file", "production", "--name", "stripe"));
     passes(
       fixture.hosted("key-file", "production", "--name", "stripe", "--yes"),
     );
     expect(fixture.read(".prod.vars")).toBe("STRIPE_SECRET_KEY=\n");
     expect(statSync(fixture.file(".prod.vars")).mode & 0o777).toBe(0o600);
+    passes(fixture.hosted("forget", "production"));
     passes(fixture.hosted("forget", "production", "--yes"));
     expect(existsSync(fixture.file(".prod.vars"))).toBe(false);
     expect(existsSync(fixture.file(".local/supabase-token"))).toBe(false);
     expect(fixture.calls()).toEqual([
+      "wrangler login",
+      "wrangler login",
       "open -e .local/supabase-token",
+      "open -e .prod.vars",
       "open -e .prod.vars",
     ]);
   });
+
+  it.each([["login"], ["key-file", "--name", "supabase-token"], ["forget"]])(
+    "requires a target for %s",
+    (...args) => {
+      const result = fixture.run("deploy-hosted", args);
+      expect(result.status).toBe(1);
+      expect(fixture.calls()).toEqual([]);
+    },
+  );
 
   it("checks tools and sign-ins without exposing their output", () => {
     const settings = fixture.settings();
@@ -89,13 +93,36 @@ describe("hosted app commands", () => {
       "wrangler whoami --json",
       "supabase --version",
       "pnpm --version",
-      "GET api.supabase.com/v1/projects",
+      "GET api.supabase.com/v1/organizations",
     ]);
+  });
+
+  it("gives the exact Cloudflare instruction when the free address name is missing", () => {
+    const result = fixture.hosted("check", "staging");
+    expect(result.status).toBe(1);
+    expect(result.stdout.trim()).toBe(
+      "Missing: In Cloudflare, open Workers & Pages and choose a name for your free address. Then tell Claude Code the name.",
+    );
+  });
+
+  it("asks the founder to choose between several Supabase organisations only until one is saved", () => {
+    const settings = fixture.settings();
+    settings.workersDevSubdomain = "test";
+    fixture.write("hosted.json", JSON.stringify(settings));
+    fixture.state({ organisations: [{ slug: "first" }, { slug: "second" }] });
+    const result = fixture.hosted("check", "staging");
+    expect(result.status).toBe(1);
+    expect(result.stdout.trim()).toBe(
+      "Missing: In Supabase, choose the organisation that should own your app. Then tell Claude Code its short name.",
+    );
+    settings.supabaseOrganisation = "second";
+    fixture.write("hosted.json", JSON.stringify(settings));
+    passes(fixture.hosted("check", "staging"));
   });
 
   it("creates a separate project, waits for it, then sets email sign-in", () => {
     const settings = fixture.settings();
-    settings.staging.address = "https://practice-staging.example.test";
+    settings.staging.address = "https://test-staging.example.test";
     settings.production.supabaseProjectRef = fake.productionRef;
     fixture.write("hosted.json", JSON.stringify(settings));
     fixture.state({ region: "eu-central-1" });
@@ -158,7 +185,7 @@ describe("hosted app commands", () => {
     expect(fixture.calls().join("\n")).not.toContain("db push");
   });
 
-  it("uses staging without a backup and makes both practice members only once", () => {
+  it("uses staging without a backup and makes both test members only once", () => {
     fixture.setup("staging");
     passes(fixture.hosted("database", "staging", "--yes"));
     expect(fixture.calls().join("\n")).not.toContain("db dump");
@@ -169,8 +196,8 @@ describe("hosted app commands", () => {
     ).toHaveLength(2);
     const membersFile = fixture.file(".local/hosted-staging-members.json");
     const members = JSON.parse(readFileSync(membersFile, "utf8"));
-    expect(members.a.email).toMatch(/@example\.test$/);
-    expect(members.b.email).toMatch(/@example\.test$/);
+    expect(members.a.email).toMatch(/^member-a-[0-9a-f]{12}@example\.test$/);
+    expect(members.b.email).toMatch(/^member-b-[0-9a-f]{12}@example\.test$/);
     expect(members.a.password).not.toBe(members.b.password);
     expect(statSync(membersFile).mode & 0o777).toBe(0o600);
   });
@@ -187,7 +214,7 @@ describe("hosted app commands", () => {
     const result = fixture.hosted("deploy", "production", "--yes");
     passes(result);
     expect(result.stdout.trim().split("\n").at(-1)).toBe(
-      "Your live app is running: https://practice-production.example.test",
+      "Your live app is running: https://test-production.example.test",
     );
     expect(existsSync(fixture.file(".prod.vars"))).toBe(false);
     expect(
@@ -197,18 +224,18 @@ describe("hosted app commands", () => {
     ).toEqual([fake.first, fake.third]);
     expect(fixture.calls()).toEqual([
       "pnpm build",
-      "wrangler deployments status --env production --name practice-production --json",
+      "wrangler deployments status --env production --name test-production --json",
       "GET api.supabase.com/v1/projects/" + fake.productionRef + "/api-keys",
       "GET api.stripe.com/v1/prices",
       expect.stringMatching(/^GET api\.stripe\.com\/v1\/products\/app_/),
       "POST api.stripe.com/v1/products",
       "POST api.stripe.com/v1/prices",
       "POST api.stripe.com/v1/webhook_endpoints",
-      "wrangler deploy --env production --name practice-production --keep-vars",
-      "wrangler secret bulk --env production --name practice-production",
-      "GET practice-production.example.test/api/health",
-      "GET practice-production.example.test/api/ready",
-      "wrangler deployments status --env production --name practice-production --json",
+      "wrangler deploy --env production --name test-production --keep-vars",
+      "wrangler secret bulk --env production --name test-production",
+      "GET test-production.example.test/api/health",
+      "GET test-production.example.test/api/ready",
+      "wrangler deployments status --env production --name test-production --json",
     ]);
   });
 
@@ -244,7 +271,7 @@ describe("hosted app commands", () => {
     ],
     [
       "HTTP",
-      { address: "http://practice-production.example.test" },
+      { address: "http://test-production.example.test" },
       "hosted HTTPS address",
     ],
     [
@@ -290,13 +317,13 @@ describe("hosted app commands", () => {
     const result = fixture.hosted("back", "staging", "--yes");
     passes(result);
     expect(result.stdout.trim().split("\n").at(-1)).toBe(
-      "Put back the version from 2026-12-02. Your staging app is running: https://practice-staging.example.test",
+      "Put back the version from 2026-12-02. Your staging app is running: https://test-staging.example.test",
     );
     expect(fixture.settings().staging.versions.at(-1).id).toBe(fake.second);
     expect(fixture.calls()).toContain(
       "wrangler rollback " +
         fake.second +
-        " --env staging --name practice-staging --yes --message Restore previous version",
+        " --env staging --name test-staging --yes --message Restore previous version",
     );
   });
 
@@ -322,7 +349,7 @@ describe("hosted app commands", () => {
     });
     expect(fixture.read("wrangler.jsonc")).toContain('"custom_domain": true');
     expect(fixture.calls()).toContain(
-      "wrangler triggers deploy --env production --name practice-production",
+      "wrangler triggers deploy --env production --name test-production",
     );
     expect(fixture.calls()).toContain(
       "POST api.stripe.com/v1/webhook_endpoints/we_FAKE",
@@ -339,11 +366,11 @@ describe("course checks with an app stub", () => {
       ".local/hosted-staging-members.json",
       JSON.stringify({
         a: {
-          email: "practice-a@example.test",
+          email: "member-a-001122334455@example.test",
           password: "FAKE_MEMBER_A_PASSWORD",
         },
         b: {
-          email: "practice-b@example.test",
+          email: "member-b-001122334466@example.test",
           password: "FAKE_MEMBER_B_PASSWORD",
         },
       }),

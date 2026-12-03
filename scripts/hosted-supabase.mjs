@@ -55,6 +55,32 @@ export async function supabaseApi(
   );
 }
 
+export async function supabaseOrganisation(account) {
+  let organisations;
+  try {
+    organisations = await supabaseApi("organizations");
+    if (!Array.isArray(organisations)) throw Error();
+  } catch {
+    throw new StepError(
+      "a working Supabase access token. Check it in Supabase.",
+    );
+  }
+  if (!organisations.length)
+    throw new StepError(
+      "a Supabase organisation. Create one in your Supabase account.",
+    );
+  const chosen =
+    organisations.length === 1
+      ? organisations[0]
+      : account &&
+        organisations.find(({ slug, id }) => [slug, id].includes(account));
+  if (!chosen)
+    throw new StepError(
+      "In Supabase, choose the organisation that should own your app. Then tell Claude Code its short name.",
+    );
+  return chosen.slug ?? chosen.id;
+}
+
 export async function createProject({
   name,
   region,
@@ -64,21 +90,12 @@ export async function createProject({
   otherRef,
 }) {
   if (!privateState.ref) {
-    const orgs = await supabaseApi("organizations");
-    const chosen = account
-      ? orgs.find(({ slug, id }) => [slug, id].includes(account))
-      : orgs.length === 1
-        ? orgs[0]
-        : null;
-    if (!chosen)
-      throw new StepError(
-        "Set supabaseOrganisation in hosted.json to the slug of your own Supabase organisation.",
-      );
+    const organisation = await supabaseOrganisation(account);
     const password = randomBytes(32).toString("base64url");
     const created = await supabaseApi("projects", "POST", {
       name,
       region,
-      organization_slug: chosen.slug ?? chosen.id,
+      organization_slug: organisation,
       db_pass: password,
     });
     if (
@@ -106,7 +123,11 @@ export async function createProject({
   );
 }
 
-export async function hostedAuth(ref, address, target, previousAddress) {
+export async function hostedAuth(
+  ref,
+  address,
+  { previousAddress, enableSignup },
+) {
   const settings = await supabaseApi("projects/" + ref + "/config/auth");
   const existing = (settings?.uri_allow_list ?? "")
     .split(",")
@@ -122,7 +143,7 @@ export async function hostedAuth(ref, address, target, previousAddress) {
     uri_allow_list: [...urls].join(","),
     password_min_length: 12,
     mailer_autoconfirm: false,
-    ...(target === "staging" ? { disable_signup: true } : {}),
+    ...(enableSignup ? { disable_signup: false } : {}),
   });
 }
 
@@ -230,7 +251,12 @@ export async function prepareStagingMembers(ref) {
         ["a", "b"].map((letter) => [
           letter,
           {
-            email: "practice-" + letter + "@example.test",
+            email:
+              "member-" +
+              letter +
+              "-" +
+              randomBytes(6).toString("hex") +
+              "@example.test",
             password: randomBytes(24).toString("base64url"),
           },
         ]),

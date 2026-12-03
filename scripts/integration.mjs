@@ -58,12 +58,11 @@ try {
   assert.ok((await client().from("profiles").select("*")).error);
   const path = aId + "/isolation-proof.txt";
   await a.storage.from("private-files").remove([path]);
+  const testFile = new Blob(["Test file for the integration check."], {
+    type: "text/plain",
+  });
   assert.equal(
-    (
-      await a.storage
-        .from("private-files")
-        .upload(path, new Blob(["synthetic"], { type: "text/plain" }))
-    ).error,
+    (await a.storage.from("private-files").upload(path, testFile)).error,
     null,
   );
   assert.ok((await b.storage.from("private-files").download(path)).error);
