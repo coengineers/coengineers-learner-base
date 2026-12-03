@@ -1,4 +1,19 @@
-# Recovery: local proof and production limits
+# How to go back
+
+If an update breaks your app, tell Claude Code what happened and which copy you are using. The saved version lets Claude Code put the earlier app back. Try the same journey once the address answers again.
+
+```sh
+node scripts/deploy-hosted.mjs back --target staging --yes
+node scripts/deploy-hosted.mjs back --target production --yes
+```
+
+Claude Code uses the command for the copy you chose. Your app keeps the current address. Database changes and payments stay as they are.
+
+Before each live database change, Claude Code saves a private backup in `.local/backups/`. Keep it safe. A database backup contains member records and file listings. Saved files need their own backup for recovery.
+
+If members have used the app since the backup, restoring it can lose their work. Ask Claude Code to check what changed. A new database change can repair the issue and keep newer records. If you need the backup, first try restoring it into a separate database and check sign-in, member access and the affected journey before anyone touches live data.
+
+## Developer recovery drill
 
 ## Verified local drill
 

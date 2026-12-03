@@ -21,7 +21,9 @@ let failures = 0;
 for (const p of paths) {
   if (p === "pnpm-lock.yaml" || p === "scripts/secret-scan.mjs") continue;
   if (
-    /^(?:\.env(?!\.example)|\.dev.vars|\.local\/|node_modules\/|dist\/)/.test(p)
+    /^(?:\.env(?!\.example)|\.dev\.vars|\.prod\.vars|\.local\/|node_modules\/|dist\/)/.test(
+      p,
+    )
   ) {
     console.error("Excluded material in source: " + p);
     failures++;

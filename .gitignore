@@ -3,6 +3,7 @@ dist/
 .env*
 !.env.example
 .dev.vars*
+.prod.vars*
 .wrangler/
 supabase/.temp/
 supabase/.branches/

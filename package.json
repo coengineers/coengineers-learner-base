@@ -23,7 +23,6 @@
     "verify:source": "pnpm lint && pnpm typecheck && pnpm test && pnpm build && node scripts/secret-scan.mjs && pnpm audit --audit-level moderate",
     "verify:browsers": "supabase db lint --local --schema public --fail-on warning && pnpm test:e2e",
     "verify": "pnpm verify:source && pnpm verify:browsers",
-    "online": "pnpm build && wrangler deploy --env online --keep-vars",
     "provision": "node scripts/provision.mjs"
   },
   "dependencies": {

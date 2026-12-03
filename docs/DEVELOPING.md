@@ -24,7 +24,7 @@ Try adding your name, saving a file, downloading it, signing out and signing bac
 node scripts/start-local.mjs --stop
 ```
 
-The first start sets a database project ID for this folder in `supabase/config.toml`. Keep that change local. The reviewer for automated checks lives under `.local/`. Keep that folder private.
+The first start sets a database project ID for this folder in `supabase/config.toml`. Keep that change local. The two practice members live under `.local/`. Keep that folder private.
 
 ## Take screenshots
 
@@ -68,6 +68,71 @@ pnpm db:reset --confirm-local-reset
 ```
 
 This is irreversible for local data. It cannot target hosted Supabase. Save anything you want to keep first.
+
+## Staging
+
+Staging is a copy online for you to try before you invite customers. It uses its own practice database and Stripe test mode. The sign-in page is reachable at its address. New sign-ups are closed and practice accounts keep member pages private. Use practice data here.
+
+1. In Cloudflare, open **Workers & Pages** and register a **workers.dev** subdomain. Claude Code saves the subdomain name in `workersDevSubdomain` in `hosted.json`. Use the name before `.workers.dev`.
+2. Say yes when Claude Code asks to sign in and open your token file. On the Cloudflare page, press **Allow**. Make a personal access token in your Supabase account. Paste it into the file Claude opens, then save and close it. If you have more than one Supabase organisation, choose the one you own. Claude Code saves its slug as `supabaseOrganisation` in `hosted.json`.
+3. Claude Code shows what it will do in the plan. On your yes, it makes the staging database, applies the app's database changes, puts the app online and prepares two practice members.
+4. Open the staging address and try your journey. Ask Claude Code to run the member and speed checks and try the journeys again.
+
+Claude Code runs these commands.
+
+```sh
+node scripts/deploy-hosted.mjs login --target staging --yes
+node scripts/deploy-hosted.mjs key-file --target staging --name supabase-token --yes
+node scripts/deploy-hosted.mjs check --target staging
+node scripts/deploy-hosted.mjs plan --target staging
+node scripts/deploy-hosted.mjs create --target staging --yes
+node scripts/deploy-hosted.mjs database --target staging --yes
+node scripts/deploy-hosted.mjs deploy --target staging --yes
+node scripts/deploy-hosted.mjs members --target staging --yes
+node scripts/journeys.mjs --target staging
+node scripts/member-check.mjs --target staging
+node scripts/performance.mjs --target staging
+```
+
+If an update breaks a journey, ask Claude Code to put back the previous staging version. Check the same journey again.
+
+```sh
+node scripts/deploy-hosted.mjs back --target staging --yes
+```
+
+## Going live
+
+Go live after you have tried the staging journeys. The live app gets its own database and, if you take payments, your live Stripe settings. Keep your staging accounts and practice data on staging.
+
+1. Claude Code checks the sign-ins and shows the live plan. On your yes, it makes the live database. Before applying database changes, it saves a private backup on your computer.
+2. For payments, open the live Stripe key file. Paste your live key after the equals sign, save it and close the editor. Claude Code sends the settings to Cloudflare and removes the file. On a later deploy, open it and paste the key again.
+3. Put your domain in the same Cloudflare account. Ask Claude Code to connect the app to it. If payments are in use, open the live key file again so Claude Code can move the webhook to the new address. The app returns people to the new address when they confirm their email or reset a password.
+4. Set up an email sender in Supabase before inviting customers. Try sign-up, email confirmation, password recovery and sign-in on your own address. If you take payments, check the live price and webhook in Stripe before inviting anyone. [Hosted email sign-in](MAINTAINER.md#hosted-email-sign-in)
+
+Claude Code runs these commands. Replace `example.co.uk` with your own domain. Use the key-file command before deploy and again before domain if the app takes payments.
+
+```sh
+node scripts/deploy-hosted.mjs check --target production
+node scripts/deploy-hosted.mjs plan --target production
+node scripts/deploy-hosted.mjs create --target production --yes
+node scripts/deploy-hosted.mjs database --target production --yes
+node scripts/deploy-hosted.mjs key-file --target production --name stripe --yes
+node scripts/deploy-hosted.mjs deploy --target production --yes
+node scripts/deploy-hosted.mjs key-file --target production --name stripe --yes
+node scripts/deploy-hosted.mjs domain --target production --domain example.co.uk --yes
+```
+
+If a live update breaks, Claude Code can put back the previous app version. If data changed, keep the backup and read [How to go back](RECOVERY.md) before anyone restores it.
+
+```sh
+node scripts/deploy-hosted.mjs back --target production --yes
+```
+
+When you finish, you can ask Claude Code to remove the saved access token and any live Stripe key file left on this computer.
+
+```sh
+node scripts/deploy-hosted.mjs forget --target production --yes
+```
 
 ## A second working copy on one computer
 
