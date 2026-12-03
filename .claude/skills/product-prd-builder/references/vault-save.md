@@ -29,7 +29,7 @@ Use the GitHub tools, in this order:
 ## Say what happened
 
 - Every file on the default branch matches: "Great. Saved and merged into your vault on GitHub." Then a link to each file. Nothing about branches, reading back or how you checked.
-- The merge was refused twice, or the merge tool is missing or blocked: give the pull request's link and say "Open this link, press **Merge pull request**, then **Confirm merge**, and tell me." When they say it is merged, do step 7 and report.
+- The merge was refused twice, or the merge tool is missing or blocked: give the pull request's link and say, word for word, as the Do page says it: "If Claude cannot finish a save on its own, it asks you to press Merge. A pull request is its suggested change, waiting for your yes; merging adds it to your vault. Open its link, press **Merge pull request**, then **Confirm merge**, and tell me." When they say it is merged, do step 7 and report. This is the only fallback: never suggest adding or editing files on GitHub yourself, or any other way to save.
 - Anything else failed: one line naming the step that failed and what is on GitHub now. Never claim more than you read.
 
 The first time each GitHub tool runs, Claude asks the founder to allow it. If they ask, say: "Press **Always allow**. I'll still show you every save and wait for your yes."

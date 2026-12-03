@@ -14,9 +14,11 @@ Never move a task, change its title, brief or done means, add a task, or touch a
 
 ## The link
 
-At the build turn, if the task was found: "To save it in Build Now later, copy this page's link and paste it here." The link must start with `https://`. No link given, or a week whose page stays private: use the week's vault file on GitHub, from the default branch, instead.
+At the build turn, if the task was found: "To save it in Build Now later, copy this page's link and paste it here." The link must start with `https://`. No link given, or a week whose page stays private: use the week's vault file on GitHub, from the default branch, instead. In Claude Code you already have the page's link (the published page, or `docs/week-N.html` on GitHub after the save): use it and do not ask for one.
 
 ## After the save is confirmed on main
+
+Only when the save is on main and the done test is met. Done test not met: offer only to save the link ("Would you like me to save the <artifact> link on your Week N task in Build Now? I'll leave it open until <what is left>."), then `set_output` and `get_task`, never `complete_task`.
 
 Ask the week's line: "Would you like me to save the <artifact> link on your Week N task in Build Now and mark it done?"
 
