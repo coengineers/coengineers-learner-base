@@ -1,6 +1,6 @@
+import { commandOutput, supabaseCommand } from "./local-tools.mjs";
 import { writeFile } from "node:fs/promises";
 import { randomBytes } from "node:crypto";
-import { execFileSync } from "node:child_process";
 import os from "node:os";
 import { createClient } from "@supabase/supabase-js";
 import { parseArgs } from "node:util";
@@ -43,12 +43,9 @@ async function stagingSpeed() {
 async function localSpeed(seconds) {
   const rps = 20;
   const maxConcurrency = 100;
-  const status = JSON.parse(
-    execFileSync("supabase", ["status", "-o", "json"], {
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "ignore"],
-    }),
-  );
+  const statusOutput = commandOutput(supabaseCommand(), "status", "-o", "json");
+  if (!statusOutput) throw Error("Start the local database and try again.");
+  const status = JSON.parse(statusOutput);
   if (new URL(status.API_URL).hostname !== "127.0.0.1")
     throw Error("Local smoke only.");
   const client = createClient(status.API_URL, status.ANON_KEY, {

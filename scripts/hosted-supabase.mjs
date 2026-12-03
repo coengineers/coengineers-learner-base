@@ -10,6 +10,8 @@ import {
   saveJson,
 } from "./private-settings.mjs";
 
+import { supabaseCommand } from "./local-tools.mjs";
+
 export const supabaseRef = (ref) =>
   typeof ref === "string" && /^[a-z0-9]{20}$/.test(ref);
 
@@ -183,10 +185,11 @@ export function changeDatabase(target, ref, privateState) {
     PGSERVICEFILE: undefined,
   };
   localFolder();
+  const [file, ...prefix] = supabaseCommand();
   const workdir = mkdtempSync(".local/hosted-" + target + "-db-");
   const supabase = (args, message) =>
     requireTool(
-      tool("supabase", [...args, "--workdir", workdir, "--yes"], { env }),
+      tool(file, [...prefix, ...args, "--workdir", workdir, "--yes"], { env }),
       message,
     );
   try {

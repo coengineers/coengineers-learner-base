@@ -1,13 +1,10 @@
-import { execFileSync } from "node:child_process";
+import { commandOutput, supabaseCommand } from "../../scripts/local-tools.mjs";
 import { memberA } from "./members";
 import { createClient } from "@supabase/supabase-js";
 export default async function setup() {
-  const status = JSON.parse(
-    execFileSync("supabase", ["status", "-o", "json"], {
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "ignore"],
-    }),
-  );
+  const statusOutput = commandOutput(supabaseCommand(), "status", "-o", "json");
+  if (!statusOutput) throw Error("Start the local database and try again.");
+  const status = JSON.parse(statusOutput);
   if (new URL(status.API_URL).hostname !== "127.0.0.1")
     throw Error("Tests require local Supabase.");
   const fixture = memberA();

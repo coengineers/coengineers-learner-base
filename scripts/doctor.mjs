@@ -1,5 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
+import { pnpmCommand, supabaseCommand } from "./local-tools.mjs";
 const checks = [
   [
     "Node 22.19+",
@@ -8,15 +9,12 @@ const checks = [
       if (major < 22 || (major === 22 && minor < 19)) throw Error();
     },
   ],
-  ["pnpm", () => execFileSync("pnpm", ["--version"], { stdio: "ignore" })],
+  ["pnpm", () => pnpmCommand()],
   [
     "Docker running",
     () => execFileSync("docker", ["info"], { stdio: "ignore" }),
   ],
-  [
-    "Supabase CLI",
-    () => execFileSync("supabase", ["--version"], { stdio: "ignore" }),
-  ],
+  ["Supabase CLI", () => supabaseCommand()],
   [
     "Dependencies installed",
     () => {

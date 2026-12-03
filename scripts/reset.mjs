@@ -1,5 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, realpathSync } from "node:fs";
+import { supabaseCommand } from "./local-tools.mjs";
 if (!process.argv.includes("--confirm-local-reset"))
   throw Error(
     "This removes local data. Run pnpm db:reset --confirm-local-reset only when ready.",
@@ -15,7 +16,10 @@ if (
   !(record?.id === currentId && record?.folder === realpathSync("."))
 )
   throw Error("Unexpected project.");
-execFileSync("supabase", ["db", "reset", "--local"], { stdio: "inherit" });
+const [supabase, ...args] = supabaseCommand();
+execFileSync(supabase, [...args, "db", "reset", "--local"], {
+  stdio: "inherit",
+});
 execFileSync(process.execPath, ["scripts/local-setup.mjs"], {
   stdio: "inherit",
 });

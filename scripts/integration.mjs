@@ -1,14 +1,11 @@
+import { commandOutput, supabaseCommand } from "./local-tools.mjs";
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { createClient } from "@supabase/supabase-js";
-const status = JSON.parse(
-  execFileSync("supabase", ["status", "-o", "json"], {
-    encoding: "utf8",
-    stdio: ["ignore", "pipe", "ignore"],
-  }),
-);
+const statusOutput = commandOutput(supabaseCommand(), "status", "-o", "json");
+if (!statusOutput) throw Error("Start the local database and try again.");
+const status = JSON.parse(statusOutput);
 assert.equal(new URL(status.API_URL).hostname, "127.0.0.1");
 const client = () =>
   createClient(status.API_URL, status.ANON_KEY, {

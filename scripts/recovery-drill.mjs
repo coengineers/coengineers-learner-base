@@ -6,6 +6,8 @@ import path from "node:path";
 import { randomBytes, createHash } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 
+import { supabaseCommand } from "./local-tools.mjs";
+
 const rootArgument = process.argv[2];
 const expectedProject = process.argv[3];
 if (
@@ -32,7 +34,10 @@ const run = (command, args, input) =>
     stdio: ["pipe", "pipe", "pipe"],
     maxBuffer: 64 * 1024 * 1024,
   });
-const status = JSON.parse(run("supabase", ["status", "-o", "json"]));
+const [supabase, ...supabaseArgs] = supabaseCommand();
+const status = JSON.parse(
+  run(supabase, [...supabaseArgs, "status", "-o", "json"]),
+);
 const api = new URL(status.API_URL);
 assert.equal(api.hostname, "127.0.0.1");
 assert.notEqual(api.port, "58321");
@@ -160,7 +165,7 @@ try {
   );
 
   stage = "reset";
-  run("supabase", ["db", "reset", "--local"]);
+  run(supabase, [...supabaseArgs, "db", "reset", "--local"]);
   assert.equal(sql("select count(*) from auth.users;"), "0");
   assert.equal(sql("select count(*) from public.profiles;"), "0");
   assert.equal(sql("select count(*) from storage.objects;"), "0");
