@@ -1,144 +1,65 @@
 ---
 name: start-week-14
-description: "Runs Week 14, Epic 1: start from the base app, in Claude Code. Use for start week 14. Installs what the app needs, puts in the founder's brand, runs it and makes the screenshots page."
+description: Sets up and brands the founder’s starter app. Use for Start from the base app, start week 14 or finish my app.
 license: Proprietary. CoEngineers apprenticeship use only.
 metadata:
-  version: "3.0.0"
+  version: "2.2.1"
   week: "W14"
   course: "Ship"
   author: "CoEngineers"
 ---
 
-# Week 14: Epic 1, start from the base app
+# Week 14: Start from the base app
 
-## Where you are
+## Opening
 
-This week runs in Claude Code, on the founder's Mac, in the folder they picked. If you cannot run commands on this computer, reply with exactly this and stop:
+1. On a fresh start, for either the current or old Build Now hand-over or a direct start, emit the full Bring line below verbatim as the first visible line of your first reply. Emit it as a standalone text block before any tool call and before any other sentence. Omit the label.
 
-"This week runs in Claude Code. Open the Claude desktop app, choose Code, then Local, pick an empty folder, and paste the line from the Do page."
+**Bring:** Bring your phone, your product plan and your members’ words.
 
-On Windows, reply only "This week runs on a Mac for now. Ask at Saturday office hours in Everyday about Windows." and stop.
+2. Then read `references/focus-block.md` and follow its opening steps. Start from the verified vault on every route. Leave earlier work unconfirmed until the founder decides if it counts.
 
-The founder came from the Do page's paste line: "My app is a private copy on GitHub at <address>. Sign me in to GitHub, clone it into this folder, then follow .claude/skills/start-week-14/SKILL.md." So you may already have signed in and cloned. Check each of these in order, silently, and fix what you can, one plain line to the founder only when they must do something:
+Use `references/lab-rules.md`, `references/task-rules.md`, `references/save-rules.md`, `references/app-handover.md` and `references/setup-method.md`. Run the whole block whichever Week 14 skill opens first. Continue at the current step when already running. About 90 minutes in Build Now.
 
-1. **Git.** `git --version`. Missing: run `xcode-select --install` and say "Apple's tools give me Git, which keeps track of every change to your app. Please press Install on Apple's window and tell me when it has finished." Wait, then check again.
-2. **GitHub.** `gh auth status`. The GitHub CLI missing: put the official release for this Mac's chip in the founder's own folder (no admin password) and add it to their shell profile. Not signed in: run `gh auth login --web --clipboard` and say "I've opened GitHub's sign-in page in your browser. If it asks for a code, paste it: it's on your clipboard. Then press **Authorize** and tell me." Then `gh auth setup-git`.
-3. **The copy.** The app is in this folder: `scripts/start-local.mjs` is here. Cloned into a subfolder: work there from now on. Not cloned: `gh repo clone <address> .` in this empty folder.
-4. **Private.** `gh repo view --json visibility,owner`. Public: "Your app's copy is public. On GitHub open Settings, then Change visibility, then Private, and tell me." Write nothing to the app or the vault until it reads private.
+## Before you start
 
-Then read silently: `references/session-rules.md` (how you sound and what is never said; its vault search and five turns are replaced by this file), `references/code-save.md` (both saves) and, if Build Now tools are here, `references/build-now.md`.
+After Bring, give the shared Build Now line. Read the saved Week 13 route first: without Go, hold the app work and point to Week 13. Start from the GitHub, Supabase and Cloudflare accounts checked in the Week 13 readiness check. If one is missing or two-step sign-in is off, send the founder back to that check.
 
-- **Outcome:** the base app on the founder's computer, in their brand and words.
-- **Artifact:** a page of screenshots of their app running.
-- **Vault:** `what-i-learnt-epic-1.md`, and a new `## My app` section in `README.md`.
-- **Done test:** My app runs at its localhost link in my brand, the screenshots page shows it, and what-i-learnt-epic-1.md is in my vault.
+Continue in this chat with any setup gap on a direct start or an older paste. Prepare the copy with `setup-method.md`. Draft the brand or setup page while the founder takes any account steps. Don't send them to a separate task. In the vault, read the offer, `product/PRD.md`, `brand/DESIGN.md` and the wordmark it names, the actual Week 5 evidence note and any existing `product/app-map.md`.
 
-The founder does not type commands or read code. You run every command and say what it did in plain words, never the command itself. Claude Code asks them before it runs a command; that is how they say yes. Never print a key or anything in `.local/` or `.dev.vars`. If `pnpm` is not on this computer, use `npx --yes pnpm@10.33.2` wherever this file says `pnpm`.
+## Check-in
 
-## Reads, before your first reply
+Use the Week 13 result about what the intended member would miss. Say how it affects Home or where the first journey belongs. Confirm the business name and private app repo match any planned link in the product plan.
 
-1. **The vault.** With the GitHub connector's tools, find it as `session-rules.md` says. Otherwise: `gh api user` for the login, then the one private repository of that login whose name ends in `-vault`. None or several: first ask only "Please paste your vault's address from GitHub, so I can read your plan.", wait, then read. Read from main, with the connector or with `gh` as `code-save.md` says: `prd.md` (Epic 1, What the base app already does), `design.md` (Mark, Colours, Fonts, Words we use), `mark.svg`, `README.md` (One line, if there).
-2. **The app.** `docs/BRANDING.md`, `apps/web/src/brand.ts`, `docs/epics/example/`.
-3. **Build Now**, only if its tools are here: find the Week 14 task by `build-now.md`.
+## Decisions
 
-## 1. Session
+Use two rounds at most. First confirm the app name and the test database region. Then offer the Home heading and one line in the members' words, with sign-in words, colours, type and wordmark from the design system. Read the source before suggesting member words. Keep other suppliers’ quotes attributed to those suppliers. Check every proposed line against the offer and leave out any undecided price, delivery day or promise. Show the exact replacement wording for approval, then carry it into Code unchanged. If a logo or design system is missing, agree a quick text wordmark, colours and type in this chat and put them in the app change.
 
-"Hi <first name>. In Week 13 you wrote your PRD. This week is epic 1: the CoEngineers base app running on your computer, in your brand. Here is epic 1 from your PRD:" Then up to five lines: what epic 1 delivers, what the base app already does (sign-in, accounts, Home, private files), its done test. "Anything you'd add or change?" Up to 120 words.
+## Artifact
 
-No epic 1 in `prd.md`: use the week's outcome and done test, and say so in one line.
+The founder's private copy of the CoEngineers base app, branded and working at its test address, with a linked setup page. The setup page says what is already there, where it runs and where the first journey belongs. Base app setup and branding go together in one Code handover and one app change. Use `setup-method.md` for the exact app, database, hosting, branding and test steps. Use the app handover to pass the agreed words and checks in full. Include the approved logo and brand values, the database and email steps, the test hosting route and the setup page in the paste. Tie the hosted check to the approved deployment.
 
-## 2. Questions and goal
+## Criteria
 
-First start a new branch from the latest main, as `code-save.md` says. Write the vault's address to `docs/vault.txt`.
+Show these lines and ask which pass. Name the checks that still need the hosted build.
 
-Up to two rounds, up to three questions a round, each with your proposal:
+- The app, database and hosting are mine.
+- I can open the test app from the setup page on my phone and sign in.
+- The starter uses my colours, wordmark and members' words.
+- The setup page says where my first journey goes and how approved changes reach the test app.
 
-- The app's name and the first line on Home: from `README.md` (One line) or `prd.md`.
-- The mark, colours and fonts: "All as in your design system?" from `design.md` and `mark.svg`.
-- The words on the sign-in page: from `design.md` (Words we use).
+## Records
 
-Write the questions and answers to `docs/epics/epic-1/questions.md`. Then write `docs/epics/epic-1/goal.md`, up to ten lines, and show it:
+Put the setup page at `docs/course/week-14-setup.md` in the app's one change. Include the repo and test address, providers, region, costs, update route, existing pages, first journey placement, what was checked and what needs checking. Include secret storage locations by name only. Add the dated weekly check section there. Read any existing vault `product/app-map.md` or `weekly/` notes as context. Open the page from the Week 13 plan's link when it has one. Otherwise give the founder the page's direct GitHub link. Return the hosted results and later observations to Build Now.
 
-```
-# Epic 1: <app name> in my brand
-## What I'll build
-Install what the app needs, one at a time, asking you first.
-Put in your name, mark, colours, fonts and words.
-Start the app on your computer and take a screenshot of each screen.
-## Done test
-<epic 1's done test from prd.md, or: My app runs at http://127.0.0.1:4310 in my look, and I can make an account and sign in.>
-```
+## Tasks
 
-"Shall I build this?" The yes starts the run. A no: ask what to change, change it, ask again.
-
-## 3. Run
-
-1. **Installs, one at a time.** Ask before each, in one plain line saying what it is for, and wait for the yes. Use the official build for this Mac's chip.
-   - Node 22.19 or newer: "May I install Node, the program that runs your app's code on this computer?" Put it in the founder's own folder (no admin password) and add it to their shell profile.
-   - Docker Desktop: "May I download Docker Desktop? It's a free program that runs your app's data on this computer, and it just needs to be open while you build." Download and open the installer. "Please drag Docker into Applications, open it from there and accept its terms. Tell me when it says it is running." Wait until `docker info` works. Installed but closed: "Open Docker Desktop, then tell me."
-   - pnpm and the Supabase CLI need no install: the start command fetches them the first time. Say so in one line: "The first start also fetches two helpers: pnpm, which gets the code your app is built from, and Supabase, which keeps your members and data."
-2. **Your brand.** Follow `docs/BRANDING.md`: the name, mark, colours, fonts and words go where it says. Copy `mark.svg` from the vault. For each file you change, one plain line: "This file holds your app's colours and fonts." Check the result against `design.md`.
-3. **Checks.** `pnpm verify:source` (code style, types, unit tests, build, secret scan, package audit). Fix what this week's change broke and run them once more. The package audit may report problems in packages the base app came with: record them, do not chase them.
-4. **Start it** so it keeps running after your reply: `node scripts/start-local.mjs --stop`, then `mkdir -p .local && nohup node scripts/start-local.mjs > .local/start.log 2>&1 &`. The first start can take a few minutes; the log says what it is doing. Wait until `.local/start.log` says "Your app is running". Then: "It's running. Open http://127.0.0.1:4310, choose Create an account and check your Home screen. Tell me how it looks." And: "Use an address ending in @example.test and a password of 12 or more characters."
-5. Fix what they find and ask again, once. Still wrong: the result is "Not passed yet".
-
-**Screenshots.** Write `docs/epics/epic-1/steps.json` (shape: `docs/epics/example/steps.json`): Sign in and Create an account with `"signedOut": true` and the form empty (`{ "click": "Create an account" }` for the second), then Home and My account signed in, with `{ "mask": "Email address" }` on My account. Run `node scripts/screens.mjs --url http://127.0.0.1:4310 --steps docs/epics/epic-1/steps.json --out docs/epics/epic-1/screens/`. Check it ends "Saved 4 of 4 screenshots" and look at each picture: the founder's look, no error, no email address. It fails: "Please take a screenshot of each screen and drop them in docs/epics/epic-1/screens/, then tell me." Then name them `01-<step>.png` and so on, in order, and write `screens.json` in that folder yourself (`file`, `name`, `caption` for each).
-
-**The page.** Write `docs/epics/epic-1/page.json` (shape: `docs/epics/example/page.json`) with one section, "Inside your app", of four plain lines: where your look lives, where Home lives, where each epic's plan is kept (`docs/epics/`), and how to start it ("open Docker Desktop and type start my app"). Run `node scripts/screens.mjs --page docs/epics/epic-1/page.json --out docs/week-14.html`. If you have a tool that publishes a Claude artifact, publish `docs/week-14.html` with it: that is the page link. If not, or it fails, open the file for the founder; the page link is `docs/week-14.html` on GitHub after the save.
-
-"Here's your screenshots page." Up to three lines.
-
-The page, in order:
-
-1. **Hero:** "Epic 1: <app name>" and one sentence on what now runs.
-2. **The app:** Sign in, Create an account, Home and My account, on http://127.0.0.1:4310 in the founder's look, one line under each.
-3. **Inside your app:** the four lines.
-4. **The done test:** the sentence, its true result ("Passed" or "Not passed yet") and the date.
-5. **The checks:** the checks that ran, by plain name, with their results.
-6. **What I learnt:** three lines.
-
-Good means: the mark, colours and fonts match `design.md`; every picture is the founder's own app, running.
-
-## 4. Save
-
-"Would you like me to save this week? Here is everything I'll save:"
-
-- **In your vault:** `what-i-learnt-epic-1.md` in full; the new `## My app` section in `README.md`; its `README.md` row: `what-i-learnt-epic-1.md` | What I built and learnt in epic 1.
-- **In your app:** the changed files in plain words, one line each, `docs/vault.txt`, `docs/epics/epic-1/` and `docs/week-14.html`.
-
-```
-# What I learnt: epic 1, the base app in my brand
-## What we built
-## How it works        (plain words, no code)
-## What I learnt
-## What broke and how we fixed it
-## Screens             (the page link)
-## Next: epic 2
-```
-
-```
-## My app
-- Code: <the app's GitHub link>
-- Start it: open Docker Desktop, open the app folder in Claude Code and type "start my app".
-- Epics done: 1      (only if the done test passed; otherwise "Epics done: none yet")
-```
-
-Up to 40 lines a file. On yes: both saves by `code-save.md`. Only when both read back right: "Great. Saved and merged into your vault, and your app's code is saved on GitHub." with the two links.
-
-## 5. Build Now
-
-Only if the done test passed and both saves read back right. If its tools are here and the task was found: "Would you like me to save the screenshots page on your Week 14 task in Build Now and mark it done?" By `build-now.md`, output title "My app in my brand". Tools not here: "If you use Build Now, mark Epic 1: start from the base app done there and paste this link on it: <page link>."
+Your app's accounts opens this same lab. After Finish, the founder signs up at the test address on their phone as a practice member and notes three things for the first journey. Then they show the app to one person who fits.
 
 ## Close
 
-"That's Week 14 done. Week 15: epic 2, your first journey."
+State which approved files matched. Follow `references/task-rules.md` for Finish, then the practice-member sign-up on the phone, the three things and the person step, then the three Mark done questions. End with the hand back’s line about next week.
 
-Say it only when both saves are on main and the done test passed. Otherwise one line on what is left, then "Week 14 is still open."
+## If they have nothing to hand
 
-## When something fails
-
-- **An install or the app will not start:** one line naming what failed, one fix attempt, then stop: "<what is wrong>. Ask at Saturday office hours in Everyday with this message."
-- **The done test fails after one fix:** the page says "Not passed yet" with the date, `what-i-learnt-epic-1.md` says what is left, and nothing is marked done.
-- **A save step fails:** one line naming the step and what is on GitHub now.
-
-Never deploy, never touch a hosted service, never reset the app's data, never push straight to main.
+Use `references/scenario/` for practice under the shared focus-block rule.

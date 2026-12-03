@@ -18,6 +18,8 @@ At the build turn, if the task was found: "To save it in Build Now later, copy t
 
 ## After the save is confirmed on main
 
+Only when the save is on main and the done test is met. Done test not met: offer only to save the link ("Would you like me to save the <artifact> link on your Week N task in Build Now? I'll leave it open until <what is left>."), then `set_output` and `get_task`, never `complete_task`.
+
 Ask the week's line: "Would you like me to save the <artifact> link on your Week N task in Build Now and mark it done?"
 
 On yes:

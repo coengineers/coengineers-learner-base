@@ -12,7 +12,7 @@ If the GitHub connector's tools are here, save exactly by `vault-save.md`. If no
 2. Clone into a new temporary folder outside the app folder: `gh repo clone <owner>/<vault> <temp>/vault`. Never inside the app.
 3. `git switch -c week-NN-YYYYMMDD-HHMM` (two-digit week, UK date and time now). Write the files. `git add` those files only. `git commit -m "Week N: <deliverable>"`. `git push -u origin HEAD`.
 4. `gh pr create --title "Week N: <deliverable>" --body "<the files>"`.
-5. `gh pr merge --squash --match-head-commit <the commit you pushed>`. Refused: wait five seconds and try once more. Still refused: give the pull request's link and say "Open this link, press **Merge pull request**, then **Confirm merge**, and tell me."
+5. `gh pr merge --squash --match-head-commit <the commit you pushed>`. Refused: wait five seconds and try once more. Still refused: give the pull request's link and say, word for word, as the Do page says it: "If Claude cannot finish a save on its own, it asks you to press Merge. A pull request is its suggested change, waiting for your yes; merging adds it to your vault. Open its link, press **Merge pull request**, then **Confirm merge**, and tell me." This is the only fallback: never suggest adding or editing files on GitHub yourself, or any other way to save, and never save straight to main.
 6. Read back each file from main with `gh api` and compare with what you showed. Delete the temporary folder.
 
 ## The app
@@ -24,4 +24,4 @@ If the GitHub connector's tools are here, save exactly by `vault-save.md`. If no
 
 ## Say what happened
 
-Both match: "Great. Saved and merged into your vault, and your app's code is saved on GitHub." with a link to `what-i-learnt-epic-N.md` and one to the app's change on GitHub. Anything else: one line for each repository, saying what saved and what did not. On a retry, save only the one that is missing.
+Both match: "Great. Saved and merged into your vault, and your app's code is saved on GitHub." with a link to `what-i-learnt-epic-N.md` and one to the app's change on GitHub. Anything else: one line for each repository, saying what saved and what did not, in plain words (no branches, commits or commands). On a retry, save only the one that is missing. A step that is refused or blocked: say so in that one line and wait; never offer the founder another way to put files on GitHub.

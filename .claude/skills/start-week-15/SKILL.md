@@ -9,7 +9,7 @@ metadata:
   author: "CoEngineers"
 ---
 
-# Week 15: Epic 2, first journey
+# Week 15: Epic 2: first journey
 
 ## Where you are
 
@@ -112,7 +112,7 @@ Only if the done test passed and both saves read back right. If its tools are he
 
 ## When something fails
 
-- **The app will not start:** one line naming what failed, one fix attempt, then stop: "<what is wrong>. Email john@coengineers.ai with this message."
+- **The app will not start:** one line naming what failed, one fix attempt, then stop: "<what is wrong>. Ask at Saturday office hours in Everyday with this message."
 - **The done test fails after one fix:** the page says "Not passed yet" with the date, `what-i-learnt-epic-2.md` says what is left, and nothing is marked done.
 - **A save step fails:** one line naming the step and what is on GitHub now.
 
