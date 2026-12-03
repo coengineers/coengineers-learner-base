@@ -358,6 +358,14 @@ async function start(folder, hash) {
   }
   if (stopping) return;
 
+  console.log("Applying any new database changes.");
+  if (!(await run(supabase, ["migration", "up", "--local"]))) {
+    throw Error(
+      "A new database change could not be applied. Check the newest file in supabase/migrations and run this again.",
+    );
+  }
+  if (stopping) return;
+
   console.log("Preparing the local reviewer account.");
   if (!(await run(pnpm, ["run", "setup"]))) {
     throw Error(

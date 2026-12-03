@@ -44,11 +44,11 @@ Your work is still there the next time you type **start my app**. To stop it, ty
 
 ## Keeping the weeks up to date
 
-Your copy carries the instructions Claude Code follows each week, in a folder called `.claude/skills`. When CoEngineers improves them, type this in Claude Code with your app's folder open:
+Your copy carries the instructions Claude Code follows each week. When CoEngineers improves them, type this in Claude Code with your app's folder open:
 
 > Bring my app's skills up to date from the CoEngineers base app.
 
-Claude Code: run `git fetch https://github.com/coengineers/coengineers-learner-base.git main && git restore --source=FETCH_HEAD --staged --worktree -- .claude/skills .claude/ship-skills-manifest.json` on a new branch, show the founder what changed, and on their yes save it by a pull request you merge, never straight to main. Touch nothing else.
+Claude shows you what will change and saves it when you say yes.
 
 ## Stuck?
 
@@ -57,3 +57,7 @@ Email john@coengineers.ai with a screenshot of what you see.
 ## For developers
 
 How the app is built, run and checked: [docs/DEVELOPING.md](docs/DEVELOPING.md) and the [documentation map](docs/README.md).
+
+## For Claude Code
+
+To bring the skills up to date: on a new branch from main, run `git fetch https://github.com/coengineers/coengineers-learner-base.git main && git restore --source=FETCH_HEAD --staged --worktree -- .claude/skills .claude/ship-skills-manifest.json`. Show the founder which weeks change, in plain words. On their yes, save it by a pull request you merge, never straight to main, and read main back. Touch nothing else.

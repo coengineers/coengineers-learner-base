@@ -1,6 +1,6 @@
 # Make it yours: feature planner
 
-What a founder may change about this skill. Their kept changes live in `skills/feature-planner.md` in their second brain, which the skill reads first. Changes cannot touch the truth, save or time rules.
+What a founder may change about this skill. Their kept changes live in `skills/feature-planner.md` in their vault, which the skill reads first. Changes cannot touch the truth, save or time rules.
 
 ## Steps
 How many steps a feature is split into: three to six by default.

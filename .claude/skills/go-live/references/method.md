@@ -1,50 +1,32 @@
-# Method: putting the app live safely
+# Put the product live
 
-Read this when you set up the live side or run the checks.
+## Choose the release
 
-## Two addresses
+Use the exact app and approved revision from the handover. Record the GitHub change, the approved revision, the test address and the repeat results for each agreed fix. If a required repeat failed or is missing, keep the launch open. Keep the test address on its existing route.
 
-The test address follows the main version. The real address changes only when a named release is made: a marked point on the main version, so it is always possible to say what members use and to return to it. Work can carry on after launch without members seeing half-finished changes.
+Build the landing page and any essential launch changes in the same app change as the agreed fixes. Use the confirmed offer and price. Keep joining closed on the page and on direct sign-up and checkout routes. Check the privacy page and terms against what the app does. Mark any uncleared copy as a draft for the founder. Keep the current landing page available until the new address is checked.
 
-## Keeping test and live apart
+## Set up the real address
 
-Same code, nothing else shared. Live has its own member data (on the free plans, the second project), its own keys held where the app lives online, and sign-in told the real address. Sign-in sending people back to the test address is the most common fault on launch day.
+1. Ask the founder to choose a free live address or a domain they already own. A new domain can wait. Use the app's existing provider and the founder's own accounts. A template's test address alone does not establish a separate production setup.
+2. On the CoEngineers base Cloudflare setup, check `wrangler.jsonc` and the app's deployment instructions. The template uses the `online` environment for the test Worker. Preserve it. If the app has no live setup, prepare a separately named production Worker and `production` environment in the reviewed app change. In Workers & Pages, the founder connects that Worker to their GitHub copy, chooses a release branch pinned to the approved revision and configures its build and deploy commands. Use the copy's lockfile and build. For the unchanged base build, the production deploy can use `pnpm build && pnpm exec wrangler deploy --env production --keep-vars` once that environment names the production Worker. Confirm the exact settings against the app. Let the founder create or advance the release branch only when they intend to deploy. A GitHub merge for test must not publish production. If the host uses a manual release, guide the founder through the recorded release steps for that host. Confirm the active version in the dashboard.
+3. Name the distinct production Worker, Supabase production database, production origin and exact sign-in return address separately from test. Carry the approved production settings by name, including the app origin, Supabase URL, publishable key and any server-only or Stripe settings that apply. Keep test accounts and test data on test, apart from the one empty practice account on the live app for the person’s repeat. Apply only the reviewed migration files to the intended database. Keep secrets in the hosting provider's own settings. Do not ask the founder to paste them. Have them check secure loading, sign-in and email delivery at the live address. If an owned domain is still connecting, use the working live address and record which is live. For a founder-owned domain, guide the founder to add it to the production Worker, follow the host’s DNS record instructions at their domain provider and check HTTPS before showing it. Preserve unrelated records and existing verified test settings.
+4. The founder gives the release a name and date, and publishes this approved version. Keep joining closed throughout Week 19. Record what the founder confirms about release, and how they checked joining stayed closed.
 
-## The real address
+## Payments and access
 
-Managed where the app lives: connect directly; the padlock follows in minutes. Held elsewhere: one setting to add there. Give the exact words, one step at a time, and wait until it answers securely.
+Keep the test address on Stripe test mode. Retest the agreed price and member access in test mode, including failed or ended payments where relevant. Keep payment and joining closed in the live release. Carry the confirmed results forward to the Week 20 checks.
 
-## The checks (on the real address, with one made-up account)
+## Walk the release on a phone
 
-- Live and loading, at phone and laptop size, from the named release.
-- Sign-in: in, out, back in, on the real address.
-- The joining route from the plan: for payments through the shop, a sample message in its published shape lets the made-up member in and a bad one is refused; for by-hand joining, check the list and removal.
-- Private stays private: a signed-out visitor, a signed-in non-member and a second member each try something not theirs and are refused.
-- Backups, costs, error log, going back: checked by looking.
-- Privacy note and terms open from the sign-in page and footer, marked as drafts.
+Ask the founder to open their confirmed live address in a private window after release. Check that the app and landing page load securely and nobody can sign up. Keep public joining closed during the later person check. Before release, have the Code brief make one practice account on the live app for that check, with no member data, since nobody can sign up there. Record only what the founder reports doing and seeing.
 
-A check is Passed only when it ran and worked. Otherwise Not yet, Planned or Your step.
+Check the privacy and terms links, how the founder sees errors and what backups and restore they can verify. Record actual cost and use where known. Keep any missing check visible. A preview, the test address or a green check without the matching live run cannot pass the signed-out production criterion.
 
-## Money
+## How to go back
 
-Live payment keys are marked in their first characters. Never use, copy or test one. Payments are checked in test mode with sample messages. Switching to live payments is the founder's own step.
+Record who acts and which known good version to restore. Ask the founder to approve reverting the app pull request to undo the code change. In Cloudflare the founder can use Workers & Pages, the production Worker and Deployments to choose the known good version. Check for data changes and compatibility before rolling back. On a first release, agree how to close joining or put a short back soon page up. After restoring, check the public HTTPS address, closed joining while signed out, earlier journeys, payment mode and member separation. Say which data stays and how schema compatibility was checked. Rehearse without disturbing members and record what was tried. Keep data recovery separate from a code rollback.
 
-## Backups
+Record the launch and pilot dates, live address, approved revision and what is still open. If a required address, account or check is missing, give the founder the one next action and leave the launch open.
 
-The free plans keep none automatically. A backup covers member data, files, settings and secret settings (kept separately). It counts only once restored somewhere safe and checked: people can sign in and see only their own things. Say what is in place, how often, where, and the last practice restore, or "Not yet tried".
-
-## Costs
-
-Read the free limits from the app's cost note and the real usage from each dashboard. Record numbers or "Not yet measured". At 70% look into it; at 90% pause anything non-essential. Never switch on a paid plan as a fix.
-
-## Going back
-
-After a later release, put the previous release back: minutes. After the first, show a short "back soon" page. Data is never undone by deleting: a bad change to stored data is fixed with a further change.
-
-## Privacy note and terms
-
-Plain first drafts from what the app really does: what it keeps, who sees it, where it is stored, how long, how to have it deleted; where payment details are held (with the shop). Business details from `business/` or the founder; a missing one shows "To be decided". Not legal advice; say so once.
-
-## The landing page
-
-It keeps its words, look and joining button; only its home changes. A temporary page's sign-ups do not travel: they stay with the old page for the founder to bring across. The old page stays up until the new one is checked.
+Use “Live address: not confirmed” when it is open. Only use a live address or describe a release as having happened after the founder confirms that exact fact.

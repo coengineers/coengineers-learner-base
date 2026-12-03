@@ -1,16 +1,7 @@
-# Chilli Community at Week 17: payments and access
+# Chilli Community at Week 17
 
-All of this is Chilli's, for practice only. Results are marked "Simulated for the course". Never save it to the founder's second brain or task list.
+Priya's Windowsill to Plate is £8 a month with up to 20 founding places. A member pays for access to This week and the weekly post. A member who fits opened the payment page on her phone and asked “Eight pounds a month, fine. But if I press that today, does it come out today? Nothing’s even started.” Keep her words in Build Now. Say when the charge would start only once Priya has confirmed it.
 
-## The offer and the app
+For practice, plan Stripe Checkout in test mode with Chilli's real price and what it buys. The checks cover paid entry, a refund, cancellation with access until the paid-through date, and access ending after that. A repeat should grant nothing twice. The earlier access check needed Priya to end access by hand. In this week's build, test the rule on the approved test app and write down any step still done by hand. Keep Stripe test mode until Week 20 opens joining. The new checkout is a planned exercise here. Use an observed result only when the rebuilt Chilli app supplies it.
 
-**Windowsill to Plate** is a chilli-only digital membership for UK beginners: one recipe, one short video and one small job a week, with a community post. Founding membership is £8 a month (Testing), for 10 to 20 places, paid through Gumroad. Chilli's app has Home, Recipes, Videos and Community, and lives at chilli.coengineers.ai. Chilli's look is the CoEngineers look with its own wordmark and two small colours, leaf green and chilli red. The people: Priya S. (tried twice on a Leeds windowsill, got nothing), Tom H. (bought a garden-centre plant, the flowers dropped), Jo W. (grows herbs, first-time tester).
-
-## What happened
-
-**The loop:** a Gumroad purchase adds a member, the member gets in and uses the app, and an ended purchase removes access under those rules.
-
-- **By hand for now:** John adds founding members himself. Each is written down: who, the date, and the price agreed.
-- **The payment page:** John opened Chilli's payment page on his phone. It opened, showed £8 a month and what members get. Nobody bought, cancelled or refunded anything.
-- **Access:** a member who cancels keeps access to the end of the month they paid for; a refunded member loses it at once.
-- **Nothing was charged by Claude.**
+Label local checks with sample Stripe events as local evidence. Leave the hosted test-card checkout and phone access checks open until the founder runs them. Ask when the charge would happen.

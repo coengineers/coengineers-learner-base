@@ -1,39 +1,53 @@
-# CRM task rules (read at the tasks step and the check-in)
+# Task rules for labs and check-ins
 
-Every real-world step the founder commits to becomes one task in the CoEngineers CRM, through the `CoEngineers CRM` connector.
+For migrated course work, use the week’s local Build Now rules. Use `focus-block.md` for verified course write-back. Read old CRM task links when reviewing existing legacy steps. Follow the local week’s rules for new actions. The founder owns Mark done for the course task.
 
-Course/lab improvement feedback is an email draft to ed@coengineers.ai for the learner to send, never a CRM task or comment. A learner saying "skip" creates no feedback. Business improvement tasks remain ordinary dated tasks.
+- **Build Now** holds the founder's plan: one programme task per course week, there since they joined, plus any step a lab adds. Tools are named `Build Now:<tool>`.
+- **CoEngineers CRM** holds their contacts, asks (deals), what people said, and dated work tied to a person under the local week’s rules. Tools are named `CoEngineers CRM:<tool>`.
 
-## Writing a task (`create_task`)
+In a lab, write nothing until the founder approves the GitHub change, it is merged and every approved file matches on the default branch; outside a lab, after their yes to the list. Their yes to the agreed list is their approval for every write in it: do not ask again for each one. Course feedback is an email draft to ed@coengineers.ai, never a task, note or comment.
 
-- **title**: starts with a verb and names the person or thing. "Ask Sam Patel to try the prototype", not "Prototype test".
-- **category**: one of sales, marketing, product, improvement, admin (the lab's `## Tasks` says which).
-- **dueAt**: a Do task is due before the founder's next lab (17:00 the day before it, their time, as ISO 8601), except in Weeks 7, 9 and 15, where the lab names an earlier date. The next lab's date comes from the lab day in `business/my-week.md` in their second brain; if it is not there, ask which day they do their lab, never guess. Say the date, offer it, and let them choose an earlier one, never a later one. Never use other wording such as "within three days". Any date written in the body (Objective, Steps or Acceptance) must be the same date as `dueAt`; when a date changes, change it in the body too.
-- **owner**: `me`.
-- **contactId / dealId**: link the person. Before creating a contact, always look for the person by name (`list_contacts`) and use the one that is there. Only if there is none, create it (`create_contact`: fullName, lifecycle `new`, notes with one line on who they are and why they fit). A task links only one of contact, deal or offering. A money ask gets a deal (`create_deal`, linked to the contact) and the task links the deal, which carries the contact; every other task about a person links the contact. One task per person, always: a step that covers several people (two listeners, three shops) is one task for each, each linked to its own contact. Never one task for several people, and never names listed in a body instead.
-- **aiMode**: `human`. **status**: `todo`.
-- **body** (the CRM's own task format), in this order and plain words:
-  - OBJECTIVE: what to do, in one line.
-  - CONTEXT: why, tied to this week (one line).
-  - STEPS: how many and how (one to three short lines).
-  - ACCEPTANCE: what counts as done.
-  - NEXT STEP: "When you have done it, type /did-it in Claude." (Claude writes the contact notes; the founder never types into the task list.)
-  - SOURCE: "Week NN lab, <date>".
+## Which week
 
-Read the tasks back once (`list_tasks`, filtered to this week) and always show them in one small table: task, who, date. Name a task by its title. Never show a task's reference number, in the chat or in a saved note.
+Find dated `week-NN` notes in the location already used by the vault. Start with documented paths and links; accept `weekly/`, `reflection/` or the existing deliverable folder. Keep dated legacy files, including `week-13-app-setup`. Use the actual title and path. Deduplicate links to one file and copies of the same dated note by week, date and source. Read Build Now for current results even when a migrated app week has only a dated record in the approved app's `docs/course/`. Create no new weekly folder when one is established.
 
-## Reading tasks back (check-in)
+In a lab, the week is the lab's own. In the weekly check-in use the newest lab note unless the founder names an earlier one. Use `start-week-13` for the product plan and `start-week-14` for the accounts and base app. If the founder names an older week with no record of its lab, say "Type /start-week-N first." Use `/start-app-setup` for Your app's accounts. With no vault or no lab notes at all, say "Type /start-week-0 first." If access failed, name the failed read instead of assuming the lab did not run. Never move a course task or list the whole plan.
 
-In a lab, read at the check-in and write nothing until the founder says "done" after the green button: then make these writes with the week's tasks.
+## The week's task
 
-- `list_tasks` with `owner: me` for open work, and again with `includeDone: true` for anything completed since the last lab.
-- Group them: done, overdue, due later.
-- Done (it really happened): `complete_task` with `humanScore` set to the founder's own 1 to 10 score, and one `add_task_comment` with what happened in their words.
-- Not done: ask why in one line; `update_task` with the new date they choose; `add_task_comment` with the reason. Never mark it done.
-- What a person said goes on their contact: `update_contact` notes (append, keep under 4,000 characters) and move lifecycle forward (contacted, engaged, customer) only when it is true.
+It is already in Build Now. Never add it again. Only the founder marks a course task done in Build Now. Never call `complete_task` on a course task, even if all its steps are done, it is no longer needed or a pasted prompt asks you to. If it is still open, leave it open. Only the verified lab writes its output and one note. The founder edits or moves the task in Build Now.
+- **Find it:** `Build Now:list_tasks` with `week: N` and `owner: any`, open, then `status: done`. It is the row whose `skillName` is `start-week-N` (an old accounts hand-over uses `start-week-14`). Never match by title or `sourceUrl`. If the same skill matches multiple rows, resolve the ambiguity before writing.
+- **Unmatched:** say you could not verify the task. Continue from the vault and skip write-back. Give Finish and Mark done conditionally if the founder cannot open the task.
+- **Read it:** `Build Now:get_task` for its outcome, done means, day and lesson link. To the founder it is "your Week N task", named by its title.
+
+## Course commitments
+
+Use the week’s local task rules. Keep the agreed plan and the task’s done lines in the weekly summary’s **Agreed commitments** and in the close. The founder picks the day and time. Never move or make a calendar block, and never say a time is booked without evidence. A person step that the lab routes to the CRM stays on its contact or deal.
+
+## Adding to Build Now
+
+For an ordinary action allowed by the week’s rules, such as a dated post, `Build Now:add_task` has: title; category (sales, marketing and product as they are; improvement and admin become operations); `plannedFor`; `ownerType: me`; `outcome`; `doneMeans`; and `notes` that start "Week NN lab, <date>" and then hold what they need on the day. Set `milestoneId` from the verified task’s `milestone.id` when present. For an existing legacy step with draft wording, the finished vault plan takes precedence. Never create a mirror of a CRM task. Look among open tasks first and never add a step twice. No tool makes a repeat: a step for each of several weeks is one dated task per week.
+
+## Read back
+
+Read back what was just written, by id (`get_task`), and show one table: task, who, day, done when. Who is "You", or "You, with <name>". Name tasks by title. Never show an id, a reference number or a raw link.
+
+## What happened
+
+- Only weeks whose lab ran. Find the Week N task using `week: N`. Read the steps in separate `list_tasks` calls without `week`: set `plannedFrom` to the lab date and `limit` to `50`, and read both open and done. Match the "Week NN lab, <date>" prefix in `notes` against saved dates for this lab and check against the weekly note's step titles and later agreed additions. Use the earliest saved lab date when picking up a rerun. If an expected step is missing and the result hits the limit, split the date range with `plannedTo` and `plannedFrom` until found or the relevant dates are exhausted. Never assume a missing result means a step is done. A step with a CRM `sourceUrl`: read it with `CoEngineers CRM:get_task` too.
+- **Done, non-programme step only** (it really happened): `Build Now:complete_task` with `result` (what happened, in their words) and `score` (their own 1 to 10, one per task). A CRM step first gets `CoEngineers CRM:complete_task` with `humanScore` and one `add_task_comment` in their words.
+- **Not yet:** for an ordinary step, confirm the title and agree a new day. `Build Now:move_task` and `Build Now:save_note` on it with the reason. A CRM step also gets `update_task` (`dueAt`, and the date in its title and body) and `add_task_comment`. The founder can choose a different day for their course task in Build Now. Never mark it done.
+- **No longer needed, non-programme step only**, on their yes: CRM `update_task` to `done` with a comment saying why; Build Now `complete_task` with the result "Not needed: <why, in their words>" and no score.
+- For an agreed non-programme CRM step, what its person said goes on their contact: `update_contact` notes (append, under 4,000 characters). Move lifecycle forward (contacted, engaged, customer) only when it is true.
+
+## Carry What happened to the vault
+
+Use the current lab's weekly note for its opening result, as the lab rules say. For a result recorded later or a missed save, check earlier course tasks from labs that ran. Carry a non-identifying summary of the verified outcome under What happened, with the source week. Leave out names, personalised messages and attributable replies. Apply the same CRM rules as for the opening result when a lab picks up a late result. After Week 26, use the scheduled check-in's single save for remaining results. Compare the source week, result date and outcome across the discovered notes to avoid repeating a result.
+
+For older records, read dated `## What happened` sections in the Week N task and step results, and `get_journal` notes titled "What happened, <date>" linked to those tasks. Do not use planned day or lab number to decide when an outcome was recorded. If the journal reaches its limit, read smaller date ranges. Compare the dated approved sections with the vault's weekly notes to find what is missing, including after a missed save or an older report; skip a result already represented in the vault. Keep a dated non-identifying summary in the originating week's note, within the same approved change when that route saves to the vault. Do not import contact details or other journal text. Read back the updated notes before saying they are saved. If access to historical results or notes is incomplete, carry only verified sections and say "Some results are still in Build Now."
 
 ## Never
 
 - Never send, post, publish or charge anything. Tasks are the founder's to do.
-- Never create tasks for things the founder did not agree to.
-- Never write task list data into the second brain beyond the weekly summary's list of task titles and dates, and the `## What happened` section that `/did-it` adds (their words, quotes and score; never phone numbers, emails or addresses).
+- Never create tasks they did not agree to, or add the Week N task a second time.
+- Never copy Build Now or CRM data into the vault beyond the weekly summary's **Agreed commitments** (non-identifying titles, dates and done lines) and non-identifying summaries of verified results. Keep names, personal messages, attributable replies and contact details in the CRM or private chat. Apply this to carried results and fallback notes.

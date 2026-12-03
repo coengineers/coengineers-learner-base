@@ -1,7 +1,5 @@
-# Chilli Community material for this lab
+# Chilli Community in Week 20
 
-Practice material for a founder who has nothing of their own to hand. Chilli Community is the course's example business.
+Use `practice-making-it-stronger.md` for the access fix and member check. Name Chilli Community and keep the practice in this chat. Keep sourced results and open checks distinct.
 
-- `practice-making-it-stronger.md`: Chilli's offer, app and this week's story.
-
-Everything built from it is labelled as Chilli's and never saved as the founder's. Results are marked "Simulated for the course".
+For a live run, type `start week 20` and use the founder’s own inputs. Use this example only when the founder asks to practise. Keep practice in chat with no connector writes.

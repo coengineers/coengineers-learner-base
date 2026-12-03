@@ -1,72 +1,63 @@
 ---
 name: start-week-13
-description: Runs the CoEngineers Week 13 lab. The founder decides the smallest version of their app worth having, with a done test for each feature, and sets one task. Use when they type start week 13.
+description: Makes a product plan with three trays and a done test for each feature. Use for Write the product requirements document, start week 13 or finish my product plan.
 license: Proprietary. CoEngineers apprenticeship use only.
 metadata:
-  version: "2.0.3"
+  version: "2.2.1"
   week: "W13"
   course: "Ship"
   author: "CoEngineers"
 ---
 
-# Week 13 lab: Plan version 1
+# Week 13: Write the product requirements document
 
-Read `references/lab-rules.md` first and follow its eight steps. This page gives the week's details. The build is done by the `product-prd-builder` skill. About 30 minutes.
+## Opening
+
+1. On a fresh start, for either the current or old Build Now hand-over or a direct start, emit the full Bring line below verbatim as the first visible line of your first reply. Emit it as a standalone text block before any tool call and before any other sentence. Omit the label.
+
+**Bring:** Bring your Week 12 call, evidence and offer.
+
+2. Then read `references/focus-block.md` and follow its opening steps. Start from the verified vault on every route. Leave earlier work unconfirmed until the founder decides if it counts.
+
+Read `references/lab-rules.md`, `references/task-rules.md` and `references/save-rules.md`. Use this full flow if a Build Now paste, a named draft, a start command or “finish my product plan” reaches this skill first. Continue at the current step if it is already running. About 90 minutes in Build Now.
 
 ## Before you start
 
-**Bring:** (the first reply opens "To have to hand:" with this, before any question) last week's decision, the names of the people who said yes, and access to their own Supabase and Cloudflare accounts prepared in Week 12 Do.
-
-Find the founder's second brain (as the lab rules say). Read `offer/OFFER.md`, the Week 12 decision, `customers/` conversations, `product/` test notes and `product/app-map.md` (what the base app already does). If there is no app map yet, use the base app's standard list (sign-in, a profile, private files, the Claude doorway) and say so in one line; do not ask the founder what it does. If there is no offer, send them to the Week 12 lab first.
-
-Start from learner-owned accounts. Confirm they can sign in to both dashboards and own them; never say CoEngineers made them. If either is missing, give the Week 12 Do account-preparation route and offer the accounts support session. Planning can continue with setup marked not yet, but do not claim an app has been connected.
-
-For the £1.50 activity, offer a promise to pay or a bank transfer arranged by the learner with the person directly. Record which route they choose and the real outcome: promised, reported paid, declined or not yet. Save it in the Week 13 weekly note under "Decisions" and in this week's What happened note (/did-it asks for it). A promise is not a payment. Never request bank details in chat or initiate a transfer. Say "Real payment setup is in Week 17; you do not need a payment page for this activity."
+Read `offer/OFFER.md`, the latest Week 12 decision, `business/one-line.md`, relevant conversations in `customers/`, test notes in `product/`, `brand/DESIGN.md`, `product/PRD.md` and any `product/app-map.md`. A founder can plan before they have an app repo. Use the base app's standard sign-in, profile, private files and Claude connection if no map exists. Say which parts you verified. Use confirmed facts for a missing offer and mark gaps as open.
 
 ## Check-in
 
-Read the Week 12 decision note and its first-step task. If the offer changed, work from the new one.
+Open with the verified Week 12 decision and ask the founder to confirm it. On Go, make the product plan. On Retest or Pivot, hold the build and agree a dated return to Weeks 5 to 12. Save the date and add the agreed Build Now return task after the verified merge. On Stop, save why and what would reopen it, then point to Saturday office hours. If the decision is missing, hold the build and send the founder to Week 12. Only Go has the readiness and person steps.
 
-From the Week 12 What happened section and weekly note: the call they made, what they did next, and whether each app account (Supabase, Cloudflare) is ready or not yet.
+## Decisions
 
-**Open with last week's call, before any planning.** Your first reply states the call in one line and what it means for today, then asks them to confirm:
-- **Go:** the plan is built from the offer as it stands.
-- **Retest:** the retest's answer comes first. If it is in, say what it showed. If not, say the plan will rest on an offer still being tested, and ask whether to plan now or after the answer.
-- **Pivot:** the plan is for the new direction, and only from what the three conversations said. If they have not happened, say so, and ask whether to plan now or wait.
-- **Stop:** there is nothing to plan. Do not start the lab; say what the Week 12 lab said about the two doors.
-- **No decision saved:** send them to the Week 12 lab first.
-Never go straight to drafts.
-
-## Decisions (two rounds at most)
-
-1. **Who uses version 1 first, and the one thing a member must be able to do in their first week.** Draft both from the offer's promise.
-2. **The three trays.** The builder drops each line of the offer into one tray: already in the base app, new in version 1, or done by hand for now. The founder moves lines, keeps at most three new features and says what waits and why.
-3. **The £1.50 route.** Promise to pay or a bank transfer the learner arranges with the person directly. Draft the route from what the person said; the founder confirms it in their own words.
+On Go use two rounds at most. First draft who uses the first version and what one useful thing they can do. Then show which parts of the offer are in the base app, which are new and which stay by hand. Let the founder move items and agree the order and done test for each new feature. On Retest, Pivot or Stop, use the two rounds to agree and check only the route and the goal.
 
 ## Artifact
 
-The Week 13 Plan page (the builder makes it): the offer's lines in the three trays, up to three features each with a done test a member could check, what waits and why. In the founder's brand, readable on a phone.
+Make **Your product plan** from the offer. Show the three trays and up to three stages that build on each other. Give each new feature an “Open the check” control or a link to its section. Show Start, Do and See in each check, with a result a member could verify on a phone. Mark checks as planned until they run. Say what waits and why. Keep payments and access for Week 17 in every plan, and say how they work by hand until then. Use the founder's brand and make the plan readable on a phone. In a session without a private Claude page, show the same navigable Markdown with links to its sections. After approval use the vault's GitHub link to open it.
 
 ## Criteria
 
-- Every item traces to the offer.
-- The first version fits in three features.
-- Each feature has a done test a member could check.
-- What waits is written down with why, including how members pay until Week 17.
+Show these lines and ask which pass.
+
+- Each done test says where a member starts, what they do and what they see.
+- Each offer item has one place in the plan.
+- Version 1 has at most three new features, and payments and access are planned for Week 17.
+- The plan says what stays by hand, how payments work for now and what waits, with reasons.
 
 ## Records
 
-- `product/PRD.md` (the Week 13 Plan, kept up to date; each feature's done test is a line inside this Plan, not a separate document)
-- `weekly/YYYY-MM-DD-week-13-plan.md`, including each account's ready or not yet and the £1.50 route with its outcome
+On Go, save `product/PRD.md` and one dated weekly note together. On Retest, Pivot or Stop, save the route in the weekly note alone. Use the vault's own layout for the note, such as `weekly/` or `reflection/`. Keep the existing plan headings and status on an update. Save the plan page link if it opens for the founder. If the founder has confirmed the exact app repo and expected default branch, add a planned link to that repo's `docs/course/week-14-setup.md`. Say it opens when the Week 14 change lands. When the repo is undecided, leave the link open and carry on. Hold a stopped plan as paused. Keep this week's person's answer in Build Now.
 
 ## Tasks
 
-- "Show the plan to <name>": product, linked to their contact, due before your next lab. Someone who fits the members you want. If the £1.50 activity is agreed, include the chosen promise or learner-arranged bank-transfer route and record the outcome without treating a promise as money received.
+Use the Week 13 task. On Go only, show the agreed plan to one person who fits the intended members. Ask “What would you miss?”
 
 ## Close
 
-When you have done it, type /did-it.
+Use `references/task-rules.md` for the verified save, Finish, the Go-only readiness check and the route’s Mark done answers. End with the hand back’s line about next week.
 
 ## If they have nothing to hand
 
-Offer the material in `references/scenario/` as practice, clearly labelled, without saving it.
+Use `references/scenario/` for practice under the shared focus-block rule.

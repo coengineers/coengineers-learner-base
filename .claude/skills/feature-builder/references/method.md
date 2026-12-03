@@ -16,7 +16,7 @@ Files are private to their owner in the base app. Sharing a photo with other mem
 
 ## Payments and access
 
-The shop sends the app a message when someone buys, cancels or is refunded. Check it really came from the shop, using the shop's own signing or the secret it gives, kept in the secret settings where the app lives. Let the person in once (a repeat message does nothing new) and remove access when the purchase ends. Founding members added by hand: a simple list the founder edits, with who and when. Use a sample message in the shop's published shape. Nobody buys, cancels or refunds anything; the founder only looks at the payment page. Never store card details: the shop holds them.
+The shop sends the app a message when someone buys, cancels or is refunded. Check it really came from the shop, using the shop's own signing or the secret it gives, kept in the secret settings where the app lives. Let the person in once (a repeat message does nothing new) and remove access when the purchase ends. Founding members added by hand: a simple list the founder edits, with who and when. Use a sample message in the shop's published shape. The founder pays with a Stripe test card in test mode at the test address and checks what a paid and an ended member see. No real money moves. Never store card details: the shop holds them.
 
 ## Checks
 

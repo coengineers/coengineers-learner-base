@@ -1,7 +1,5 @@
-# Chilli Community material for this lab
+# Chilli Community practice
 
-Practice material for a founder who has nothing of their own to hand. Chilli Community is the course's example business.
+Use `practice-app-at-week-14.md` when a founder has nothing of their own to hand. Name Chilli Community and keep the practice in this chat. Use only the facts in the practice material. Keep it out of the founder's GitHub, Build Now and contacts.
 
-- `practice-app-at-week-14.md`: Chilli's offer, app and this week's story.
-
-Everything built from it is labelled as Chilli's and never saved as the founder's. Results are marked "Simulated for the course".
+For a live run, type `start week 14` and use the founder’s own inputs. Use this example only when the founder asks to practise. Keep practice in chat with no connector writes.

@@ -1,19 +1,21 @@
-# Chilli Community at Week 19: making the changes and putting it live
+# Chilli Community at Week 19: Put the product live
 
-All of this is Chilli's, for practice only. Results are marked "Simulated for the course". Never save it to the founder's second brain or task list.
+Use this Chilli Community launch for practice in this chat. Keep it out of the founder's app, vault, Build Now and contacts.
 
-## The offer and the app
+Priya's founding offer is £8 a month, with up to 20 places. The same people grow and cook together every week.
 
-**Windowsill to Plate** is a chilli-only digital membership for UK beginners: one recipe, one short video and one small job a week, with a community post. Founding membership is £8 a month (Testing), for 10 to 20 places, paid through Gumroad. Chilli's app has Home, Recipes, Videos and Community, and lives at chilli.coengineers.ai. Chilli's look is the CoEngineers look with its own wordmark and two small colours, leaf green and chilli red. The people: Priya S. (tried twice on a Leeds windowsill, got nothing), Tom H. (bought a garden-centre plant, the flowers dropped), Jo W. (grows herbs, first-time tester).
+## The landing page
 
-## What happened
+Priya's October launch record names [the landing page](https://chilli.coengineers.ai/) and [the app](https://app.chilli.coengineers.ai/). The planned launch was Tuesday 13 October 2026. The planned doors date was Monday 19 October 2026. Keep those dates separate.
 
-Week 19 took the graded list from Week 18 and did four things in order, over two sittings (Simulated for the course).
+In the practice release, the app and landing page go live with joining closed. For the private-window check, confirm the page loads and nobody can sign up. The October record does not confirm the signed-out phone walk from the homepage. Show this check as open unless the rebuilt launch supplies evidence. Priya's October account steps were reported by her. She planned a short back soon page if an hour of work did not settle a fault. The record does not show that this was rehearsed.
 
-- **Planned.** For each change: what happened, what would change, what stays the same and how to repeat the test. The serious problem (the expired join link) came first.
-- **Made.** The agreed changes were made as one change waiting for John's yes, and he pressed the green button.
-- **Re-tested.** Jo repeated the join step and it worked, so that one is Fixed. The two annoying fixes passed on the second try. The cosmetic ones stayed accepted. Nothing is Fixed until its repeat passes.
-- **Put live.** chilli.coengineers.ai went live on a Tuesday at the free address, with the landing page and the app together, from one named release. John bought no domain; that stays optional for later.
-- **Going back:** the last good version can be put back in minutes. John decides, and a short "back soon" page is ready if it is needed.
-- **The doors:** not opened that day. The date John chose was the following Monday, so he had five days to watch it live with nobody inside.
-- **The task:** "Open the doors on Monday", dated the Monday.
+## The repeat of the fixes
+
+> Straight in this time. The chilli goes red when you tap it now. But look, my photo's still on its side.
+
+Priya recorded passes for the fresh join link, the chilli count and the way to join. The photo still failed. The cut-off recipe name was left without a new check. In this course the repeat runs at the test address before release, so practise holding the release: book the photo fix, retest it, and only then go live. Keep the result and its source visible. The rebuilt app uses Stripe test mode before launch. Keep any unverified Stripe result open.
+
+Sources: Chilli's October Launch record, `product/2026-10-01-launch-record.md`, and the October landing page record.
+
+Rehearse the closed-joining release. Keep it as an exercise. When the founder has left the live address open, record “Live address: not confirmed”. Leave any real release date and checks open.

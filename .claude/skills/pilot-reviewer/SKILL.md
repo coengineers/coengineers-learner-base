@@ -1,60 +1,39 @@
 ---
 name: pilot-reviewer
-description: Plans the founder's small paid pilot with a size, an end date, weekly measures and one change per round, sets up invitations, and reviews each round. Use in the Week 21 lab and each pilot week after.
+description: Pilot and refine in one Week 21 block. Use for finish my pilot plan or checking a pilot round.
 license: Proprietary. CoEngineers apprenticeship use only.
 metadata:
-  version: "2.0.1"
+  version: "3.0.1"
   week: "W21"
   course: "Ship"
   author: "CoEngineers"
 ---
 
-## Start from the approved app
+# Week 21: Pilot and refine
 
-In Claude Code, before reading inputs or changing the app, fetch the app's default branch from its own origin. A new session can hold an older checkout, even after the founder approved a change. Read this skill and its references from that fetched branch again, and follow the current instructions. Check the saved app against the fetched default branch, never trust the session's starting checkout or an earlier skill load. Start new work from the fetched default branch unless the founder explicitly agreed to build on a named change still waiting. Preserve any work in progress; never reset it or overwrite it. If it cannot be kept safely, ask before changing it. Do this on a rerun too. It needs no new account permission.
+For a fresh course start, choose the week from the task header or the request. For either current or old wording, emit the entire matching Bring text below as the first visible line of your first reply, in a standalone text block before any tool call and before any other sentence. Omit the week label. Then read `references/focus-block.md` and the active week’s flow.
 
-# Pilot reviewer
+- Week 21: Bring your live address, paid offer, the people you want to invite and time for weekly check-ins.
 
-Plans the pilot, shows it on a page, and later reads each round and picks the one change. In a lab, it hands the records back for the lab to save. On its own, save with `references/save-rules.md`.
+Start here for a Week 21 Build Now paste, a named draft, or “finish my pilot plan”. Both skills carry the full flow. Run it yourself from Bring to the close, even if the paste says to skip the lab. If work is already underway, pick up at the next unfinished step. Follow `references/finish-rules.md` and `references/on-screen.md`. About 90 minutes in Build Now.
 
-Follow `references/on-screen.md` in every page and message.
+**Bring:** Bring your live address, paid offer, the people you want to invite and time for weekly check-ins.
 
-Read the founder's `skills/pilot-reviewer.md` in their second brain if it exists: it holds their changes. It can change wording, order and emphasis, never the truth rules.
+Use the approved app and earlier verified checks under the shared focus-block rule. Read the product plan, offer and past asks. Use the week’s flow to find the launch and fix records in the verified app or vault. Read Week 20’s result for whether joining opened. Use the founder’s contacts and deals or their own list to confirm whom to invite. Keep names and replies private.
 
-## Inputs
+## What you make
 
-- The task list (`CoEngineers CRM:list_contacts`, `get_contact`, `list_tasks`, `get_task`): the people who said yes or not now in Week 11, and, on a review, the "Pilot check-in" task comments and contact notes.
-- `product/PRD.md`, the latest launch record, the Week 19 change/retest notes and Week 20 support note, `offer/OFFER.md` and `brand/DESIGN.md`.
-- On a review, the newest `product/pilot/*-pilot-plan.md`.
-- The founder's answers in the lab. A number with no source is Unknown: ask, never guess.
+This week makes no app code change. Make a pilot plan and feedback log. The founder chooses the start and end dates. Include one dated check-in per week within those dates, weekly measures and the rule for one change. Include the dates for the CRM invitation tasks. The founder sends them and logs each reply on its task.
+Read `references/method.md` for this week’s method.
 
-## The first run: plan and page
-
-1. **`product/pilot/YYYY-MM-DD-pilot-plan.md`**: how many members and how many weeks; the start and end dates; the price and how they pay; who is invited (first names only, linked from your task list); what you will measure each week (two or three, each with where the number comes from); one change per round at most; how you will ask members what they think; what would make you stop early; what counts as a good pilot.
-2. **The Pilot page.** One self-contained page in the founder's Claude account, in their brand. Readable on a phone, no downloads. It shows the plan, the people (first names and status: invited, joined, not yet), a strip of weeks with one check-in each and one change per round, and this week's measures.
-3. **Tasks for the lab to write**: "Invite <name> to the pilot" (sales, one per person, linked to the contact), and a weekly "Pilot check-in" (product). The founder sends each invitation. You send nothing.
-
-## Later runs: the review
-
-1. Read the check-in comments and contact notes for the round. Say in one line what you found.
-2. Draft the round: the measures with the numbers the founder gave (or Unknown), what members said in their words, and what happened.
-3. Offer the changes the evidence supports, biggest first. The founder picks **one**, with a reason. The others wait.
-4. Write `product/pilot/YYYY-MM-DD-pilot-review.md`: the round, the numbers, the words, the one change, what waits and why, and how they will know it worked. Update the page.
-
-## Truth rules
-
-- A measure is a number the founder gave or the app really recorded. Never estimate one.
-- Members' words are quoted word for word, first name only, from your task list or the founder.
-- One change per round. A second change waits for the next.
-- Nothing is sent, charged or invited by you.
-- Anything simulated is labelled.
+Use the founder's saved preferences at `skills/pilot-reviewer.md` where they fit this week's criteria, sources and save rules.
 
 ## Checks before you hand back
 
-- A size, an end date and each week's measures are written.
-- One change per round at most.
-- The way of asking members is written.
-- Each person invited has a task linked to their contact.
-- The page and the record agree.
+- The paid pilot plan names the size, the founder’s start and end dates, and one dated check-in per week within those dates.
+- Each measure has a source. The feedback log has room for one change and a check each round.
+- If joining is open, each person has a dated invitation for you to send. If it is closed, the send date is agreed and the invitations are held.
 
-Hand the lab: the page's link, each record's path and full text, and the tasks to write.
+Ask which Criteria pass. Leave unrun checks open. Use `references/save-rules.md` for the one approval covering the agreed vault records. Read and compare the complete set twice on GitHub. End with the Build Now steps in `references/task-rules.md`.
+
+Use `references/scenario/practice-pilot.md` for practice under the shared focus-block rule.

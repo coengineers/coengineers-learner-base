@@ -1,15 +1,3 @@
-# Make it yours: go live
+# Make it yours: launch record
 
-What a founder may change about this skill. Their kept changes live in `skills/go-live.md` in their second brain, which the skill reads first. Changes cannot touch the truth, save or time rules.
-
-## Release name
-How a release is named: "Version 1.0, <date>" by default.
-
-## Who watches
-Who looks at the error log and the usage each week, and when. Default: the founder, on their check-in day.
-
-## The note to members
-The drafted note if you go back: its tone and length.
-
-## The doors
-How you record the doors' date. It is always in your words.
+Your saved preferences live in `skills/go-live.md` in the vault. You can choose how to name releases, who watches for errors and how to word the message if you go back. Use your own words for the pilot opening date. Keep the signed-out phone check, the separate production settings, your GitHub approvals and the one vault save.

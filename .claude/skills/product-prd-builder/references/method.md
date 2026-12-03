@@ -1,25 +1,7 @@
-# Method: sorting the offer
+# Make the product plan
 
-Read this when you need what the base app gives, its limits or how to order features.
+Read the current offer and any decision. Put each line in one of the three trays once. Read the base app map if it exists. The base gives email sign-in, Home, an account for each member, private files and a Claude connection. Sharing a file with another member, a payment and any business workflow are new work. Read the app's own README if an approved copy is available. Otherwise say this list is the template baseline.
 
-## What the base app already gives
+Put member isolation and row level security before features in the plan and any Code brief. In a Code brief, say to keep secrets in the provider’s settings, never request them in chat and never write a `.env` file into the repo. Make the first new feature worth using by itself. Give each feature the check a member can follow on a phone. Record privacy, error or regression checks where they matter. Arrange features around the Week 15 first journey, the Week 16 next journey or the first one extended, and payments and access in Week 17. Every plan keeps payments and access for Week 17. A founder can do things by hand until a later change. Keep the agreed offer, manual steps and status distinct from planned work.
 
-Sign-in and password recovery; a profile (each person saves a display name); private files (upload, list, download, remove, visible only to the owner, small files only); a Claude doorway that has no product actions yet; works on phone and laptop; the founder's brand set in one place; checks on every change.
-
-## Its limits (these raise open questions)
-
-- Sized for a pilot of about 20 active people on free plans and about 200 MB of files in all. Videos will not fit: show them from where they are already hosted.
-- Files are private to their owner. Anything members share with each other is new work.
-- No payments, content, community, founder-only area, emails or notifications. Each is new work only if version 1 needs it.
-
-## Ordering features
-
-Easier first: showing what the founder made to signed-in members; saving one person's choices. Middle: members adding things others see, photos shared between members, counts that change as others act. Harder last: money and who gets in because of it; another company's service; anything on a timetable; a founder-only area members must never reach. Money and access almost always go third.
-
-## Done tests
-
-One sentence: start, do, see. Include, for the plan's later checks: a phone-sized screen, something going wrong, and (where anything is private or shared) a second member and a signed-out visitor trying to see it. For money: paid once means in once; not paid means not in; the same sale twice lets nobody in twice.
-
-## Open questions
-
-Where videos live; how members sign in on the real address; who adds founding members and when. Each with why it matters, who answers and before which feature.
+Preserve `product/PRD.md` headings when it exists. In a new plan use Who it is for, What version 1 does, Already in the base app, Done by hand for now, What waits, and why, Open questions and What changed. Keep the same feature names in the plan, the page and the checks. Make a one-screen overview and openable detail for each feature. A GitHub Markdown preview can use linked headings or a details expander for each check. Use the founder's `brand/DESIGN.md` when making a private Claude page. Handle quotes word for word with their source, labelled by role and never by name. Keep this week's feedback fields out of both records.

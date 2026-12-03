@@ -1,87 +1,52 @@
 ---
 name: feature-checker
-description: Checks a built feature on the founder's test address as a member would, on a phone, including what must stay private, and re-checks earlier journeys. Use in the Week 15, 16 and 17 labs.
+description: Check a feature or run the full Week 15, 16 or 17 lab. Use for First journey, Next journey, Payments and access, Show V1, Show V2 or Show V3.
 license: Proprietary. CoEngineers apprenticeship use only.
 metadata:
-  version: "2.0.1"
+  version: "3.0.1"
   week: "W15"
   course: "Ship"
   author: "CoEngineers"
 ---
 
-## Start from the approved app
-
-In Claude Code, before reading inputs or changing the app, fetch the app's default branch from its own origin. A new session can hold an older checkout, even after the founder approved a change. Read this skill and its references from that fetched branch again, and follow the current instructions. Check the saved app against the fetched default branch, never trust the session's starting checkout or an earlier skill load. Start new work from the fetched default branch unless the founder explicitly agreed to build on a named change still waiting. Preserve any work in progress; never reset it or overwrite it. If it cannot be kept safely, ask before changing it. Do this on a rerun too. It needs no new account permission.
-
 # Feature checker
 
-Walks the finished feature the way a member would, and says what worked, what did not and what was not checked. In a lab, it hands the record back for the lab to save. On its own, save with `references/save-rules.md`.
+For a fresh course start, choose the week from the task header or the request. For either current or old wording, emit the entire matching Bring text below as the first visible line of your first reply, in a standalone text block before any tool call and before any other sentence. Omit the week label. Then read `references/focus-block.md` and the active week’s flow.
 
-Read the founder's `skills/feature-checker.md` in their second brain if it exists: it holds their changes. It can change wording, order and emphasis, never the truth rules.
+- Week 15: Bring your phone, your product plan and the three things you noticed in Week 14.
+- Week 16: Bring your phone, the result of your Week 15 test, and a second practice member account you control.
+- Week 17: Bring your price, currency, what a payment buys, your phone and your founder-owned Stripe test account.
 
-## Where it runs
+## The Build Now course block
 
-Claude Code on the web (claude.ai/code), on the founder's app, right after `feature-builder`. Read the plan through the link to GitHub if the workspace has it; otherwise use what the founder pasted. Follow `references/on-screen.md`. Never show version numbers, file lists or code. Never ask the founder to edit settings, set a pretend time or start anything on their computer: set up whatever the check needs yourself. In a lab, never write the check record to the second brain: give its full text in the block the founder pastes back, and the lab saves it.
+For the course entries below, follow the named flow yourself before the general instructions. Include any start command, named draft or current or older Build Now paste that identifies the week. If the brief mixes stages, ask which week's task they opened. If another skill has already started it, resume that step. When the approved Code handover reaches you, continue at its named build or check step. Use the current pasted brief even if the checked-in skill is older.
 
-The session should hold two things: the founder's app and their second brain. Read the brand, logo files, plan and records from the second brain. If it is not in the session, ask the founder to add it (the + beside the app's name at the top of Claude Code) and wait; never ask them to paste the brand guide.
+- Week 15, “First journey”, an older paste with “Build your first working feature” or “Show V1”, or “finish my first journey”: read `references/week-15.md`, `references/week-15-rules.md` and `references/week-15-tasks.md`. Treat the pasted outcome and checklist as examples. Propose only a first journey supported by the founder’s own plan, or ask for the missing member action.
+- Week 16, “Next journey”, an older paste with “Build your second working feature” or “Show V2”, or “finish my next journey”: read `references/week-16.md`, `references/week-16-rules.md` and `references/week-16-tasks.md`. The old task’s worked feature and member actions are examples. Build options and tests only from the founder’s own member journey.
+- Week 17, “Payments and access”, “Show V3” or “finish my payments and access”: read `references/week-17.md`, `references/week-17-rules.md` and `references/week-17-tasks.md`. Keep the legacy payment model, prices, terms and feature names out of the decision. Use the founder’s current offer and confirm the missing terms.
 
-Before opening the change, search every test folder, the browser tests included, for each word or page you changed, and update those tests in the same change. The browser tests run only in GitHub's verify check, which starts its own database and takes about ten minutes, so after opening the change wait for all its checks before handing over, and report what verify showed (never "browser tests not run" once it has run). If any is red, fix it first. Never hand over with red checks; if one cannot be fixed, or the checks have not finished, say which and why in one line.
+In these course blocks, use `references/app-handover.md`, `references/app-save.md` and `references/feature-method.md` and the week-specific task and practice materials. Keep one app change. Give the complete filled brief even when app selection or hosting is pending. Use the final decision round in the current week’s flow. Use only the active week’s flow and its linked references for the course blocks above. If the founder entered through the Code brief, use its confirmed inputs and continue on the app branch.
 
-**In a lab, five rules:**
-- **Look first for app changes still waiting.** Before building, list the app's changes that are not yet approved. If one is waiting (last week's, usually), say so by name and ask: approve it first, or build on top of it. Never build from the saved app in silence, and never describe a waiting change as the app having drifted.
-- **Only what the handover names.** The lab's text says "Change only: ...". Change that and nothing else. Anything else you notice (a name, a label, another page) is reported, not changed.
-- **Never change the second brain.** Open no change there and write nothing to it. The lab saves the notes.
-- **Say how they will see it.** Nothing is online until they approve the app's change. Say so, and which it is: only if the app map confirms updates are automatic, the test address updates after the green button; otherwise say "ask whoever set up your online home to update it"; or, with no test address yet, they see it in the pictures you show and the phone check waits.
-- **Your last message is the hand-back block,** every time, even if the founder did not ask. Say "Copy this into your lab chat:" and then exactly these five lines, filled in, in plain words (say "change" and "the green button", never pull request or merge):
-  "Built: <what changed, or 'nothing: the app already does this'>.
-  Left: <what was not done, or 'nothing'>.
-  Checks: <each check and what was seen>.
-  Still waiting for your yes: <each app change not yet approved, by name>.
-  New weak spots noticed: <each one, or 'none'>."
-  Schedule nothing and set no reminder of your own.
+## Finish a Weeks 15 to 17 block
 
-## Inputs
+Only claim what was verified on GitHub and on the approved hosted build. In the scoped Code brief, return evidence in the five lines. The course chat owns verified write-back. The founder puts later hosted results in Mark done. Use the person step in the relevant week.
 
-- The agreed plan for this feature (`product/*-plan-<feature>.md`) and its done test.
-- The test address from `product/app-map.md`.
-- Earlier plans and checks in `product/`: every earlier journey is checked again (Week 16 and 17).
+When the timer ends, say “Press Finish.” Give the person step from Tasks. Say “Then press Mark done in Build Now and answer these three questions.”
 
-## What you check
+- What happened?
+- What did your person say?
+- How did it go, from 1 to 10?
 
-Use practice members only, made for the check and removed after.
+Call the app checks complete when they pass. Say the task is still open until the founder does the person step and marks it done. End with the hand back’s line about next week.
 
-1. **The main path**, start to finish, as the plan's steps say, at phone size.
-2. **The done test**, word for word. Did a member finish without help?
-3. **Something going wrong**: a wrong password, a lost connection, an empty list. What does a member see, and can they recover?
-4. **What stays private**: a second member and a signed-out visitor each try to see or change what is not theirs. Each is refused.
-5. **Earlier journeys**: run each again. Anything that used to work and now does not is the most important finding.
-6. **Payments and access** (Week 17): pay or be added, get in, use it, lose access. The same sale twice lets nobody in twice. Not paid means not in. Use the chosen model from the plan. Membership cancellation stops renewal but keeps access to the agreed paid-through date. Pay-as-you-go grants only the bought item, session or uses, with the agreed consumption/expiry rule and no recurring charge. Test the agreed refund rule without removing unrelated purchases. If the model is absent, ask before testing; never assume membership. The founder checks only the payment page (it opens, shows the right price and what members get); nobody buys, cancels or refunds. Every step the founder does by hand is written down.
-7. **Laptop size and keyboard**: quickly, after the phone.
+## Week 19 and other work
 
-## What you make
+For a whole Week 19 task, “Put the product live” or “finish my launch”, run the installed `go-live` Week 19 flow before any general finish. Resume the current phase if its course chat has already started.
 
-**`product/YYYY-MM-DD-check-<feature>.md`**, shown in the chat as a short list: each check with Passed, Did not pass or Not checked, and what was seen, in plain words. Then the verdict: ready for the founder's judgement, or what is left and who does it. It holds:
+For a scoped Week 19 Code handover with “Change only” and the five-line read-back, perform the named app action and give those lines to the course chat. Keep the same app change. For the build or check details use `references/general-use.md`. The course chat owns approvals for the records and the Build Now close.
 
-- the done test and whether it was met
-- each check and what a member saw
-- earlier journeys re-checked
-- problems, biggest first, each with what a member would notice
-- what was not checked, and why
-- for Week 17, the by-hand steps
+For standalone feature work, use `references/general-use.md` and `references/save-rules.md`.
 
-## Truth rules
+## Checks
 
-- **Passed means seen.** Never mark a check passed that was not run. A check the workspace cannot run is "Not checked" with the reason.
-- The founder decides whether it is right. You report; you do not call it done for them.
-- Do not fix anything while checking. Offer to send a fault back to `feature-builder`.
-- Nothing real: no real member, no real payment, nothing sent. Remove the practice members after.
-
-## Checks before you hand back
-
-- Every check in the plan is in the record, with what was seen.
-- Every earlier journey shows as re-checked.
-- The privacy checks were run as two different people.
-- Problems say what the member would notice, not what the code does.
-- British English, no em dashes.
-
-Hand the lab, as the one block to paste: the record's full text, the verdict in one line, and any new weak spot.
+For Weeks 15 to 17, use the named week's Criteria and its app save rules. Check the agreed scope and the approved build before handing back. For other work, use the checks in `references/general-use.md`.

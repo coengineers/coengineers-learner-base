@@ -1,27 +1,15 @@
-# Method: looking for weak spots
+# Find and check one improvement
 
-Read this when you look at an area.
+Work on the founder's approved test address and app. Use existing defensive checks and practice accounts. Ask what a member would most mind being seen, lost or charged for.
 
-## Sign-in
+- **Sign-in.** Check the expected sign-in, sign-out and recovery behaviour in the app and its tests. Review account settings and record which check was observed.
+- **Access.** With practice accounts, confirm that the app allows each role to see only what belongs to it. Check the signed-out and ended-access outcomes against the product plan.
+- **Data.** Check where member data lives and who can access it. Use the app's secret and dependency scans if available. Report findings without values, paths to private data or details from logs.
+- **Payments.** Check the app's existing test-mode cases for paid access, duplicate events, cancellation and refund. Follow the agreed paid-through or purchase terms. Refunds affect the agreed entitlement. Keep test-mode results separate from production.
+- **Review.** Use an independent review when available and name its scope. Rank by harm and likelihood. Include who could be hurt and the evidence. Keep other risks open with owners and next steps.
 
-Try five wrong passwords: is there a limit or a delay? Is email confirmation on? Does password recovery work, and does its link expire? Does a signed-out person always get the join page and never a broken screen?
+Agree the highest risk to fix and the result that would prove it. Treat an unverified issue as a question for defensive review. Keep the scope to expected behaviour with the founder’s practice accounts. On the unchanged approved baseline, run an existing check that covers the agreed sequence. If none covers it, run the agreed steps by hand in the app with practice data. For a shared device, use the same browser session, sign out of one practice account, sign in with the other, and check that only the second account’s data is shown. If it passes or is blocked, return the evidence and keep the fix open. If it confirms the fault, make the one agreed fix and add or extend a regression check for that sequence on the review branch. Copy these audit steps and the hosted setup or exact blocker into the paste. When the founder has approved it and the test address serves that version, repeat the affected journey on a phone as a practice member. Record the expected and actual results with the date and version. If any relevant earlier step breaks or the member check remains open, keep the fix unverified.
 
-## Who sees what
+## Open joining
 
-Make four practice people: signed out, signed in but not a member, a second member, and a member who then cancels. Try each on every page and every doorway action, including guessing another member's address for a post or a photo. Each is refused with a plain message and nothing leaks (not a name, not a title).
-
-## Where things are kept
-
-Members' details live only in the database, in the agreed region. Keys are in the secret settings where the app lives, not in the code, not in logs, not in the second brain. Run the secret scan and the unsafe-package scan. Check the error log holds no member details. Check who can open the database and online-home accounts: the founder only, with two-step sign-in on.
-
-## Payment and access in step
-
-A cancelled or refunded purchase removes access on the next visit. The same sale twice lets nobody in twice. A message that does not really come from the shop is refused. Founding members added by hand: is there a list, and does removing someone remove access?
-
-## Ranking
-
-For each weak spot: how many members it could hurt, how badly (their details seen, their access lost, money wrong, a screen looks odd), and how likely. Highest harm first. Cosmetic problems come last however easy they are.
-
-## Rechecking
-
-After a fix, be the member it would have hurt. Say what they now see. Repeat the earlier journeys once more.
+After the verified merge, have the founder run all three checks at the test address on their phone, as a practice member, then signed out. Check security and signed-out access, the agreed payment in test mode, and what each practice member can see. The founder opens joining only once all three pass. Opening joining switches the app’s payments from test mode to live in the founder’s own Stripe and hosting settings; the founder enters live secrets there, never in chat. Then the founder opens the live address signed out, checks the agreed price shows and joining reaches the live payment page, and stops before paying. If any check fails or is still open, or Stripe has not finished activating the account for live payments, leave joining closed and book the next fix. Record the phone evidence and confirmed joining status in Mark done.

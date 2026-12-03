@@ -1,64 +1,67 @@
 ---
 name: start-week-21
-description: Runs the CoEngineers Week 21 lab. The founder plans a small paid trial run (a pilot) with a size, an end date and weekly measures, and invites the first people. Use when they type start week 21.
+description: Pilot and refine in one Week 21 block. Use for start week 21, a named draft or finish my pilot plan.
 license: Proprietary. CoEngineers apprenticeship use only.
 metadata:
-  version: "2.0.1"
+  version: "3.0.1"
   week: "W21"
   course: "Ship"
   author: "CoEngineers"
 ---
 
-# Week 21 lab: Open the pilot
+# Week 21: Pilot and refine
 
-Read `references/lab-rules.md` first and follow its eight steps. If the installed reference files cannot be opened, read the same files from the founder's approved app with `GitHub:get_file_contents`: `.claude/skills/start-week-21/references/lab-rules.md`, `save-rules.md` and `task-rules.md` in that same folder. Find the app from the founder's context or app map. Use this read-only fallback before asking the founder to locate files. If neither copy can be read, name the missing rules and stop before any write. This page gives the week's details. The plan and the page are made by the `pilot-reviewer` skill. About 30 minutes.
+## Opening
+
+1. On a fresh start, for either the current or old Build Now hand-over or a direct start, emit the full Bring line below verbatim as the first visible line of your first reply. Emit it as a standalone text block before any tool call and before any other sentence. Omit the label.
+
+**Bring:** Bring your live address, paid offer, the people you want to invite and time for weekly check-ins.
+
+2. Then read `references/focus-block.md` and follow its opening steps. Start from the verified vault on every route. Leave earlier work unconfirmed until the founder decides if it counts.
+
+Start here for a Week 21 Build Now paste, a named draft, or “finish my pilot plan”. Both skills carry the full flow. Run it yourself from Bring to the close, even if the paste says to skip the lab. If work is already underway, pick up at the next unfinished step. Follow `references/lab-rules.md`. About 90 minutes in Build Now.
 
 ## Before you start
 
-**Bring:** (the first reply opens "To have to hand:" with this, before any question) the names of up to six people to invite first. No names yet? They say so at the start.
-
-Find the founder's second brain (as the lab rules say). Read `product/PRD.md`, the launch record, the Week 19 change/retest notes and Week 20 support note, `offer/OFFER.md` and the asks from Week 11 (`offer/`). Read the contacts in their task list (the CoEngineers CRM) who said yes or not now. If the app is not online, send them to the Week 19 lab first.
-
-A working free test address counts as online for planning the pilot. Do not require a bought web address or a launch record to make the plan. Keep every unresolved member-safety step visible, and keep invitations and the paid pilot waiting for those steps; a plan is not proof that anyone was invited or paid.
+Use the approved app and earlier verified checks under the shared focus-block rule. Read the product plan, offer and past asks. Use the week’s flow to find the launch and fix records in the verified app or vault. Read Week 20’s result for whether joining opened. Use the founder’s contacts and deals or their own list to confirm whom to invite. Keep names and replies private.
 
 ## Check-in
 
-Read the Week 20 agreed support follow-up tasks. Anything open that could hurt a member is settled before anyone is invited.
+Read Week 20 using `references/task-rules.md`. Use the verified outcome in this week's work.
 
-From the Week 20 What happened section: what support resolved, what the repeats showed and what is still waiting.
+## Decisions
 
-## Decisions (two rounds at most)
+First draft a paid pilot with a size the founder can support. Ask the founder to pick the start and end dates. Agree the first invitation dates and who fits. Then draft three weekly measures, a question, one change per round and when to pause. Confirm the founder’s offer and the numbers they can actually track.
 
-1. **Size and end date.** How many members and for how many weeks. Draft from the plan and the yeses.
-2. **Measures, change rule and asking members.** Weekly measures (draft three, each with a target the founder can keep and change after round one), one change per round at most, and how they will ask members what they think.
+## Deliverable
 
-## Artifact
-
-What they get is the Pilot page (the builder makes it): the plan, the people, a strip of weeks with one check-in each, and one change per round. In their brand, on a phone. Nothing is sent to anyone.
+This week makes no app code change. Make a pilot plan and feedback log. The founder chooses the start and end dates. Include one dated check-in per week within those dates, weekly measures and the rule for one change. Include the dates for the CRM invitation tasks. The founder sends them and logs each reply on its task.
+Read `references/method.md` for this week’s method.
 
 ## Criteria
 
-- A size and an end date.
-- What you will measure each week.
-- One change per round at most.
-- How you will ask members what they think.
+- The paid pilot plan names the size, the founder’s start and end dates, and one dated check-in per week within those dates.
+- Each measure has a source. The feedback log has room for one change and a check each round.
+- If joining is open, each person has a dated invitation for you to send. If it is closed, the send date is agreed and the invitations are held.
+
+Show these lines and ask which pass.
 
 ## Records
 
-Before any GitHub write, read `references/save-rules.md` and follow its five steps. Prepare and read back the notes on a new branch, then give the named comparison link with the verified branch, title and body. The founder puts the change forward there and saves it with the two green buttons. Never call `GitHub:create_pull_request`, refer to a form or Submit, or describe an already opened change as still needing to be put forward. The notes are prepared until the founder approves and the saved notes are read back. Read the saved notes before making tasks, and never repeat successful task writes on a retry.
+- `product/pilot/YYYY-MM-DD-pilot-plan.md` for the plan, schedule and dated invitations under non-identifying labels.
+- `product/pilot/YYYY-MM-DD-pilot-feedback.md` for the log with its measures, evidence and change rule.
+- `weekly/YYYY-MM-DD-week-21-pilot.md` for the agreed dates, readiness checks and follow-up.
 
-- `product/pilot/YYYY-MM-DD-pilot-plan.md`, later `product/pilot/YYYY-MM-DD-pilot-review.md`
-- `weekly/YYYY-MM-DD-week-21-pilot.md`
+Use the vault’s existing weekly folder. Follow `references/save-rules.md`. Show the complete set and verify it on GitHub before and after approval.
 
 ## Tasks
 
-- "Invite <name> to the pilot": sales, one per person, linked to their contact, due before your next lab. The founder sends each invitation.
-- "Pilot check-in": a weekly task, category product, one for each week of the pilot, on a day they choose.
+The Build Now task is **Pilot and refine**. Create a send task on each approved invitee’s contact, due on the agreed send date. While joining is closed, its title starts “Hold until joining opens:”. Keep held invitations under non-identifying labels in the plan. After the verified save, add one dated Build Now task for each weekly check-in. When joining is ready, the founder sends each invitation. Record replies on the related CRM tasks and summarise in Mark done. Use `references/task-rules.md`.
 
 ## Close
 
-The first line ends "Course 3 is finished." The second line says they send each invitation themselves from its task, and which pilot check-ins fall before the next lab. The third line, exactly: "Bring your app on your phone to the End of Ship live session. When the invitations are sent, type /did-it."
+State what was checked, what is saved and what is open. Give Finish and Mark done from the task rules. End with the hand back’s line about next week.
 
-## If they have nothing to hand
+## Practice
 
-Offer the material in `references/scenario/` as practice, clearly labelled, without saving it.
+Use `references/scenario/practice-pilot.md` for practice under the shared focus-block rule.

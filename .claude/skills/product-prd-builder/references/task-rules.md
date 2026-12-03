@@ -1,39 +1,29 @@
-# CRM task rules (read at the tasks step and the check-in)
+# The Week 13 task in Build Now
 
-Every real-world step the founder commits to becomes one task in the CoEngineers CRM, through the `CoEngineers CRM` connector.
+Use the shared Build Now line in `focus-block.md` for direct and pasted starts. The founder controls the timer. Follow its verified write-back before the hand-back below.
 
-Course/lab improvement feedback is an email draft to ed@coengineers.ai for the learner to send, never a CRM task or comment. A learner saying "skip" creates no feedback. Business improvement tasks remain ordinary dated tasks.
+For Retest or Pivot, include the dated return to Weeks 5 to 12 in the approved plan. After all agreed files match on the default branch, reuse a matching open ordinary task, or use `Build Now:add_task` once for “Return to the offer weeks” on the agreed date. Read back its ID and date. On timeout, check for a matching task before retrying. If Build Now is unavailable, give the founder the agreed date to add. On Stop, there is no follow-up task.
 
-## Writing a task (`create_task`)
+Read the scoped Week 12 task and offer review to confirm the call. Use the verified outcome. If no call is saved, hold the build and send the founder to Week 12.
 
-- **title**: starts with a verb and names the person or thing. "Ask Sam Patel to try the prototype", not "Prototype test".
-- **category**: one of sales, marketing, product, improvement, admin (the lab's `## Tasks` says which).
-- **dueAt**: a Do task is due before the founder's next lab (17:00 the day before it, their time, as ISO 8601), except in Weeks 7, 9 and 15, where the lab names an earlier date. The next lab's date comes from the lab day in `business/my-week.md` in their second brain; if it is not there, ask which day they do their lab, never guess. Say the date, offer it, and let them choose an earlier one, never a later one. Never use other wording such as "within three days". Any date written in the body (Objective, Steps or Acceptance) must be the same date as `dueAt`; when a date changes, change it in the body too.
-- **owner**: `me`.
-- **contactId / dealId**: link the person. Before creating a contact, always look for the person by name (`list_contacts`) and use the one that is there. Only if there is none, create it (`create_contact`: fullName, lifecycle `new`, notes with one line on who they are and why they fit). A task links only one of contact, deal or offering. A money ask gets a deal (`create_deal`, linked to the contact) and the task links the deal, which carries the contact; every other task about a person links the contact. One task per person, always: a step that covers several people (two listeners, three shops) is one task for each, each linked to its own contact. Never one task for several people, and never names listed in a body instead.
-- **aiMode**: `human`. **status**: `todo`.
-- **body** (the CRM's own task format), in this order and plain words:
-  - OBJECTIVE: what to do, in one line.
-  - CONTEXT: why, tied to this week (one line).
-  - STEPS: how many and how (one to three short lines).
-  - ACCEPTANCE: what counts as done.
-  - NEXT STEP: "When you have done it, type /did-it in Claude." (Claude writes the contact notes; the founder never types into the task list.)
-  - SOURCE: "Week NN lab, <date>".
+## Hand back
 
-Read the tasks back once (`list_tasks`, filtered to this week) and always show them in one small table: task, who, date. Name a task by its title. Never show a task's reference number, in the chat or in a saved note.
+Press Finish.
 
-## Reading tasks back (check-in)
+On Go only, after Finish, guide the readiness check. Confirm the GitHub, Supabase and Cloudflare accounts are made and work. Ask the founder to turn on two-step sign-in on all three and tell you when it is on. Ask them to look round the base app with you. Leave any unchecked item open. On Retest, Pivot and Stop, skip the readiness and person steps.
 
-In a lab, read at the check-in and write nothing until the founder says "done" after the green button: then make these writes with the week's tasks.
+On Go, show the plan to someone who fits. Ask “What would you miss?”
 
-- `list_tasks` with `owner: me` for open work, and again with `includeDone: true` for anything completed since the last lab.
-- Group them: done, overdue, due later.
-- Done (it really happened): `complete_task` with `humanScore` set to the founder's own 1 to 10 score, and one `add_task_comment` with what happened in their words.
-- Not done: ask why in one line; `update_task` with the new date they choose; `add_task_comment` with the reason. Never mark it done.
-- What a person said goes on their contact: `update_contact` notes (append, keep under 4,000 characters) and move lifecycle forward (contacted, engaged, customer) only when it is true.
+On Retest or Pivot, give the confirmed return date and task status. On Stop, say to bring the reason and what would reopen it to Saturday office hours. On these routes skip the account and plan sharing steps. Use “No person this week” in the second answer.
 
-## Never
+On Go, press Mark done in Build Now once the readiness check passes and you have shown the plan. On Retest, Pivot and Stop, press it after Finish. Answer its three questions:
 
-- Never send, post, publish or charge anything. Tasks are the founder's to do.
-- Never create tasks for things the founder did not agree to.
-- Never write task list data into the second brain beyond the weekly summary's list of task titles and dates, and the `## What happened` section that `/did-it` adds (their words, quotes and score; never phone numbers, emails or addresses).
+- What happened?
+  Your route.
+- What did your person say?
+  Their words, or “No person this week”.
+- How did it go, from 1 to 10?
+
+On Go, bring your plan and book someone who fits to see your app after Week 14.
+
+Name checks still open and give the next action. The person step creates no vault save. Only the founder marks the task done. Never call `complete_task`.

@@ -1,15 +1,3 @@
-# Make it yours: pilot reviewer
+# Make it yours: pilot plan
 
-What a founder may change about this skill. Their kept changes live in `skills/pilot-reviewer.md` in their second brain, which the skill reads first. Changes cannot touch the truth, save or time rules.
-
-## Length
-How many weeks the pilot runs and how many members.
-
-## Measures
-Which two or three numbers you follow each week.
-
-## The question
-The question you ask members each week, in your words.
-
-## The page
-What it shows first: this week's measures by default.
+Your saved preferences live in `skills/pilot-reviewer.md` in the vault. Choose a pilot size and duration you can support. Choose the three measures you can track and ask the weekly question in your own words. Keep a clear end date, a dated invitation for each person, one change per round and the one vault save.

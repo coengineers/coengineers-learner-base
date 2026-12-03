@@ -1,15 +1,5 @@
-# Chilli Community at Week 16: the next journey
+# Chilli Community at Week 16
 
-All of this is Chilli's, for practice only. Results are marked "Simulated for the course". Never save it to the founder's second brain or task list.
+Priya's Windowsill to Plate is £8 a month for up to 20 founding places. The second feature is the weekly post. Members can post a plant photo and caption. The new post appears at the top. A second member can see it and add a chilli. Signed-out visitors cannot view it. Only the owner can remove their own post. Each member keeps their own This week ticks.
 
-## The offer and the app
-
-**Windowsill to Plate** is a chilli-only digital membership for UK beginners: one recipe, one short video and one small job a week, with a community post. Founding membership is £8 a month (Testing), for 10 to 20 places, paid through Gumroad. Chilli's app has Home, Recipes, Videos and Community, and lives at chilli.coengineers.ai. Chilli's look is the CoEngineers look with its own wordmark and two small colours, leaf green and chilli red. The people: Priya S. (tried twice on a Leeds windowsill, got nothing), Tom H. (bought a garden-centre plant, the flowers dropped), Jo W. (grows herbs, first-time tester).
-
-## What happened
-
-**The journey:** the weekly post. A member shares a photo of their plant, and other members see it.
-
-- **What stays private:** a member's name is shown, nothing else about them. Someone signed out sees nothing.
-- **The check:** two phones side by side, one member's post appearing on the other's screen. The first journey ("This week") was checked again and still worked.
-- **Tom H. posted his first photo** (Simulated for the course).
+A beginner who fits tried both journeys on their phone. They said “Found the job straight off this time. Ticked.” On the weekly post they said “That’s him, on the bathroom windowsill. Still no flowers. Can everyone see this, or just the club?” The app's wording is “Only Chilli members see your photo.” Keep the person's words in Build Now.

@@ -1,63 +1,65 @@
 ---
 name: start-week-18
-description: Runs the CoEngineers Week 18 lab. A fresh tester follows a script on the founder's app, and every problem is graded by how much it hurts. Use when they type start week 18.
+description: Run acceptance testing in one Week 18 block. Use for start week 18, a named draft or finish my member test.
 license: Proprietary. CoEngineers apprenticeship use only.
 metadata:
-  version: "2.0.2"
+  version: "3.0.1"
   week: "W18"
   course: "Ship"
   author: "CoEngineers"
 ---
 
-# Week 18 lab: Test as your members would
+# Week 18: Run acceptance testing
 
-Read `references/lab-rules.md` first and follow its eight steps. This page gives the week's details. The script and the results page are made by the `uat-builder` skill (say "the test script" to the founder). About 30 minutes.
+## Opening
+
+1. On a fresh start, for either the current or old Build Now hand-over or a direct start, emit the full Bring line below verbatim as the first visible line of your first reply. Emit it as a standalone text block before any tool call and before any other sentence. Omit the label.
+
+**Bring:** Bring your app’s test address, a phone and a practice account.
+
+2. Then read `references/focus-block.md` and follow its opening steps. Start from the verified vault on every route. Leave earlier work unconfirmed until the founder decides if it counts.
+
+Start here for a Week 18 Build Now paste, a named draft, or “finish my member test”. Both skills carry the full flow, including the phone test before the save. Run it yourself from Bring to the close, even if the paste says to skip the lab. If work is already underway, pick up at the next unfinished step. Follow `references/lab-rules.md`. About 90 minutes in Build Now.
 
 ## Before you start
 
-**Bring:** (the first reply opens "To have to hand:" with this, before any question) one person who has not seen the app, with a phone and thirty minutes this week.
-
-Find the founder's second brain (as the lab rules say). Read `product/PRD.md`, the Week 15 to 17 records and `product/app-map.md`. Ask who the fresh tester is: someone who has not seen the app and fits the members you want, with a phone. If no journey is built, send them to the Week 15 lab first.
+Read the product plan and find the approved app and Weeks 15 to 17 checks under the shared focus-block rule. Check Week 17’s payment page result, the price and access. Find the exact test address and use Week 17’s Stripe test mode.
 
 ## Check-in
 
-Read the Week 17 task "Check your payment page". Note any fault it showed.
+Read Week 17 using `references/task-rules.md`. Use the verified outcome in this week's work.
 
-From the Week 17 What happened section: whether the payment page opened, showed the right price and what members get, and anything they would do by hand.
+## Decisions
 
-## Decisions (two rounds at most)
+First propose one key member journey and its expected outcome. Show a short sheet of what to achieve and what should happen, without a tour of which buttons to press. Ask which fresh tester will try it and when in this block. After the runs, draft grades and proposed repeats. Ask the founder to confirm them.
 
-1. **The tester and the script.** After the builder's draft script (the plan's journeys, step by step, with what should happen): confirm the steps and the tester.
-2. **The grades.** For each problem the tester hit, the founder chooses serious, annoying or cosmetic, and whether to propose a change, accept it with a reason or seek support. Draft the grades from what happened. This week identifies the changes; Week 19 plans, implements and retests the agreed ones.
+## Deliverable
 
-## Artifact
-
-The lab has two parts. Part one ends with the test sheet: make it, save it with the tasks to ask the tester and run the test (the founder does both), then close and tell them to come back to this chat after the test and type "where was I". Never ask for check ratings before the test. Part two starts there. The tester follows the script on their phone while the founder watches and notes what happened at each step, in the tester's words. Ask for those notes before drafting any results; an unreported step stays Unknown. Keep earlier tests separate and never assign their problems to a new tester. Simulated results need explicit simulated notes from the founder. Nothing is fixed during the test.
-
-What they get is the Test results page: each step ticked or crossed, every problem with its grade, and the proposed changes or accepted issues, each linked to the tester's observation. Plan and implement those changes in Week 19, then repeat the affected tests. Nothing shows as fixed until the tester repeats that step.
+This week makes no app code change. Make a test walkthrough with the member story, expected result and browser findings. If a new tester is available, have them follow the same steps on a phone during the block. Add their findings, grades and retests before the save. If they cannot try it, save the browser findings and keep the phone check open. A booking is optional at Save it. This is Week 19’s change list.
 
 ## Criteria
 
-- A fresh tester followed the script.
-- Every problem has a grade.
-- Each problem has a proposed change, an accepted reason or a named support need.
-- Nothing is marked fixed until re-tested.
+- The walkthrough shows the member story, expected result and the browser test, run by Claude or walked by the founder, with its observed pass or fail.
+- A new person tried the same steps on a phone during the block and the walkthrough records what they found, or the phone test is marked open, with the booked date if known.
+- The walkthrough grades the browser and phone problems and lists what to fix and retest in Week 19.
+
+Show these lines and ask which pass.
 
 ## Records
 
-Before any GitHub write, read `references/save-rules.md` and follow its five steps. Prepare and read back the notes on a new branch, then give the named comparison link with the verified branch, title and body. The founder puts the change forward there and saves it with the two green buttons. Never call `GitHub:create_pull_request`, refer to a form or Submit, or describe an already opened change as still needing to be put forward. The notes are prepared until the founder approves and the saved notes are read back. Read the saved notes before making tasks, and never repeat successful task writes on a retry.
+- `product/YYYY-MM-DD-member-test.md` for the test walkthrough and proposed change list.
+- `weekly/YYYY-MM-DD-week-18-member-test.md` for the outcome, decisions and checks still open.
 
-- `product/YYYY-MM-DD-member-test.md`
-- `weekly/YYYY-MM-DD-week-18-member-test.md`
+Use the vault’s existing weekly folder. Follow `references/save-rules.md`. Show the complete set and verify it on GitHub before and after approval.
 
 ## Tasks
 
-- "Agree the changes from your member test": product, due before your next lab. Review each serious or annoying problem, its proposed change and what a successful repeat would show; bring this list to Week 19. Do not require fixes before the lab that plans them.
+The Build Now task is **Run acceptance testing**. Before preparing the GitHub change, watch the tester try the same script on their phone for up to 30 minutes inside this block. If no fresh tester can come, save the browser findings with the phone test open and have the founder book the tester; their findings go under What happened? at Mark done. Keep the tester’s exact words for Mark done. Use `references/task-rules.md`.
 
 ## Close
 
-When you have done it, type /did-it.
+State what was checked, what is saved and what is open. Give Finish and Mark done from the task rules. End with the hand back’s line about next week.
 
-## If they have nothing to hand
+## Practice
 
-Offer the material in `references/scenario/` as practice, clearly labelled, without saving it.
+Use `references/scenario/practice-member-test.md` for practice under the shared focus-block rule.

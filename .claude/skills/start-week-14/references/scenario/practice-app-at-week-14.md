@@ -1,13 +1,13 @@
-# Chilli Community at Week 14: make it yours
+# Chilli Community at Week 14
 
-All of this is Chilli's, for practice only. Results are marked "Simulated for the course". Never save it to the founder's second brain or task list.
+Priya owns Chilli Community. Windowsill to Plate is £8 a month with up to 20 founding places. Priya's GitHub, Supabase and Cloudflare accounts are ready from her Week 13 readiness check.
 
-## The offer and the app
+## Setup page and starter
 
-**Windowsill to Plate** is a chilli-only digital membership for UK beginners: one recipe, one short video and one small job a week, with a community post. Founding membership is £8 a month (Testing), for 10 to 20 places, paid through Gumroad. Chilli's app has Home, Recipes, Videos and Community, and lives at chilli.coengineers.ai. Chilli's look is the CoEngineers look with its own wordmark and two small colours, leaf green and chilli red. The people: Priya S. (tried twice on a Leeds windowsill, got nothing), Tom H. (bought a garden-centre plant, the flowers dropped), Jo W. (grows herbs, first-time tester).
+Start from Priya's private GitHub copy of the base app. The setup page points to the test address and describes the parts Priya owns. The starter has sign-in, Home and an account. It uses Chilli's wordmark, colours, Space Grotesk and Inter. The first journey goes on Home as This week. Keep that journey planned at this point. Use the approved Chilli colour and copy sources. The later app shows “This week's recipe, video and job, in one place.”
 
-## What happened
+## On a phone
 
-The app took Chilli's brand in one pass: the wordmark, leaf green and chilli red for small details, and the CoEngineers type and spacing. The Home heading became John's own words: "This week's job, recipe and video, in one place."
+During the Week 13 readiness check, a beginner who fits saw the base app and said “So I sign in and it's my name and a photo button? Where are the chillies?” Priya noted that Home needed to say what a member gets.
 
-John opened the app on his phone and noted three things. The first: "Home" should open on this week's job, not on a menu. That went into the plan for Week 15.
+After Finish, Priya signed up on her phone as a practice member and noted three things: “Home should open on this week's job. The orange button is easy to find. The Chilli wordmark looks right.” Then she showed the branded app to a beginner who fits, who said “Very you. Where's the job, though? I couldn't find it on the last one either.” Take the three observations to Build Now. Home opening on the job goes into Week 15.

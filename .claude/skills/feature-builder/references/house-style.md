@@ -1,6 +1,6 @@
 # CoEngineers house style
 
-Use this only when the founder's second brain has no `brand/DESIGN.md` yet. Tell the founder once that you have used the CoEngineers style, and that week 4 gives them their own.
+Use this only when the founder's vault has no `brand/DESIGN.md` yet. Tell the founder once that you have used the course style, and that week 4 gives them their own.
 
 Warm editorial: calm, premium, content first. Warm paper ground, near-black ink, and one orange used only on the thing that matters.
 
@@ -46,7 +46,7 @@ Reading width about 65 to 75 characters. Headings: page 34 to 46px, section 23 t
 ## Wordmark and imagery
 
 - On a founder's own output, the wordmark is their business name set in `font.display` (they have no logo until week 4). The CoEngineers wordmark ("Co" in orange, "Engineers" in ink) is only for CoEngineers' own pages.
-- Real photos first. Generated images only to set a scene, labelled "Illustrative". Never generate evidence.
+- Real photos first. Generated images only to set a scene, never shown as the founder's product, place, people or results. Never generate evidence.
 - Hand-drawn line illustrations suit the style. No gradients, no stock-photo handshakes.
 
 ## Words

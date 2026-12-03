@@ -1,62 +1,48 @@
 ---
 name: feature-planner
-description: Plans one feature of the founder's app, with its steps, what a member sees, what stays private and the done test they decide before building. Use in the Week 15, 16 and 17 labs.
+description: Plan a feature or run the full Week 15, 16 or 17 lab. Use for First journey, Next journey, Payments and access, Show V1, Show V2 or Show V3.
 license: Proprietary. CoEngineers apprenticeship use only.
 metadata:
-  version: "2.0.1"
+  version: "3.0.1"
   week: "W15"
   course: "Ship"
   author: "CoEngineers"
 ---
 
-## Start from the approved app
-
-In Claude Code, before reading inputs or changing the app, fetch the app's default branch from its own origin. A new session can hold an older checkout, even after the founder approved a change. Read this skill and its references from that fetched branch again, and follow the current instructions. Check the saved app against the fetched default branch, never trust the session's starting checkout or an earlier skill load. Start new work from the fetched default branch unless the founder explicitly agreed to build on a named change still waiting. Preserve any work in progress; never reset it or overwrite it. If it cannot be kept safely, ask before changing it. Do this on a rerun too. It needs no new account permission.
-
 # Feature planner
 
-Turns one feature from the plan into steps to build in order, with a done test the founder decides first. In a lab, it hands the record back for the lab to save. On its own, save with `references/save-rules.md`.
+For a fresh course start, choose the week from the task header or the request. For either current or old wording, emit the entire matching Bring text below as the first visible line of your first reply, in a standalone text block before any tool call and before any other sentence. Omit the week label. Then read `references/focus-block.md` and the active week’s flow.
 
-Follow `references/on-screen.md` in every page and message.
+- Week 15: Bring your phone, your product plan and the three things you noticed in Week 14.
+- Week 16: Bring your phone, the result of your Week 15 test, and a second practice member account you control.
+- Week 17: Bring your price, currency, what a payment buys, your phone and your founder-owned Stripe test account.
 
-Read the founder's `skills/feature-planner.md` in their second brain if it exists: it holds their changes. It can change wording, order and emphasis, never the truth rules.
+## The Build Now course block
 
-## Inputs
+For the course entries below, follow the named flow yourself before the general instructions. Include any start command, named draft or current or older Build Now paste that identifies the week. If the brief mixes stages, ask which week's task they opened. If another skill has already started it, resume that step. When the approved Code handover reaches you, continue at its named build or check step. Use the current pasted brief even if the checked-in skill is older.
 
-- `product/PRD.md` (required): the feature, its done test, what waits and what is done by hand.
-- `product/app-map.md` (what the app has today), `brand/DESIGN.md`, and the members' words in `customers/`.
-- For Week 16 and 17: the earlier plans and checks in `product/`, so nothing already working is put at risk.
-- The founder's answers in the lab.
+- Week 15, “First journey”, an older paste with “Build your first working feature” or “Show V1”, or “finish my first journey”: read `references/week-15.md`, `references/week-15-rules.md` and `references/week-15-tasks.md`. Treat the pasted outcome and checklist as examples. Propose only a first journey supported by the founder’s own plan, or ask for the missing member action.
+- Week 16, “Next journey”, an older paste with “Build your second working feature” or “Show V2”, or “finish my next journey”: read `references/week-16.md`, `references/week-16-rules.md` and `references/week-16-tasks.md`. The old task’s worked feature and member actions are examples. Build options and tests only from the founder’s own member journey.
+- Week 17, “Payments and access”, “Show V3” or “finish my payments and access”: read `references/week-17.md`, `references/week-17-rules.md` and `references/week-17-tasks.md`. Keep the legacy payment model, prices, terms and feature names out of the decision. Use the founder’s current offer and confirm the missing terms.
 
-## What you make
+In these course blocks, use `references/app-handover.md`, `references/app-save.md` and `references/feature-method.md` and the week-specific task and practice materials. Keep one app change. Give the complete filled brief even when app selection or hosting is pending. Use the final decision round in the current week’s flow. Use only the active week’s flow and its linked references for the course blocks above. If the founder entered through the Code brief, use its confirmed inputs and continue on the app branch.
 
-**`product/YYYY-MM-DD-plan-<feature>.md`**, shown to the founder in the chat before it is handed on. It holds:
+## Finish a Weeks 15 to 17 block
 
-1. **The feature in one line**, and who uses it.
-2. **The done test**, in the founder's words: start, do, see. Decided before building.
-3. **The steps, in build order**: each small enough to try on its own, each with what a member sees. Three to six steps.
-4. **What stays private**: who can see what, and what a signed-out visitor sees (nothing).
-5. **When something goes wrong**: one thing that can fail, and what the member sees.
-6. **What must not change**: the earlier journeys that must still work.
-7. **By hand for now**: what the founder does themselves, and when.
-8. **Not in this feature**: what waits, from the plan.
+Only claim what was verified on GitHub and on the approved hosted build. In the scoped Code brief, return evidence in the five lines. The course chat owns verified write-back. The founder puts later hosted results in Mark done. Use the person step in the relevant week.
 
-For payments and access (Week 17), first confirm membership or pay-as-you-go from the lab; if absent, offer both and wait. Membership buys an agreed period: cancellation stops renewal and access lasts to the paid-through date. Pay-as-you-go buys the confirmed item, session, uses or bundle, with the agreed consumption and expiry rules; it does not imply a subscription. Confirm what a refund removes without revoking unrelated purchases. In both routes: unpaid grants nothing, the same payment notice twice grants nothing twice, and every by-hand step is written down. Test the chosen rules, never a default calendar-month membership.
+When the timer ends, say “Press Finish.” Give the person step from Tasks. Say “Then press Mark done in Build Now and answer these three questions.”
 
-## Method
+- What happened?
+- What did your person say?
+- How did it go, from 1 to 10?
 
-1. Read the inputs and say in one line what you found.
-2. Ask the founder for the done test: what would make them say "that is right"? Offer a draft from the plan. It must be something a member could check on a phone.
-3. Draft the steps and what stays private. Read `references/method.md` for the base app's shape and how to size a step.
-4. One round of changes. Then the plan is agreed, and is not changed after building starts without the founder saying so.
-5. Anything still "To be decided" stays visible; that part is left out of the build and named.
+Call the app checks complete when they pass. Say the task is still open until the founder does the person step and marks it done. End with the hand back’s line about next week.
 
-## Checks before you hand back
+## Other work
 
-- The done test is the founder's, and a member could check it.
-- Every step is in the plan for this feature and nothing else.
-- What stays private and what must not change are both written.
-- No step needs a real member's details, a real payment or anything sent.
-- British English, no em dashes, no file paths or code on screen.
+For a whole Week 19 task or “finish my launch”, use the installed `go-live` Week 19 flow. For standalone feature work, use `references/general-use.md` and `references/save-rules.md`.
 
-Hand the lab: the record's path and full text, and the one sentence to build it.
+## Checks
+
+For Weeks 15 to 17, use the named week's Criteria and its app save rules. Check the agreed scope and the approved build before handing back. For other work, use the checks in `references/general-use.md`.

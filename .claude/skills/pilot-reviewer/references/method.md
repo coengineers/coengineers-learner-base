@@ -1,27 +1,9 @@
-# Method: running a small pilot
+# Plan the pilot and what it will teach you
 
-Read this when you size the pilot or review a round.
+Agree the pilot size, three weekly measures and invitation list with the founder. Ask them to choose their start and end dates. The number already invited or joined comes from evidence. Use the price, terms and payment route only when the current offer or founder confirms them for this pilot. Leave unknown parts open, including whether the app will take payment. In the pilot plan, put Payment check: Not checked if you have no verified payment result for these invitees. Use the scoped count if the founder confirms payments for this pilot.
 
-## Size and length
+Give each measure a target and source the founder can check, such as app use, completion of the main activity or paying members. Count pilot weeks from the start date. Schedule one dated check-in for each week, including a partial final week. Keep every check-in within the founder’s dates. Align the measure dates and check-in dates before showing the plan. Draft one short question in the founder's voice about what helped and what got in the way. Record each round in the feedback log: date, measure, observed number or “Not measured”, non-identifying feedback themes, the one change, and how the founder will tell if it helped. Keep new replies on the relevant CRM tasks. Ask permission before quoting a member to anyone else.
 
-Small enough to look after by hand: 4 to 10 members for four to six weeks is usual. Fewer people, watched closely, teach more than many watched loosely. The end date is fixed when the pilot starts; extending it is a new decision.
+Record agreed dates and statuses under non-identifying labels, including held invitations. Create a send task on each approved invitee’s contact, due on the agreed send date. While joining is closed, its title starts “Hold until joining opens:”. Keep an introduction request in its own row and count it as an introduction. The founder sends the agreed actions and records replies or “No reply yet” on the CRM task. Record a send only when the founder confirms it. Use contacts and deals for member details where connected. Without that access, use the founder's list. Never infer consent from an earlier “not now”.
 
-## Measures
-
-Two or three, each a number that is easy to get: members who opened the app that week, members who posted, members who are still paying. Say where each number comes from (the app's records, the shop's list, asking). If a number needs the app to record something, say so and check it does.
-
-## One change per round
-
-A round is a week. Read what happened, choose the single change that would help most members, make it, and see what changes. Two changes at once make it impossible to tell which helped.
-
-## Asking members
-
-A short question, the same each week, by the way they already use (a message, a post). Draft it in the founder's words. The founder sends it.
-
-## Invitations
-
-One task per person, linked to their contact. The founder sends each. Someone who said "not now" is asked again only if the founder chooses.
-
-## Stopping early
-
-Write the line in advance: for example, a member's private details seen by another, or access wrong for a paying member. That stops the pilot until fixed.
+Keep the agreed price, who can see member data and payment protections fixed. Pause if member details are exposed, a paying member cannot get in or money is wrong. For other feedback, suggest at most one evidence-led change per round and one way to check it. If there is no evidence yet, leave the change open. Later review requests use the same plan and show the next decision in chat.

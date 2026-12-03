@@ -1,58 +1,69 @@
 ---
 name: product-prd-builder
-description: Sorts the offer into what the base app does, what is new in version 1 (three features at most) and what is by hand, and writes the plan page. Use in the Week 13 lab.
+description: Turns the offer into a product plan with openable checks. Use for Write the product requirements document, a named draft or finish my product plan.
 license: Proprietary. CoEngineers apprenticeship use only.
 metadata:
-  version: "2.0.1"
+  version: "2.1.1"
   week: "W13"
   course: "Ship"
   author: "CoEngineers"
 ---
 
-## Start from the approved app
+# Week 13: Write the product requirements document
 
-In Claude Code, before reading inputs or changing the app, fetch the app's default branch from its own origin. A new session can hold an older checkout, even after the founder approved a change. Read this skill and its references from that fetched branch again, and follow the current instructions. Check the saved app against the fetched default branch, never trust the session's starting checkout or an earlier skill load. Start new work from the fetched default branch unless the founder explicitly agreed to build on a named change still waiting. Preserve any work in progress; never reset it or overwrite it. If it cannot be kept safely, ask before changing it. Do this on a rerun too. It needs no new account permission.
+## Opening
 
-# Product plan builder
+1. On a fresh course start, for either current or old Build Now wording or a direct start, emit the full Bring line below verbatim as the first visible line of your first reply. Emit it as a standalone text block before any tool call and before any other sentence. Omit the label.
 
-Makes the plan for version 1 of the founder's app: the smallest version worth having, and why the rest waits. In a lab, it hands the records back for the lab to save. On its own, save with `references/save-rules.md`.
+**Bring:** Bring your Week 12 call, evidence and offer.
 
-Follow `references/on-screen.md` in every page and message.
+2. Then read `references/focus-block.md` and follow its opening steps.
 
-Read the founder's `skills/product-prd-builder.md` in their second brain if it exists: it holds their changes. It can change wording, order and emphasis, never the truth rules.
+Read `references/lab-rules.md`, `references/task-rules.md` and `references/save-rules.md`. Use this full flow if a Build Now paste, a named draft, a start command or “finish my product plan” reaches this skill first. Continue at the current step if it is already running. About 90 minutes in Build Now.
 
-## Inputs
+## Before you start
 
-- `offer/OFFER.md` (required), the latest decision in `offer/`, `business/one-line.md`, `customers/` conversations, `product/` test notes, `product/app-map.md`, an earlier `product/PRD.md` and `brand/DESIGN.md`.
-- The founder's answers in the lab. If a file is missing, say so in one line and work from what they tell you now, marked "Told by the founder, <date>".
+Read `references/make-it-yours.md` for the founder’s preferences.
 
-## What you make
+Read `offer/OFFER.md`, the latest Week 12 decision, `business/one-line.md`, relevant conversations in `customers/`, test notes in `product/`, `brand/DESIGN.md`, `product/PRD.md` and any `product/app-map.md`. A founder can plan before they have an app repo. Use the base app's standard sign-in, profile, private files and Claude connection if no map exists. Say which parts you verified. Use confirmed facts for a missing offer and mark gaps as open.
 
-1. **`product/PRD.md`**, the plan, kept up to date. If one exists, update it, keep each feature's status and add a dated line under What changed. Headings, in order: Who it is for; What version 1 does (the features); Already in the base app; Done by hand for now; What waits, and why; Open questions; What changed. Later weeks read these headings, so never rename them.
-2. **The Plan page.** One self-contained page in the founder's Claude account, in their brand from `brand/DESIGN.md` (`references/house-style.md` if none). Readable on a phone, no downloads. It shows the offer's lines dropping into three trays (already in the base app, new in version 1, by hand for now), the features each with its done test, and what waits with why.
+## Check-in
 
-## Method
+Open with the verified Week 12 decision and ask the founder to confirm it. On Go, make the product plan. On Retest or Pivot, hold the build and agree a dated return to Weeks 5 to 12. Save the date and add the agreed Build Now return task after the verified merge. On Stop, save why and what would reopen it, then point to Saturday office hours. If the decision is missing, hold the build and send the founder to Week 12. Only Go has the readiness and person steps.
 
-1. Read every line of the offer's "What they get". Place each one once: in the base app (sign-in, a profile, private files, the Claude doorway), new in version 1, or by hand for now (things one person does well each week: writing recipes, filming, answering questions, adding founding members). Read `references/method.md` for the base app's limits and the order of features.
-2. Choose **three features at most**, easiest first, one a week from Week 15, each leaning only on those before it. The first must be worth using alone. If more is asked for, offer two doors: swap it for something the same size, or park it under What waits.
-3. For each feature write the done test: one sentence a member could check on a phone ("Start: signed in, on Home. Do: open this week. See: the recipe, video and job"). A test the founder cannot check is not a test.
-4. For each thing that waits, write why and when it might come back.
-5. Payments stay the shop's link, and anyone added by hand stays by hand, unless the offer says otherwise. Write it under Done by hand.
-6. Draft, show the founder the trays, let them move lines, then build the page. One round of changes.
+## Decisions
 
-## Labels (say them on the page, once)
+On Go use two rounds at most. First draft who uses the first version and what one useful thing they can do. Then show which parts of the offer are in the base app, which are new and which stay by hand. Let the founder move items and agree the order and done test for each new feature. On Retest, Pivot or Stop, use the two rounds to agree and check only the route and the goal.
 
-- **Decided** (you have proof): a source or this lab shows it, and the source is named. A choice that is only the founder's to make counts once they make it. On a page, say only "you have proof".
-- **Testing** (you are trying it): an assumption. **Unknown**: nothing answers it yet.
+## Artifact
 
-The plan is "Draft" until the founder says "agreed". No decision on the offer: say so in one line and write it as a draft. Quotes are word for word with their source; none on file reads "No customer words gathered yet".
+Make **Your product plan** from the offer. Show the three trays and up to three stages that build on each other. Give each new feature an “Open the check” control or a link to its section. Show Start, Do and See in each check, with a result a member could verify on a phone. Mark checks as planned until they run. Say what waits and why. Keep payments and access for Week 17 in every plan, and say how they work by hand until then. Use the founder's brand and make the plan readable on a phone. In a session without a private Claude page, show the same navigable Markdown with links to its sections. After approval use the vault's GitHub link to open it.
+
+## Criteria
+
+Show these lines and ask which pass.
+
+- Each done test says where a member starts, what they do and what they see.
+- Each offer item has one place in the plan.
+- Version 1 has at most three new features, and payments and access are planned for Week 17.
+- The plan says what stays by hand, how payments work for now and what waits, with reasons.
+
+## Records
+
+On Go, save `product/PRD.md` and one dated weekly note together. On Retest, Pivot or Stop, save the route in the weekly note alone. Use the vault's own layout for the note, such as `weekly/` or `reflection/`. Keep the existing plan headings and status on an update. Save the plan page link if it opens for the founder. If the founder has confirmed the exact app repo and expected default branch, add a planned link to that repo's `docs/course/week-14-setup.md`. Say it opens when the Week 14 change lands. When the repo is undecided, leave the link open and carry on. Hold a stopped plan as paused. Keep this week's person's answer in Build Now.
+
+## Tasks
+
+Use the Week 13 task. On Go only, show the agreed plan to one person who fits the intended members. Ask “What would you miss?”
+
+## Close
+
+Use `references/task-rules.md` for the verified save, Finish, the Go-only readiness check and the route’s Mark done answers. End with the hand back’s line about next week.
+
+## If they have nothing to hand
+
+Use `references/scenario/` for practice under the shared focus-block rule.
 
 ## Checks before you hand back
 
-- Every offer line is placed exactly once.
-- No more than three new features, none rebuilding sign-in, profiles, files or the Claude doorway.
-- Each feature has a done test a member could check.
-- What waits is written, each with a reason.
-- Headings match; the page and record agree; nothing invented.
-
-Hand the lab: the page's link and each record's path and full text.
+Check the preview and records agree. If the block is already running, return the page and exact proposed records to its current step. The block owns the approval.

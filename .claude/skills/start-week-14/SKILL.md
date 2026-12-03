@@ -1,65 +1,65 @@
 ---
 name: start-week-14
-description: Runs the CoEngineers Week 14 lab. The founder sees their own app, in their brand and their words, on their phone, and sets one task. Use when they type start week 14.
+description: Sets up and brands the founder’s starter app. Use for Start from the base app, start week 14 or finish my app.
 license: Proprietary. CoEngineers apprenticeship use only.
 metadata:
-  version: "2.0.4"
+  version: "2.2.1"
   week: "W14"
   course: "Ship"
   author: "CoEngineers"
 ---
 
-# Week 14 lab: Make it yours
+# Week 14: Start from the base app
 
-Read `references/lab-rules.md` first and follow its eight steps. This page gives the week's details. The build is done by the `app-make-it-yours` skill. About 30 minutes.
+## Opening
+
+1. On a fresh start, for either the current or old Build Now hand-over or a direct start, emit the full Bring line below verbatim as the first visible line of your first reply. Emit it as a standalone text block before any tool call and before any other sentence. Omit the label.
+
+**Bring:** Bring your phone, your product plan and your members’ words.
+
+2. Then read `references/focus-block.md` and follow its opening steps. Start from the verified vault on every route. Leave earlier work unconfirmed until the founder decides if it counts.
+
+Use `references/lab-rules.md`, `references/task-rules.md`, `references/save-rules.md`, `references/app-handover.md` and `references/setup-method.md`. Run the whole block whichever Week 14 skill opens first. Continue at the current step when already running. About 90 minutes in Build Now.
 
 ## Before you start
 
-**Bring:** (the first reply opens "To have to hand:" with this, before any question) their phone, their app's test address, and their customers' three favourite words from Week 5.
+After Bring, give the shared Build Now line. Read the saved Week 13 route first: without Go, hold the app work and point to Week 13. Start from the GitHub, Supabase and Cloudflare accounts checked in the Week 13 readiness check. If one is missing or two-step sign-in is off, send the founder back to that check.
 
-Find the founder's second brain (as the lab rules say). Read `brand/DESIGN.md` and the wordmark beside it, `offer/OFFER.md`, `customers/` conversations, `product/PRD.md` and `product/app-map.md` (the test web address and where the app lives on GitHub). If there is no app map, send them to the setup session first. Check that the Week 4 guide actually names the colours and type and that the logo it names can be opened. Say which were found. If the guide or its choices are missing, offer to finish Week 4 or choose a quick set together within the shared design rules. If only the logo is missing, offer a quick wordmark from their business name, confirmed colours and type; show it, get their yes and save `brand/logo.svg` with its location in `brand/DESIGN.md` through this lab's save. Read it back before saying it is ready. Never send them away merely because Week 4 failed to save the logo.
+Continue in this chat with any setup gap on a direct start or an older paste. Prepare the copy with `setup-method.md`. Draft the brand or setup page while the founder takes any account steps. Don't send them to a separate task. In the vault, read the offer, `product/PRD.md`, `brand/DESIGN.md` and the wordmark it names, the actual Week 5 evidence note and any existing `product/app-map.md`.
 
 ## Check-in
 
-Read the Week 13 task "Show the plan to <name>". What they said may shape the words on Home.
+Use the Week 13 result about what the intended member would miss. Say how it affects Home or where the first journey belongs. Confirm the business name and private app repo match any planned link in the product plan.
 
-From the Week 13 What happened section: what the person said they would miss.
+## Decisions
 
-## Decisions (two rounds at most)
-
-1. **The words.** Three drafts of the Home heading and one line under it, in their members' words. They pick or write their own. Confirm the sign-in page words in one line.
-2. **The look.** Show their colours, type and wordmark from the brand kit and ask what, if anything, should differ in the app. Nothing by default.
+Use two rounds at most. First confirm the app name and the test database region. Then offer the Home heading and one line in the members' words, with sign-in words, colours, type and wordmark from the design system. Read the source before suggesting member words. Keep other suppliers’ quotes attributed to those suppliers. Check every proposed line against the offer and leave out any undecided price, delivery day or promise. Show the exact replacement wording for approval, then carry it into Code unchanged. If a logo or design system is missing, agree a quick text wordmark, colours and type in this chat and put them in the app change.
 
 ## Artifact
 
-Build in Claude Code, the building tool (say it like that the first time, then just Claude Code). Tell the founder: open https://claude.ai/code, choose your app and your second brain from the Repo button at the bottom. Before the handover, look at the app for changes still waiting for their yes (`GitHub:list_pull_requests` on the app the app map names). If last week's is waiting, say so and ask them to approve it first or agree to build on top of it. Start the pasted handover with "First bring my app’s copy up to date with the changes I have approved. Read the current skill from that copy before using it." Then give them the skill sentence, with the text below it that the lab hands over: a line starting "Change only:" that names exactly what was agreed (name the tests that check those words too, if the words change); "Leave everything else as it is. Do not change my second brain. Set no reminders."; and "When you finish, end with these five lines for me to copy back: Built: / Left: / Checks: / Still waiting for my yes: / New weak spots noticed: (each one, or none)." Claude Code works from the copy of the skills kept in the app, which can be older than these rules, so the pasted text must carry all of this every time. If what they paste back has no such five lines, say so and ask them to ask Claude Code for them. Their job is to decide what it does and whether it is right. Say how they will see it: nothing is online until they press the green button on the app's change; only if the app map confirms updates are automatic, the test address updates after that. Otherwise say "ask whoever set up your online home to update it". When Claude Code has opened the change, they paste its hand-back block here and say "built"; the phone check is their step after the lab. If the block says the app already does this, say so, and use the lab to check it against the done test instead of calling it built. Read the block: say which change to approve, add any new weak spot to the notes and ask whether it becomes a task. This lab saves the notes; Claude Code opens no change to the second brain, and if it did, say so and ask them to close that one.
-
-The sentence: "Use the app-make-it-yours skill on my app." Hand over their chosen words and the verified logo location below it, and tell Code to copy `brand/logo.svg` to `apps/web/public/brand/logo.svg` and set `logoUrl` "/brand/logo.svg" and `logoIncludesName` true in `apps/web/src/brand.ts`, never pasting SVG code inline. If a new logo is still waiting for approval, finish that save before asking Code to read it. Include replacing every member-facing template phrase in the look and words: the sign-in words (the left panel shows on desktop only; phones show one panel), Home, cards, banners, footers, workspace labels, Guide and title, through the app's brand settings. Other words are short drafts from the offer, shown in Claude Code's chat as a list and confirmed there before they are kept; no template phrase is left for a member to see.
-
-What they get is their app on its test web address (not yet online for the public), in their colours and wordmark, with their words on Home. Opening it on their phone and noting three things is the Do, after the change is approved.
+The founder's private copy of the CoEngineers base app, branded and working at its test address, with a linked setup page. The setup page says what is already there, where it runs and where the first journey belongs. Base app setup and branding go together in one Code handover and one app change. Use `setup-method.md` for the exact app, database, hosting, branding and test steps. Use the app handover to pass the agreed words and checks in full. Include the approved logo and brand values, the database and email steps, the test hosting route and the setup page in the paste. Tie the hosted check to the approved deployment.
 
 ## Criteria
 
-- Your colours and wordmark, not the template's.
-- The home page says what the member gets in your words.
-- It opens on your phone. If it shows a sign-in page, sign up with your own email.
+Show these lines and ask which pass. Name the checks that still need the hosted build.
 
-The third line can only be rated once the app's change is approved and the test address has updated. Until then it is "not yet", and the Do settles it.
+- The app, database and hosting are mine.
+- I can open the test app from the setup page on my phone and sign in.
+- The starter uses my colours, wordmark and members' words.
+- The setup page says where my first journey goes and how approved changes reach the test app.
 
 ## Records
 
-- `product/app-map.md`, updated with a dated "What changed"
-- `brand/logo.svg` and `brand/DESIGN.md` only if the missing-brand recovery above was used; show and confirm each guide edit first.
-- `weekly/YYYY-MM-DD-week-14-make-it-yours.md`
+Put the setup page at `docs/course/week-14-setup.md` in the app's one change. Include the repo and test address, providers, region, costs, update route, existing pages, first journey placement, what was checked and what needs checking. Include secret storage locations by name only. Add the dated weekly check section there. Read any existing vault `product/app-map.md` or `weekly/` notes as context. Open the page from the Week 13 plan's link when it has one. Otherwise give the founder the page's direct GitHub link. Return the hosted results and later observations to Build Now.
 
 ## Tasks
 
-- "Open the app on your phone and note three things": product, due before your next lab. Claude saves their three notes when they type /did-it.
+Your app's accounts opens this same lab. After Finish, the founder signs up at the test address on their phone as a practice member and notes three things for the first journey. Then they show the app to one person who fits.
 
 ## Close
 
-When you have done it, type /did-it.
+State which approved files matched. Follow `references/task-rules.md` for Finish, then the practice-member sign-up on the phone, the three things and the person step, then the three Mark done questions. End with the hand back’s line about next week.
 
 ## If they have nothing to hand
 
-Offer the material in `references/scenario/` as practice, clearly labelled, without saving it.
+Use `references/scenario/` for practice under the shared focus-block rule.

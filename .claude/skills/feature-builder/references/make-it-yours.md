@@ -1,6 +1,6 @@
 # Make it yours: feature builder
 
-What a founder may change about this skill. Their kept changes live in `skills/feature-builder.md` in their second brain, which the skill reads first. Changes cannot touch the truth, save or time rules.
+What a founder may change about this skill. Their kept changes live in `skills/feature-builder.md` in their vault, which the skill reads first. Changes cannot touch the truth, save or time rules.
 
 ## Try it
 The question after each step: "Try <one thing>. Does it look right?" by default.
