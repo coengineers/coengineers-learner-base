@@ -1,5 +1,6 @@
 import {
   chmodSync,
+  existsSync,
   mkdirSync,
   readFileSync,
   readdirSync,
@@ -9,6 +10,7 @@ import {
 import { basename } from "node:path";
 import { parseArgs } from "node:util";
 import { hostedSettings, httpsAddress } from "./hosted-settings.mjs";
+import { pnpmCommand, supabaseCommand } from "./local-tools.mjs";
 import {
   localFolder,
   privateVars,
@@ -62,6 +64,7 @@ const descriptions = {
     "Remove the saved Supabase token and any live Stripe key file left here.",
 };
 const needsYes = ["create", "database", "deploy", "members", "back", "domain"];
+const productionPreflightSteps = ["create", "database", "deploy"];
 const freeAddressHelp =
   "In Cloudflare, open Workers & Pages and choose a name for your free address. Then tell Claude Code the name.";
 
@@ -184,6 +187,9 @@ function preview(args) {
       "wrangler whoami --json",
       "Supabase: GET /v1/organizations with [hidden]",
       "Read the entry in hosted.json.",
+      ...(target === "production" && existsSync("payments.json")
+        ? ["Stripe: GET /v1/account with [hidden] to check live payments."]
+        : []),
     ],
     "key-file": [
       name === "stripe"
@@ -265,7 +271,12 @@ function preview(args) {
   }
   console.log(describe(step, { ...args, domain }));
   if (args["dry-run"]) {
-    for (const action of actions[step]) console.log("Would run: " + action);
+    const preflight =
+      target === "production" && productionPreflightSteps.includes(step)
+        ? actions.check
+        : [];
+    for (const action of [...preflight, ...actions[step]])
+      console.log("Would run: " + action);
   } else console.log("Run the same step with --yes if you want to go ahead.");
 }
 
@@ -384,19 +395,24 @@ function keyFile(name) {
   );
 }
 
-async function check(args) {
+async function missingChecks(args, config) {
   const missing = [];
   if (wrangler(["--version"]).status !== 0)
     missing.push("the Cloudflare tool. Install the app's packages.");
   else if (wrangler(["whoami", "--json"]).status !== 0)
     missing.push("your Cloudflare sign-in. Run the login step.");
-  if (tool("supabase", ["--version"]).status !== 0)
-    missing.push("the Supabase tool. Follow the local setup instructions.");
-  if (tool("pnpm", ["--version"]).status !== 0)
-    missing.push("pnpm. Follow the local setup instructions.");
-  let config;
   try {
-    config = configuration(args.target);
+    supabaseCommand(() => {});
+  } catch {
+    missing.push("the Supabase tool. Follow the local setup instructions.");
+  }
+  try {
+    pnpmCommand(() => {});
+  } catch {
+    missing.push("pnpm. Follow the local setup instructions.");
+  }
+  try {
+    config ??= configuration(args.target);
     if (!dnsLabel(config.settings.workersDevSubdomain))
       missing.push(freeAddressHelp);
     else resolveWorker({ ...args, ...config });
@@ -418,11 +434,29 @@ async function check(args) {
       );
     }
   }
-  if (!missing.length) console.log("Ready for " + args.target + ".");
-  else {
-    for (const gap of missing) console.log("Missing: " + gap);
-    process.exitCode = 1;
+  if (args.target === "production" && existsSync("payments.json")) {
+    let key;
+    try {
+      key = privateVars(liveKeyFile).STRIPE_SECRET_KEY;
+    } catch {
+      // An unreadable key file cannot pass preflight.
+    }
+    if (!stripeId(key, "sk_live_") || key === "sk_live_") {
+      missing.push("Your live Stripe key is not in the key file yet.");
+    } else {
+      const account = await stripeRequest(key)("account").catch(() => null);
+      if (account?.charges_enabled !== true)
+        missing.push(
+          "Stripe has not turned on live payments for your account yet.",
+        );
+    }
   }
+  return missing;
+}
+
+function reportMissing(missing) {
+  for (const gap of missing) console.log("Missing: " + gap);
+  process.exitCode = 1;
 }
 
 function readsWorkerSetting(key) {
@@ -633,10 +667,12 @@ async function change(args) {
     }
     save();
     console.log(
-      "Put back the version from " +
+      "Put back version " +
+        previous.id +
+        " from " +
         date.toISOString().slice(0, 10) +
         ". Your " +
-        target +
+        label +
         " app is running: " +
         address,
     );
@@ -678,8 +714,9 @@ async function change(args) {
   }
 
   await workerSource(target, name);
+  const [pnpm, ...prefix] = pnpmCommand();
   requireTool(
-    tool("pnpm", ["build"]),
+    tool(pnpm, [...prefix, "build"]),
     "The app did not build. Run the source checks before trying again.",
   );
   const current = liveVersion(target, name, entry.versions.length === 0);
@@ -720,7 +757,12 @@ async function main() {
     preview(args);
     return;
   }
-  if (step === "check") return check(args);
+  if (step === "check") {
+    const missing = await missingChecks(args);
+    if (missing.length) return reportMissing(missing);
+    console.log("Ready for " + target + ".");
+    return;
+  }
   if (step === "login") {
     console.log(descriptions.login);
     requireTool(
@@ -748,7 +790,12 @@ async function main() {
     throw error;
   }
   try {
-    await change({ ...args, ...configuration(target) });
+    const config = configuration(target);
+    if (target === "production" && productionPreflightSteps.includes(step)) {
+      const missing = await missingChecks(args, config);
+      if (missing.length) return reportMissing(missing);
+    }
+    await change({ ...args, ...config });
   } finally {
     rmSync(lock, { recursive: true, force: true });
   }

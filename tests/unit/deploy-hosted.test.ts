@@ -1,4 +1,10 @@
-import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import {
+  existsSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  statSync,
+} from "node:fs";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { cliFixture, fake } from "./course-cli-fixture";
 
@@ -11,6 +17,20 @@ afterEach(() => fixture.clean());
 
 const output = ({ stdout, stderr }: { stdout: string; stderr: string }) =>
   stdout + stderr;
+const accountChecks = [
+  "wrangler --version",
+  "wrangler whoami --json",
+  "supabase --version",
+  "pnpm --version",
+  "GET api.supabase.com/v1/organizations",
+];
+const liveChecks = [...accountChecks, "GET api.stripe.com/v1/account"];
+const missingLiveKey =
+  "Missing: Your live Stripe key is not in the key file yet.";
+const missingLiveCharges =
+  "Missing: Stripe has not turned on live payments for your account yet.";
+const saveLiveKey = () =>
+  fixture.write(".prod.vars", "STRIPE_SECRET_KEY=" + fake.liveKey + "\n");
 
 function passes(result: ReturnType<typeof fixture.hosted>) {
   expect(result.status, output(result)).toBe(0);
@@ -83,18 +103,90 @@ describe("hosted app commands", () => {
 
   it("checks tools and sign-ins without exposing their output", () => {
     const settings = fixture.settings();
-    settings.workersDevSubdomain = "practice";
+    settings.workersDevSubdomain = "test";
     fixture.write("hosted.json", JSON.stringify(settings));
     const result = fixture.hosted("check", "staging");
     passes(result);
     expect(result.stdout.trim().split("\n").at(-1)).toBe("Ready for staging.");
-    expect(fixture.calls()).toEqual([
-      "wrangler --version",
-      "wrangler whoami --json",
-      "supabase --version",
-      "pnpm --version",
-      "GET api.supabase.com/v1/organizations",
-    ]);
+    expect(fixture.calls()).toEqual(accountChecks);
+  });
+
+  it("uses the pinned Supabase fallback when there is no installed CLI", () => {
+    fixture.setup("staging");
+    rmSync(fixture.file("bin/supabase"));
+    passes(fixture.hosted("check", "staging"));
+    passes(fixture.hosted("database", "staging", "--yes"));
+    expect(fixture.calls()).toContain("npx --yes supabase@2.72.7 --version");
+    expect(fixture.calls()).toContainEqual(
+      expect.stringMatching(/^npx --yes supabase@2\.72\.7 db push /),
+    );
+  });
+
+  it("checks live charges with a read-only request and retains the key", () => {
+    fixture.setup("production");
+    saveLiveKey();
+    const result = fixture.hosted("check", "production");
+    passes(result);
+    expect(result.stdout.trim()).toBe("Ready for production.");
+    expect(fixture.calls()).toEqual(liveChecks);
+    expect(fixture.read(".prod.vars")).toContain(fake.liveKey);
+  });
+
+  it("does not require Stripe when the app has no payments file", () => {
+    fixture.setup("production");
+    rmSync(fixture.file("payments.json"));
+    passes(fixture.hosted("check", "production"));
+    expect(fixture.calls()).toEqual(accountChecks);
+  });
+
+  it.each([
+    ["no key file", {}, false, missingLiveKey],
+    ["charges disabled", { chargesEnabled: false }, true, missingLiveCharges],
+    [
+      "account request rejected",
+      { stripeAccountFails: true },
+      true,
+      missingLiveCharges,
+    ],
+  ])(
+    "blocks every live change that needs preflight with %s",
+    (_name, state, hasKey, message) => {
+      fixture.setup("production");
+      fixture.state(state);
+      if (hasKey) saveLiveKey();
+      const before = fixture.read("hosted.json");
+      for (const step of ["check", "create", "database", "deploy"]) {
+        const result = fixture.hosted(
+          step,
+          "production",
+          ...(step === "check" ? [] : ["--yes"]),
+        );
+        expect(result.status).toBe(1);
+        expect(result.stdout.trim()).toBe(message);
+        expect(result.stderr).toBe("");
+      }
+      const checks = hasKey ? liveChecks : accountChecks;
+      expect(fixture.calls()).toEqual([
+        ...checks,
+        ...checks,
+        ...checks,
+        ...checks,
+      ]);
+      expect(fixture.read("hosted.json")).toBe(before);
+    },
+  );
+
+  it("blocks live changes when another preflight check fails", () => {
+    fixture.setup("production");
+    saveLiveKey();
+    rmSync(fixture.file(".local/supabase-token"));
+    const check = fixture.hosted("check", "production");
+    const result = fixture.hosted("deploy", "production", "--yes");
+    expect(check.status).toBe(1);
+    expect(result.status).toBe(1);
+    expect(result.stdout).toBe(check.stdout);
+    expect(result.stdout).toContain("Missing: your Supabase access token.");
+    expect(fixture.calls()).not.toContain("pnpm build");
   });
 
   it("gives the exact Cloudflare instruction when the free address name is missing", () => {
@@ -156,10 +248,15 @@ describe("hosted app commands", () => {
 
   it("takes both private backups before pushing live migrations", () => {
     fixture.setup("production");
+    saveLiveKey();
     passes(fixture.hosted("database", "production", "--yes"));
     expect(
-      fixture.calls().map((line) => line.split(" ").slice(0, 3).join(" ")),
+      fixture
+        .calls()
+        .slice(liveChecks.length)
+        .map((line) => line.split(" ").slice(0, 3).join(" ")),
     ).toEqual([
+      "supabase --version",
       "supabase link --project-ref",
       "supabase db dump",
       "supabase db dump",
@@ -179,6 +276,7 @@ describe("hosted app commands", () => {
 
   it("stops a live migration when the backup fails", () => {
     fixture.setup("production");
+    saveLiveKey();
     fixture.state({ failBackup: true });
     const failed = fixture.hosted("database", "production", "--yes");
     expect(output(failed)).toContain("No database changes were sent.");
@@ -223,6 +321,8 @@ describe("hosted app commands", () => {
         .production.versions.map(({ id }: { id: string }) => id),
     ).toEqual([fake.first, fake.third]);
     expect(fixture.calls()).toEqual([
+      ...liveChecks,
+      "pnpm --version",
       "pnpm build",
       "wrangler deployments status --env production --name test-production --json",
       "GET api.supabase.com/v1/projects/" + fake.productionRef + "/api-keys",
@@ -249,7 +349,7 @@ describe("hosted app commands", () => {
     );
   });
 
-  it("refuses test and live keys on the wrong copy before calling a provider", () => {
+  it("refuses test and live keys on the wrong copy before making changes", () => {
     fixture.setup("staging");
     fixture.setup("production");
     fixture.write(".dev.vars", "STRIPE_SECRET_KEY=" + fake.liveKey);
@@ -258,9 +358,9 @@ describe("hosted app commands", () => {
       "Use a Stripe test secret key",
     );
     expect(output(fixture.hosted("deploy", "production", "--yes"))).toContain(
-      "Use a live Stripe secret key",
+      missingLiveKey,
     );
-    expect(fixture.calls()).toEqual([]);
+    expect(fixture.calls()).toEqual(accountChecks);
   });
 
   it.each([
@@ -305,27 +405,40 @@ describe("hosted app commands", () => {
     expect(output(result)).not.toContain(fake.liveKey);
   });
 
-  it("puts the previous recorded version back and records it as current", () => {
-    fixture.setup("staging", {
-      versions: [
-        { id: fake.first, date: "2026-12-01", note: "First" },
-        { id: fake.second, date: "2026-12-02", note: "Second" },
-        { id: fake.third, date: "2026-12-03", note: "Third" },
-      ],
-    });
-    fixture.state({ live: fake.third });
-    const result = fixture.hosted("back", "staging", "--yes");
-    passes(result);
-    expect(result.stdout.trim().split("\n").at(-1)).toBe(
-      "Put back the version from 2026-12-02. Your staging app is running: https://test-staging.example.test",
-    );
-    expect(fixture.settings().staging.versions.at(-1).id).toBe(fake.second);
-    expect(fixture.calls()).toContain(
-      "wrangler rollback " +
-        fake.second +
-        " --env staging --name test-staging --yes --message Restore previous version",
-    );
-  });
+  it.each(["staging", "production"] as const)(
+    "puts the previous %s version back and records it as current",
+    (target) => {
+      fixture.setup(target, {
+        versions: [
+          { id: fake.first, date: "2026-12-01", note: "First" },
+          { id: fake.second, date: "2026-12-02", note: "Second" },
+          { id: fake.third, date: "2026-12-03", note: "Third" },
+        ],
+      });
+      fixture.state({ live: fake.third });
+      const result = fixture.hosted("back", target, "--yes");
+      passes(result);
+      expect(result.stdout.trim().split("\n").at(-1)).toBe(
+        "Put back version " +
+          fake.second +
+          " from 2026-12-02. Your " +
+          (target === "production" ? "live" : target) +
+          " app is running: https://test-" +
+          target +
+          ".example.test",
+      );
+      expect(fixture.settings()[target].versions.at(-1).id).toBe(fake.second);
+      expect(fixture.calls()).toContain(
+        "wrangler rollback " +
+          fake.second +
+          " --env " +
+          target +
+          " --name test-" +
+          target +
+          " --yes --message Restore previous version",
+      );
+    },
+  );
 
   it("attaches a live custom domain and points email and Stripe back to it", () => {
     fixture.setup("production", { stripeWebhookEndpointId: "we_FAKE" });
@@ -359,7 +472,7 @@ describe("hosted app commands", () => {
 });
 
 describe("course checks with an app stub", () => {
-  it("checks staging member separation with their own sign-ins and removes the practice file", () => {
+  it("checks staging member separation with their own sign-ins and removes the test file", () => {
     fixture.setup("staging");
     fixture.state({ memberCheck: true });
     fixture.write(
