@@ -77,7 +77,7 @@ Epics 2 and 3 still pass.
 The page, in order:
 
 1. **Hero:** "Epic 4: payments and access" and one sentence on what happens when a member pays and cancels in test mode.
-2. **The steps:** the price, Stripe's test checkout before any card number is typed, the paid view, the cancel, the locked view, one line under each.
+2. **The steps:** the price, Stripe's test checkout before any card number is typed, the paid view, the cancel, the locked view, one line under each. A one-off payment: the paid order, and an order whose payment did not go through, instead of the cancel and locked views.
 3. **The done test:** the sentence from the goal, its true result ("Passed" or "Not passed yet") and the date.
 4. **The checks:** what ran, by plain name, with the results.
 5. **What I learnt:** three lines.
