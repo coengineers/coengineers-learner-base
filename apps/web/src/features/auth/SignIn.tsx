@@ -106,7 +106,7 @@ export function SignIn() {
               name="email"
               type="email"
               autoComplete="email"
-              placeholder="you@example.com"
+              placeholder="Your email address"
               required
             />
             {mode !== "recover" && (

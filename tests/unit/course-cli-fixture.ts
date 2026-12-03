@@ -35,13 +35,36 @@ export function cliFixture() {
   const read = (name: string) => readFileSync(file(name), "utf8");
   for (const folder of ["bin", ".local", "supabase/migrations", "apps/api/src"])
     mkdirSync(file(folder), { recursive: true });
-  for (const name of [
-    "hosted.json",
-    "payments.json",
-    "wrangler.jsonc",
-    "supabase/config.toml",
-  ])
+  // The founder's own price and hosted settings change these files from Week 17 on,
+  // so the fixture keeps its own copies and the tests never depend on them.
+  for (const name of ["wrangler.jsonc", "supabase/config.toml"])
     write(name, readFileSync(join(root, name), "utf8"));
+  write(
+    "payments.json",
+    JSON.stringify({
+      name: "Membership",
+      amount: 800,
+      currency: "gbp",
+      interval: "month",
+    }),
+  );
+  const target = () => ({
+    workerName: null,
+    address: null,
+    domain: null,
+    supabaseProjectRef: null,
+    region: "eu-west-2",
+    stripeWebhookEndpointId: null,
+    versions: [],
+  });
+  write(
+    "hosted.json",
+    JSON.stringify({
+      workersDevSubdomain: null,
+      staging: target(),
+      production: target(),
+    }),
+  );
   write("apps/api/src/index.ts", "export {};");
   write("supabase/migrations/20260101000000_example.sql", "select 1;");
   write(".local/supabase-token", fake.token);

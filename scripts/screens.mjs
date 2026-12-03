@@ -1,6 +1,8 @@
 // steps.json is an array of { "name": "home", "path": "/", "actions": [], "caption": "Home" }.
 // Actions are { "click": "Open" }, { "fill": { "label": "Your name", "value": "Sam" } },
-// { "press": "Enter" } or { "waitFor": "Saved" }. Each step starts at its path.
+// { "press": "Enter" }, { "waitFor": "Saved" }, { "mask": "Email address" },
+// { "scrollTo": "Your orders" } or, when a label shows more than once,
+// { "click": { "text": "Order again", "index": 0 } }. Each step starts at its path.
 
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
@@ -69,6 +71,14 @@ async function act(page, action, masks) {
     if (text(action.click)) {
       await visibleText(page, action.click).click();
     } else if (
+      text(action.click?.text) &&
+      Number.isInteger(action.click.index) &&
+      action.click.index >= 0
+    ) {
+      await visibleText(page, action.click.text)
+        .nth(action.click.index)
+        .click();
+    } else if (
       text(action.fill?.label) &&
       typeof action.fill.value === "string"
     ) {
@@ -77,6 +87,10 @@ async function act(page, action, masks) {
         .fill(action.fill.value);
     } else if (text(action.press)) {
       await page.keyboard.press(action.press);
+    } else if (text(action.scrollTo)) {
+      await visibleText(page, action.scrollTo)
+        .first()
+        .evaluate((element) => element.scrollIntoView({ block: "center" }));
     } else if (text(action.waitFor)) {
       await visibleText(page, action.waitFor).first().waitFor();
     } else if (text(action.mask)) {
