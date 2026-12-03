@@ -1,67 +1,59 @@
 # Your app starts here
 
-This is the CoEngineers base app: a small, working app with sign-in, a home page, an account page and private files. In the Ship course you take a copy that is yours, and Claude Code builds your business on it, one week at a time.
+This is the CoEngineers base app: a small, working app with sign-in, a home page, an account page and private files. From Week 14 you take a copy that is yours, and Claude Code builds your business on it, one epic a week, on your own computer.
 
-You do not need to read or write code. You need a GitHub account (you made one in the Prerequisites) and about ten minutes.
+You do not need to read or write code. Claude Code runs every command and asks before it changes anything. You try what it builds and say yes or no.
 
-## 1. Take your copy
+## 1. Take your copy (Week 14)
 
 Your copy must be **private**, so only you can see your app's code.
 
-1. Sign in to GitHub and open this page: https://github.com/coengineers/coengineers-learner-base
-2. Press **Use this template**. If a small menu opens, choose **Create a new repository**.
-3. **Owner:** choose yourself.
-4. **Repository name:** your app's name in small letters with dashes, for example `your-business-app`.
-5. **Choose visibility:** pick **Private**. Look twice: GitHub often sets this to Public when you choose the owner. Do not press Fork instead of Use this template: a fork of a public page is public.
-6. Press **Create repository**. In a few seconds you are looking at your own copy.
+1. Sign in to GitHub and open https://github.com/coengineers/coengineers-learner-base
+2. Press **Use this template**, then **Create a new repository**.
+3. Name it after your business, ending in `-app`, for example `chilli-community-app`.
+4. Choose **Private**. Look twice: GitHub sometimes sets it to Public.
+5. Press **Create repository**. Copy the address from your browser bar.
 
-That copy is yours. You choose who can see it or change it.
+## 2. Open it in Claude Code
 
-**First change to make in your copy:** open `apps/web/src/brand.ts` (or ask Claude Code to) and change three fields, `name`, `appLabel` and `topBarLabel`, from "Your app" to your own app's name. Until you do, your sign-in page shows the neutral "Your app" placeholder. Logo and colours come later; see [docs/BRANDING.md](docs/BRANDING.md).
+1. Open the Claude desktop app. Choose **Code**, then **Local** (your own computer).
+2. Pick an empty folder for your app.
+3. Paste this, with your address in it:
 
-## 2. Let Claude Code see it
+> Clone my app at <your address> into this folder, then follow .claude/skills/start-week-14/SKILL.md.
 
-Claude Code is the building tool. It can only work on the copies you allow.
-
-1. Open https://claude.ai/code
-2. Press **+** above the box where you type. Click in the search box first, then type your app's name.
-3. If it is listed, choose it.
-4. If it says "No repositories match", press **Refresh list** first and search again. If it is still missing, press **Install the Claude GitHub App** underneath. GitHub opens in a new tab and may ask you to confirm it is you. Choose your own name. Under **Repository access**, **Only select repositories**, press **Select repositories** and pick your app. Press **Save**. Go back to Claude Code and search again.
-
-You only do this once.
+Claude Code installs what your app needs, one at a time: Git, Node, pnpm, Docker Desktop, the Supabase CLI and the GitHub CLI. Approve each step it asks about. When GitHub asks you to sign in, follow the page in your browser.
 
 ## 3. Start it
 
-In Week 14, follow the guided install for your Mac. It covers Claude Desktop, Git, Node 22.19 or newer, pnpm 10.33.2, Docker Desktop, the Supabase CLI and the GitHub CLI. Open Docker Desktop and wait for it to be ready.
+1. Open **Docker Desktop**, the program that runs your app's data, and leave it running.
+2. In Claude Code, open your app's folder and type **start my app**.
+3. Open the link it gives you: http://127.0.0.1:4310. Only you can open it, on this computer.
+4. The first time, choose **Create an account**. Use an address ending in `@example.test` and a password of 12 or more characters.
 
-In the Claude desktop app, choose **Code**, then **Local**, and open your app's folder. Type **start my app**. You can also run this from a terminal in your app's folder.
-
-```sh
-node scripts/start-local.mjs
-```
-
-Open the link it gives you. Choose **Create an account** and use an email address ending in `@example.test` and a password of at least 12 characters. The next time you type **start my app**, your local work is there.
-
-You set up Supabase and Cloudflare for the online app in the deployment weeks.
+Your work is still there the next time you type **start my app**. To stop it, type **stop my app**.
 
 ## Each week after that
 
-Each week Claude gives you a brief for Claude Code. Claude Code makes the change and shows it to you. Nothing changes in your app until you press **Merge pull request**, then **Confirm merge**. Your setup page says whether approved changes reach your test address on their own. If they do, the test address updates after you merge. Otherwise, ask whoever set up your online home to update it.
+1. Open Docker Desktop.
+2. In Claude Code, open your app's folder and type `start week 15` (or that week's number). If Claude does not start the week, type: Follow .claude/skills/start-week-15/SKILL.md
+3. Claude reads the next epic from the plan in your vault (`prd.md`), sums it up and asks what you would add.
+4. It shows you the goal: what it will build and the done test. Say yes and it builds it, checks it and starts your app.
+5. Try it at the link. Claude takes a screenshot of each step and makes a page of them.
+6. Claude shows what it will save to your vault and your app. Say yes and it saves both to GitHub.
 
-Under every change you will see **checks**: your app testing itself. They take about six minutes. Green means your app still works. Red means tell Claude Code "the checks are red" and it will look.
+## Keeping the weeks up to date
 
-## Keeping the skills up to date
+Your copy carries the instructions Claude Code follows each week, in a folder called `.claude/skills`. When CoEngineers improves them, type this in Claude Code with your app's folder open:
 
-Your copy carries the instructions Claude Code follows for each week (they live in a folder called `.claude/skills`). When CoEngineers improves them, paste this into Claude Code with your app chosen:
+> Bring my app's skills up to date from the CoEngineers base app.
 
-> Bring my app's skills up to date from the CoEngineers base app, as a change for me to approve.
-
-Claude Code: run `git fetch https://github.com/coengineers/coengineers-learner-base.git main && git restore --source=FETCH_HEAD --staged --worktree -- .claude/skills .claude/ship-skills-manifest.json`, then open the change. Touch nothing else.
+Claude Code: run `git fetch https://github.com/coengineers/coengineers-learner-base.git main && git restore --source=FETCH_HEAD --staged --worktree -- .claude/skills .claude/ship-skills-manifest.json` on a new branch, show the founder what changed, and on their yes save it by a pull request you merge, never straight to main. Touch nothing else.
 
 ## Stuck?
 
-Bring a screenshot to Saturday office hours (the joining details are in Everyday), or email john@coengineers.ai.
+Email john@coengineers.ai with a screenshot of what you see.
 
 ## For developers
 
-How the app is built, how to run it on your own computer and how it is checked: [docs/DEVELOPING.md](docs/DEVELOPING.md) and the [documentation map](docs/README.md).
+How the app is built, run and checked: [docs/DEVELOPING.md](docs/DEVELOPING.md) and the [documentation map](docs/README.md).
