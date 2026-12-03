@@ -1,73 +1,124 @@
 ---
 name: start-week-17
-description: Builds a working app feature. Use for Payments and access, start week 17, finish my payments and access or Show V3.
+description: "Runs Week 17, Epic 4: payments and access, in Claude Code. Use for start week 17. Builds and checks payments and access in Stripe test mode and makes the screenshots page."
 license: Proprietary. CoEngineers apprenticeship use only.
 metadata:
-  version: "3.0.1"
+  version: "3.0.0"
   week: "W17"
   course: "Ship"
   author: "CoEngineers"
 ---
 
-# Week 17: Payments and access
+# Week 17: Epic 4, payments and access
 
-## Opening
+## Where you are
 
-1. On a fresh start, for either the current or old Build Now hand-over or a direct start, emit the full Bring line below verbatim as the first visible line of your first reply. Emit it as a standalone text block before any tool call and before any other sentence. Omit the label.
+This week runs in Claude Code, in the founder's app folder. If you cannot run commands on this computer, or this folder has no `scripts/start-local.mjs`, reply with exactly this and stop:
 
-**Bring:** Bring your price, currency, what a payment buys, your phone and your founder-owned Stripe test account.
+"This week runs in Claude Code. Open the Claude desktop app, choose Code, open your app folder and type `start week 17`."
 
-2. Then read `references/focus-block.md` and follow its opening steps. Start from the verified vault on every route. Leave earlier work unconfirmed until the founder decides if it counts.
+On Windows, reply only "This week runs on a Mac for now. Ask at Saturday office hours in Everyday about Windows." and stop.
 
-Use `references/lab-rules.md`, `references/task-rules.md`, `references/save-rules.md`, `references/app-handover.md` and `references/feature-method.md`. Read `references/payments-method.md` for Stripe. Run the full block on a Build Now paste, direct start or “finish my payments and access”. Resume the current step if it already started. About 90 minutes in Build Now.
+Otherwise, before your first reply, read silently: `references/session-rules.md` (how you sound and what is never said; its vault search and five turns are replaced by this file), `references/code-save.md` (both saves) and, if Build Now tools are here, `references/build-now.md`.
 
-## Before you start
+- **Outcome:** members pay, get in, and lose access when they stop, in test mode.
+- **Artifact:** a screenshots page of paying, getting in, cancelling and being locked out.
+- **Vault:** `what-i-learnt-epic-4.md`, and `README.md` updated.
+- **Done test:** A test card payment gives a new member access, cancelling takes it away, the page shows each step, and what-i-learnt-epic-4.md is in my vault.
 
-Read the verified private vault's `product/PRD.md`, `brand/DESIGN.md` and any `product/app-map.md`. Read the approved app's `docs/course/week-14-setup.md` and relevant prior records. Use the exact vault names and paths. If the app or test address is missing, follow the shared rule and prepare the brief with those checks open. Read the saved Week 13 route first. Without Go and a saved product plan, say so in one line, hold the app work and send the founder to Week 13.
+The founder does not type commands or read code. You run every command and say what it did in plain words, never the command itself. Never print a key or anything in `.local/` or `.dev.vars`, and never repeat a key the founder pastes.
 
-## Check-in
+## Reads, before your first reply
 
-Read the Week 16 app record and Build Now result. Check both existing journeys. If a fault affects payment or who gets in, settle it before declaring this week's work ready.
+1. **The vault.** Its address is in the app's `docs/vault.txt`. If it is missing, ask once: "Please paste your vault's address from GitHub, so I can read your plan." Wait for the answer; the address goes in `docs/vault.txt` in this week's app save. Read from main with the GitHub connector if its tools are here, otherwise with `gh` as `code-save.md` says: `prd.md` (Epic 4), `what-i-learnt-epic-3.md` (What we built), `offer-facts.md` (Price and terms), `founding-members.md` (What a yes gets), `design.md` and `README.md` (My app).
+2. **The app.** `docs/epics/epic-2/` and `docs/epics/epic-3/` (their done tests), `tests/e2e/journeys/`, `docs/EXTENDING.md`, `docs/PAYMENTS.md`, `payments.json`.
+3. **Docker.** Run `docker info`. If it is not running: "Open Docker Desktop, then tell me." Wait until it is running.
+4. **Start the app** so it keeps running after your reply: `mkdir -p .local && nohup node scripts/start-local.mjs > .local/start.log 2>&1 &`. Wait until `.local/start.log` says "Your app is running".
+5. **Build Now**, only if its tools are here: find the Week 17 task by `build-now.md`.
 
-## Decisions
+## 1. Session
 
-Use at most two rounds, only for gaps. First offer membership and pay-as-you-go, with a recommendation from the offer. Confirm the price, currency, what it buys, the member route and any by-hand grants. Then agree when access starts, how renewal and cancellation at the actual paid-through time work, or how use and expiry work, what a refund removes, and how the founder handles any by-hand step. Agree what happens to each existing way to order or obtain access, including any unpaid order: keep it, route it through Checkout or handle it by hand.
+"Hi <first name>. Last week you built epic 3: <What we built, one line>. This week is epic 4: payments and access. Members pay by card through Stripe and get in; when they stop, they lose access. We use test mode, so no real money moves. Here is epic 4 from your PRD:" Then up to five lines: what a member pays, what it opens, what stopping does, the done test. "Anything you'd add or change?" Up to 120 words. Say "Stripe (the service that takes card payments for your app)", "test mode (Stripe's way to try payments with test cards)" and "access (whether a member can get into the paid parts of your app)" the first time.
 
-## Artifact
+No `what-i-learnt-epic-3.md`: take the line from the app's `docs/epics/epic-3/goal.md`. No epic 4 in `prd.md`: "Your PRD has no epic 4 yet. In a sentence, what should paying open?"
 
-Real Stripe Checkout and access rules in the founder's app. Exercise payment, gaining access, using the app and losing access on the test site in Stripe test mode. Use the founder's own offer, without adding another journey. Read `references/payments-method.md` for the exact checks and provider steps.
+## 2. Questions and goal
 
-Use `references/app-handover.md` to give Claude Code the whole build, with the agreed scope and checks. Include this Week 17 instruction in the paste: Use Stripe test-mode Checkout and an authenticated, server-verified access check. Include the agreed payment and entitlement rules, exact member copy, settings, migration order and tests from payments-method.md directly in the paste. Use test mode until Week 20 opens joining. Only the founder types secrets into the host’s secret store. Code reports the exact test webhook route and event types. After approval and test deployment, exercise Stripe Checkout end to end with a controlled account and a test payment method.
+First start a new branch from the latest main, as `code-save.md` says, keeping any edits already in the folder. If `docs/vault.txt` was missing, write the vault's GitHub address there now. Ask up to two rounds, up to three questions a round, each with a proposal from the vault or app. In the first round, propose the price and how often from Price and terms in `offer-facts.md`, or the founding price in `founding-members.md` if it gives one. Use a one-off price if the PRD calls for it. Propose what paying opens and when cancelling ends access (straight away for the test). Then ask "Do you have a Stripe account?" in the second round. If they do not, say "Follow the step on the Do page to make a free Stripe account at stripe.com. Stay in test mode, where no real money moves. Tell me when you are ready." Wait. Write the questions and answers to `docs/epics/epic-4/questions.md`.
 
-## Criteria
+Write `docs/epics/epic-4/goal.md`, up to ten lines, and show it:
 
-Show these lines and ask which pass. Report what was checked and what still needs the approved test build.
+```
+# Epic 4: payments and access
+## What I'll build
+<Price and how often in test mode, what paying opens, what cancelling closes.>
+## Done test
+<One sentence the founder can try on their computer.>
+Epics 2 and 3 still pass.
+```
 
-- The test payment page opens on a phone with the agreed price and offer.
-- A successful Stripe test payment opens only what was bought, and a failed or unpaid attempt opens nothing.
-- Repeats grant access once. Cancellation or expiry and refunds change access as agreed.
-- The earlier journeys still work and the by-hand steps are written down.
+"Shall I build this?" The yes starts the run. A no: ask what to change, change it, ask again.
 
-## Records
+## 3. Run
 
-Put the plan, done test, pre-approval checks and pending hosted tests into `docs/course/week-17-payments.md` on the same app branch. Keep one safe record with what changed and what waits. If the report is held or unverifiable, use the vault save route in `references/lab-rules.md`. Reuse any earlier vault plan and `weekly/` note as inputs. Keep this week's person result and later hosted checks in Build Now.
+1. **The test key.** "Please paste your Stripe test secret key. It starts sk_test. I'll keep it in your app's local settings, never on GitHub or on any page." It starts `sk_live`: "That is a live key. Please delete it from this chat and paste the test one." Save nothing with it. Anything else that does not start `sk_test_`: ask again. Pass the test key to `node scripts/stripe-local.mjs save-key` on standard input (a here-document), never as a command argument, never in a file you write, and never say it back.
+2. **The price.** Write `payments.json` with the agreed name, amount in pence (or the currency's smallest unit), currency and `"month"`, `"year"` or `null` for a one-off payment. Run `node scripts/stripe-local.mjs setup`: it should say the price is ready in test mode. Start `node scripts/stripe-local.mjs listen` so it keeps running after your reply: `nohup node scripts/stripe-local.mjs listen > .local/stripe.log 2>&1 &`, and wait until `.local/stripe.log` says "Forwarding Stripe test events to your app." Leave it running until the screenshots are done.
+3. **Build** in small steps on that branch, following `docs/PAYMENTS.md`: Stripe's checkout started from the app's server; one webhook (the message Stripe sends when a payment or a cancel happens) whose signature is checked before anything changes; payment and access records a member can read only for themselves, written only by that webhook. A repeated message changes nothing.
+4. **Tests.** Write `tests/e2e/journeys/epic-4.spec.ts` from the done test, with signed test events as `docs/PAYMENTS.md` shows: a payment opens access, a cancel (or a failed payment) does not. Run `pnpm verify:source` (code style, types, unit tests, build, secret scan, package audit). Fix what this week's work broke and run them again once. The package audit may report problems in packages the base app came with: record them, do not chase them.
+5. **Restart** with `node scripts/start-local.mjs --stop`, then start it again as in Reads step 4, so it keeps running after your reply (it reads the new settings and applies new database changes). Wait for "Your app is running" in `.local/start.log`. Run `node scripts/stripe-local.mjs check` and `node scripts/journeys.mjs`: epics 2, 3 and 4. If epics 2 or 3 now sit behind payment, their tests pay first with a signed event.
+6. **The founder's try.** "It's running. Open http://127.0.0.1:4310, join as a new member, pay with card 4242 4242 4242 4242 (any future date, any three numbers), check you get in, then cancel." Change "get in" and "cancel" to what the founder's epic 4 opens and ends (a one-off payment: "check your order shows as paid"). "Use a new address ending in @example.test and a password of 12 or more characters." Ask how it went. Fix what they find and ask again, once. Still failing: "Not passed yet".
 
-## Tasks
+**Screenshots.** Write `docs/epics/epic-4/steps.json` (shape: `docs/epics/example/steps.json`), signed in as the app's reviewer: the price before paying; the step that opens Stripe's test checkout, with the card fields masked (`{ "mask": "Card information" }` or their label) and nothing typed; the paid view; the cancel; the locked view. For the paid and locked views, give the reviewer the same payment, then the same cancel, by the signed test events from your test, and take each view after its event. Run `node scripts/screens.mjs --url http://127.0.0.1:4310 --steps docs/epics/epic-4/steps.json --out docs/epics/epic-4/screens/`. Check it ends "Saved X of X screenshots" and look at each picture: no card number, no email address. It fails: "Please take a screenshot of each step and drop them in docs/epics/epic-4/screens/, then tell me." Then name them `01-<step>.png` and so on, in order, and write `screens.json` in that folder yourself (`file`, `name`, `caption` for each).
 
-Use the Week 17 task. After Finish, have someone who fits open the payment page on their phone. Ask what they get and when they pay. They stop there.
+**The page.** Write `docs/epics/epic-4/page.json` (shape: `docs/epics/example/page.json`) and run `node scripts/screens.mjs --page docs/epics/epic-4/page.json --out docs/week-17.html`. If you have a tool that publishes a Claude artifact, publish `docs/week-17.html` with it: that is the page link. If not, or it fails, open the file for the founder; the page link is `docs/week-17.html` on GitHub after the save.
+
+"Here's your screenshots page." Up to three lines.
+
+The page, in order:
+
+1. **Hero:** "Epic 4: payments and access" and one sentence on what happens when a member pays and cancels in test mode.
+2. **The steps:** the price, Stripe's test checkout (card fields out of sight), the paid view, the cancel, the locked view, one line under each.
+3. **The done test:** the sentence from the goal, its true result ("Passed" or "Not passed yet") and the date.
+4. **The checks:** what ran, by plain name, with the results.
+5. **What I learnt:** three lines.
+
+Good means: one test member goes from paying to in to locked out, this week, on the founder's computer; the founder's own test card payment worked too.
+
+## 4. Save
+
+"Would you like me to save this week? Here is everything I'll save:"
+
+- **In your vault:** `what-i-learnt-epic-4.md` in full; the changed `## My app` line in `README.md`; its row: `what-i-learnt-epic-4.md` | What I built and learnt in epic 4.
+- **In your app:** the changed files in plain words, one line each, `payments.json`, the tests, `docs/epics/epic-4/`, `docs/week-17.html`, and `docs/vault.txt` if it is new. Never `.dev.vars`.
+
+```
+# What I learnt: epic 4, payments and access
+## What we built
+## How it works        (plain words, no code; no key, no card detail)
+## What I learnt
+## What broke and how we fixed it
+## Screens             (the page link)
+## Next: epic 5
+```
+
+`README.md` `## My app`: "- Epics done: 1, 2, 3, 4", adding 4 only if the done test passed. Up to 40 lines a file. On yes: both saves by `code-save.md`. Only when both read back right: "Great. Saved and merged into your vault, and your app's code is saved on GitHub." with the two links.
+
+## 5. Build Now
+
+Only if the done test passed and both saves read back right. If the tools are here and the task was found: "Would you like me to save the screenshots page on your Week 17 task in Build Now and mark it done?" On yes, use `build-now.md` with output title "My payments and access" and the screenshots page link. Say what the task read shows.
+
+If the tools are missing: "If you use Build Now, mark Epic 4: payments and access done there and paste this link on it: <page link>."
 
 ## Close
 
-After a verified app merge and test deployment, the founder pays with a Stripe test card on their phone at the test address and says what a paid and an ended member see. State which approved files matched and which hosted checks ran or remain open. The hosted results go under What happened? in Build Now. If the work runs over the block, agree a dated return to this chat and keep the open checks on the task.
+"That's Week 17 done. Week 18: epic 5, test every feature."
 
-On a held route, say “Press Finish” and give the dated return and open checks. On the verified app route, say “Press Finish.” Give the person step from Tasks. Say “Then press Mark done in Build Now and answer these three questions.”
+Say it only when both saves are on main and the done test passed. Otherwise one line on what is left, then "Week 17 is still open."
 
-- What happened?
-- What did your person say?
-- How did it go, from 1 to 10?
+## When something fails
 
-Say the task stays open until the person has seen the page and the founder marks it done. End with the hand back’s line about next week.
+- **Stripe test setup fails or the app will not start:** one line naming what failed, one fix attempt, then stop: "<what is wrong>. Ask at Saturday office hours in Everyday with this message."
+- **The done test fails after one fix:** the page says "Not passed yet" with the date, `what-i-learnt-epic-4.md` says what is left, and nothing is marked done.
+- **A save step fails:** one line naming the step and what is on GitHub now.
 
-## If they have nothing to hand
-
-Use `references/scenario/` for practice under the shared focus-block rule.
+Never deploy, never use a live Stripe key, never reset the app's data, never push straight to main.
