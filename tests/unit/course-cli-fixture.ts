@@ -49,7 +49,15 @@ export function cliFixture() {
   write(".local/state.json", JSON.stringify({}));
   write(".local/fake.json", JSON.stringify(fake));
   write("tool.cjs", toolSource);
-  for (const tool of ["wrangler", "supabase", "stripe", "pnpm", "open"]) {
+  for (const tool of [
+    "wrangler",
+    "supabase",
+    "stripe",
+    "pnpm",
+    "open",
+    "xdg-open",
+    "npx",
+  ]) {
     writeFileSync(
       file("bin/" + tool),
       '#!/bin/sh\nexec "$COURSE_TEST_NODE" "$COURSE_TEST_TOOL" ' +
@@ -59,12 +67,27 @@ export function cliFixture() {
     );
   }
   write("fetch.cjs", fetchSource);
+  const fakePlaywright = file("node_modules/@playwright/test");
+  mkdirSync(fakePlaywright, { recursive: true });
+  write("node_modules/@playwright/test/cli.js", playwrightCliSource);
+  write("playwright-browser.cjs", playwrightBrowserSource);
+  write(
+    "playwright-hook.cjs",
+    `const {registerHooks} = require("node:module");
+    const {pathToFileURL} = require("node:url");
+    registerHooks({ resolve(specifier, context, next) {
+      if (specifier === "@playwright/test")
+        return { url: pathToFileURL(require.resolve("./playwright-browser.cjs")).href, shortCircuit: true };
+      return next(specifier, context);
+    }});`,
+  );
   const settings = () => JSON.parse(read("hosted.json"));
   const setup = (
     target: "staging" | "production",
     overrides: Record<string, unknown> = {},
   ) => {
     const data = settings();
+    data.workersDevSubdomain ??= "test";
     const ref = target === "staging" ? fake.stagingRef : fake.productionRef;
     data[target] = {
       ...data[target],
@@ -85,6 +108,9 @@ export function cliFixture() {
       [
         "--require",
         file("fetch.cjs"),
+        ...(script === "journeys"
+          ? ["--require", file("playwright-hook.cjs")]
+          : []),
         join(root, "scripts", script + ".mjs"),
         ...args,
       ],
@@ -128,16 +154,31 @@ const toolSource = String.raw`
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const name = process.argv[2];
-const args = process.argv.slice(3);
+let name = process.argv[2];
+let args = process.argv.slice(3);
 const fake = JSON.parse(fs.readFileSync(".local/fake.json", "utf8"));
 const statePath = ".local/state.json";
 const state = JSON.parse(fs.readFileSync(statePath, "utf8"));
 const save = () => fs.writeFileSync(statePath, JSON.stringify(state));
 const option = (flag) => args[args.indexOf(flag) + 1];
-const [a, b] = args;
 fs.appendFileSync(".local/calls", name + " " + args.join(" ") + "\n");
 console.error(fake.token, fake.testKey, fake.liveKey, fake.webhook, fake.database);
+if (name === "npx") {
+  assert.deepEqual(args.slice(0, 2), ["--yes", "supabase@2.72.7"]);
+  name = "supabase";
+  args = args.slice(2);
+}
+const [a, b] = args;
+if (name === "pnpm" && a === "--version") {
+  console.log("10.33.2");
+  process.exit(0);
+}
+if (name === "pnpm" && a === "exec") {
+  assert.deepEqual(args, ["exec", "playwright", "install", "chromium"]);
+  if (state.installFails) process.exit(1);
+  state.chromiumMissing = false;
+  save();
+}
 if (name === "supabase" && a !== "--version") {
   assert.equal(process.env.SUPABASE_ACCESS_TOKEN, fake.token);
   assert.equal(process.env.SUPABASE_DB_PASSWORD, fake.database);
@@ -204,6 +245,11 @@ if (name === "stripe" && a === "listen") {
   assert.equal(process.env.STRIPE_API_KEY, fake.testKey);
   assert.ok(!args.includes(fake.testKey));
   if (args.includes("--print-secret")) console.log(fake.webhook);
+  else {
+    if (state.listenExitCode !== undefined) process.exit(state.listenExitCode);
+    process.stderr.write("Ready! You are using Stripe API Version [test]. ");
+    setImmediate(() => console.error("Your webhook signing secret is " + fake.webhook));
+  }
 }
 console.log(fake.token, fake.testKey, fake.liveKey, fake.database);
 `;
@@ -255,6 +301,13 @@ global.fetch = async (input, init = {}) => {
   if (url.hostname === "api.stripe.com") {
     assert.ok(["Bearer " + fake.liveKey, "Bearer " + fake.testKey].includes(init.headers.Authorization));
     assert.equal(init.redirect, "error");
+    if (url.pathname === "/v1/account") {
+      assert.equal(method, "GET");
+      assert.equal(init.headers.Authorization, "Bearer " + fake.liveKey);
+      return state.stripeAccountFails
+        ? reply({ error: fake.liveKey }, 401)
+        : reply({ charges_enabled: state.chargesEnabled ?? true });
+    }
     if (url.pathname === "/v1/prices" && method === "GET") {
       assert.ok(url.searchParams.get("lookup_keys[]"));
       return reply({ data: state.price ? [state.price] : [] });
@@ -311,7 +364,7 @@ global.fetch = async (input, init = {}) => {
     if (url.pathname === "/api/trpc/profile") {
       if (!bearer) return reply({}, 401);
       const id = state.leak ? fake.first : bearer.slice(7);
-      return reply({ result: { data: { id, displayName: "Practice" } } });
+      return reply({ result: { data: { id, displayName: "Test member" } } });
     }
     if (url.pathname === "/api/files" || url.pathname.startsWith("/api/files/")) {
       if (!bearer) return reply({}, 401);
@@ -326,4 +379,35 @@ global.fetch = async (input, init = {}) => {
   }
   throw Error("Unexpected fake request");
 };
+`;
+
+const playwrightBrowserSource = String.raw`
+const fs = require("node:fs");
+exports.chromium = {
+  async launch() {
+    fs.appendFileSync(".local/calls", "chromium launch\n");
+    const state = JSON.parse(fs.readFileSync(".local/state.json", "utf8"));
+    if (state.chromiumMissing) throw Error("Executable doesn't exist");
+    return { async close() {} };
+  },
+};
+`;
+
+const playwrightCliSource = String.raw`
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const state = JSON.parse(fs.readFileSync(".local/state.json", "utf8"));
+assert.deepEqual(process.argv.slice(2), [
+  "test", "tests/e2e/journeys/.*\\.spec\\.ts$", "--project", "desktop",
+  "--reporter", "json", "--pass-with-no-tests",
+]);
+assert.equal(process.env.APP_JOURNEYS, "1");
+assert.equal(process.env.APP_TARGET, "staging");
+assert.equal(state.chromiumMissing ?? false, false);
+fs.appendFileSync(".local/calls", "playwright test\n");
+const specs = state.journeyTests.map(([title, status, ...results]) => ({
+  title, tests: [{ status, results: results.map(status => ({ status })) }],
+}));
+console.log(JSON.stringify({ suites: [{ specs }], errors: [] }));
+process.exitCode = state.journeyExitCode ?? 0;
 `;

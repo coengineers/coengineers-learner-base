@@ -2,6 +2,7 @@ import { spawn, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
   chmodSync,
+  fstatSync,
   mkdtempSync,
   readFileSync,
   rmSync,
@@ -27,6 +28,7 @@ const macChecksums = {
 };
 const cached = resolve(".local/tools/stripe-" + version + "-" + process.arch);
 const vars = ".dev.vars";
+const keyFile = ".local/stripe-test-key";
 const cliPresent = (file) =>
   spawnSync(file, ["--version"], { stdio: "ignore", timeout: 5000 }).status ===
   0;
@@ -97,26 +99,36 @@ async function listen(key) {
     ["listen", "--forward-to", "http://127.0.0.1:8787/api/stripe/webhook"],
     {
       env,
-      stdio: "ignore",
+      stdio: ["ignore", "pipe", "pipe"],
     },
   );
-  const stop = () => child.kill("SIGTERM");
+  let ready = false;
+  let stopping = false;
+  const stop = () => {
+    stopping = true;
+    child.kill("SIGTERM");
+  };
   process.on("SIGINT", stop);
   process.on("SIGTERM", stop);
-  let finishing = false;
-  const markStopping = () => {
-    finishing = true;
-  };
-  process.prependListener("SIGINT", markStopping);
-  process.prependListener("SIGTERM", markStopping);
+  const timeout = setTimeout(() => child.kill("SIGKILL"), 30_000);
   try {
     await new Promise((resolve, reject) => {
       child.once("error", reject);
-      child.once("spawn", () =>
-        console.log("Forwarding Stripe test events to your app."),
-      );
+      for (const stream of [child.stdout, child.stderr]) {
+        let output = "";
+        stream.setEncoding("utf8");
+        stream.on("data", (chunk) => {
+          if (ready || stopping) return;
+          output = (output + chunk).slice(-4096);
+          if (!/Ready! [^\r\n]*Your webhook signing secret is/.test(output))
+            return;
+          ready = true;
+          clearTimeout(timeout);
+          console.log("Forwarding Stripe test events to your app.");
+        });
+      }
       child.once("close", (code) =>
-        finishing || code === 0 ? resolve() : reject(Error()),
+        stopping || (ready && code === 0) ? resolve() : reject(Error()),
       );
     });
   } catch {
@@ -124,9 +136,9 @@ async function listen(key) {
       "The Stripe listener stopped. Check the test key and try again.",
     );
   } finally {
+    clearTimeout(timeout);
     for (const signal of ["SIGINT", "SIGTERM"]) {
       process.off(signal, stop);
-      process.off(signal, markStopping);
     }
   }
 }
@@ -135,15 +147,47 @@ async function main() {
   if (process.platform === "win32")
     throw Error("Local Stripe setup is not supported on Windows yet.");
   const [step, extra] = process.argv.slice(2);
-  if (!["save-key", "setup", "listen", "check"].includes(step) || extra)
-    throw Error("Choose save-key, setup, listen or check.");
+  if (
+    !["key-file", "save-key", "setup", "listen", "check"].includes(step) ||
+    extra
+  )
+    throw Error("Choose key-file, save-key, setup, listen or check.");
+  if (step === "key-file") {
+    localFolder();
+    try {
+      writeFileSync(keyFile, "STRIPE_SECRET_KEY=\n", {
+        flag: "wx",
+        mode: 0o600,
+      });
+    } catch (error) {
+      if (error.code !== "EEXIST") throw error;
+    }
+    chmodSync(keyFile, 0o600);
+    const [editor, ...args] =
+      process.platform === "darwin"
+        ? ["open", "-e", keyFile]
+        : ["xdg-open", keyFile];
+    if (spawnSync(editor, args, { stdio: "ignore" }).status !== 0)
+      throw Error(
+        "Open .local/stripe-test-key in your text editor, then try again.",
+      );
+    console.log(
+      "Paste your Stripe test secret key after the equals sign, save and close the file, then tell Claude.",
+    );
+    return;
+  }
   if (step === "save-key") {
-    const key = readFileSync(0, "utf8").trim();
+    const stdin = fstatSync(0);
+    const input = stdin.isCharacterDevice()
+      ? ""
+      : readFileSync(0, "utf8").trim();
+    const key = input || privateVars(keyFile).STRIPE_SECRET_KEY || "";
     if (key.startsWith("sk_live_"))
       throw Error("That is a live key. Nothing was saved.");
     if (!validKey(key))
       throw Error("Use a Stripe test secret key. Nothing was saved.");
     setPrivateVars(vars, { STRIPE_SECRET_KEY: key });
+    if (!input) rmSync(keyFile, { force: true });
     console.log("Saved your Stripe test key in this app's local settings.");
     return;
   }

@@ -1,6 +1,6 @@
 # Add payments in Stripe test mode
 
-Start with the founder's price in `payments.json`. Ask the founder for a Stripe test key and pass it to `node scripts/stripe-local.mjs save-key` on standard input. Run `node scripts/stripe-local.mjs setup`. Start `node scripts/stripe-local.mjs listen` in the background. Restart the app once so it reads the signing secret. Run `node scripts/stripe-local.mjs check`.
+Start with the founder's price in `payments.json`. Run `node scripts/stripe-local.mjs key-file` and ask the founder to paste their Stripe test secret key into the file that opens. Once they have saved and closed it, run `node scripts/stripe-local.mjs save-key`. Run `node scripts/stripe-local.mjs setup`. Start `node scripts/stripe-local.mjs listen` in the background. Restart the app once so it reads the signing secret. Run `node scripts/stripe-local.mjs check`.
 
 Follow [the extension guide](EXTENDING.md).
 

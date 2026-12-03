@@ -2,11 +2,10 @@
 // Actions are { "click": "Open" }, { "fill": { "label": "Your name", "value": "Sam" } },
 // { "press": "Enter" } or { "waitFor": "Saved" }. Each step starts at its path.
 
-import { spawnSync } from "node:child_process";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { pnpmCommand } from "./local-tools.mjs";
+import { openChromium } from "./chromium.mjs";
 import {
   hostedSettings,
   httpsAddress,
@@ -93,44 +92,6 @@ async function act(page, action, masks) {
   }
 }
 
-async function openChromium() {
-  const playwright = await import("@playwright/test").catch(() => {
-    throw Error("Start the app first to install the tools for screenshots.");
-  });
-  try {
-    return await playwright.chromium.launch();
-  } catch (error) {
-    if (!error.message.includes("Executable doesn't exist")) {
-      throw Error(
-        "Chromium could not open. Close other browser windows and try again.",
-      );
-    }
-  }
-
-  console.log("Installing Chromium so this app can take screenshots.");
-  const [file, ...args] = pnpmCommand(() => {});
-  const install = spawnSync(
-    file,
-    [...args, "exec", "playwright", "install", "chromium"],
-    {
-      stdio: "ignore",
-      windowsHide: true,
-    },
-  );
-  if (install.status !== 0) {
-    throw Error(
-      "Chromium could not be installed. Check your internet connection and try again.",
-    );
-  }
-  try {
-    return await playwright.chromium.launch();
-  } catch {
-    throw Error(
-      "Chromium could not open. Run pnpm exec playwright install chromium and try again.",
-    );
-  }
-}
-
 async function signIn(page, url, reviewer) {
   try {
     await page.goto(url.href);
@@ -172,7 +133,7 @@ async function captureScreens(address, stepsPath, out, member) {
       ? readMember(target, member ?? "a")
       : null;
 
-  const browser = await openChromium();
+  const browser = await openChromium("take screenshots");
   const screens = [];
   try {
     const newPage = async () => {

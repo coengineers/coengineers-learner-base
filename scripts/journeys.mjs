@@ -1,9 +1,35 @@
 import { spawnSync } from "node:child_process";
 import { parseArgs } from "node:util";
+import { openChromium } from "./chromium.mjs";
 import { stagingAddress } from "./hosted-settings.mjs";
 
 let passed = 0;
 let total = 0;
+let skipped = 0;
+
+function reportSuite(suite) {
+  for (const spec of suite.specs) {
+    const title = spec.title.replace(/\s+/g, " ");
+    for (const test of spec.tests) {
+      total++;
+      if (test.status === "skipped") {
+        skipped++;
+        console.log("Skipped: " + title);
+      } else if (
+        test.status === "expected" &&
+        test.results[0]?.status === "passed"
+      ) {
+        passed++;
+        console.log("Passed: " + title);
+      } else {
+        process.exitCode = 1;
+        console.log("Not passed: " + title);
+      }
+    }
+  }
+  for (const child of suite.suites ?? []) reportSuite(child);
+}
+
 try {
   const { values } = parseArgs({
     options: { target: { type: "string", default: "local" } },
@@ -20,6 +46,8 @@ try {
     throw Error(
       "Open your app and check it is ready before running the journeys.",
     );
+  const browser = await openChromium("run the journey tests");
+  await browser.close();
   const result = spawnSync(
     process.execPath,
     [
@@ -30,6 +58,7 @@ try {
       "desktop",
       "--reporter",
       "json",
+      "--pass-with-no-tests",
     ],
     {
       env: { ...process.env, APP_TARGET: values.target, APP_JOURNEYS: "1" },
@@ -38,10 +67,9 @@ try {
       timeout: 600_000,
     },
   );
-  const { stats } = JSON.parse(result.stdout);
-  passed = stats.expected + stats.flaky;
-  total = passed + stats.unexpected + stats.skipped;
-  if (result.status !== 0 || !total || passed !== total) process.exitCode = 1;
+  const { suites, errors } = JSON.parse(result.stdout);
+  for (const suite of suites) reportSuite(suite);
+  if (result.status !== 0 || errors.length) process.exitCode = 1;
   if (!total)
     console.log("Add journey tests in tests/e2e/journeys and try again.");
 } catch (error) {
@@ -54,4 +82,6 @@ try {
   );
   process.exitCode = 1;
 }
-console.log("Journeys: " + passed + " of " + total + " passed.");
+console.log(
+  "Journeys: " + passed + " of " + total + " passed, " + skipped + " skipped.",
+);

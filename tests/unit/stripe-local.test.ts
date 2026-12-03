@@ -10,6 +10,37 @@ beforeEach(() => {
 afterEach(() => fixture.clean());
 
 describe("local Stripe commands", () => {
+  it("opens a private key file, keeps refused input and removes the file once saved", () => {
+    const keyFile = ".local/stripe-test-key";
+    const opened = fixture.stripe("key-file");
+    expect(opened.status, opened.stderr).toBe(0);
+    expect(opened.stdout.trim()).toBe(
+      "Paste your Stripe test secret key after the equals sign, save and close the file, then tell Claude.",
+    );
+    expect(fixture.calls()).toEqual([
+      process.platform === "darwin"
+        ? "open -e " + keyFile
+        : "xdg-open " + keyFile,
+    ]);
+    expect(fixture.read(keyFile)).toBe("STRIPE_SECRET_KEY=\n");
+    expect(statSync(fixture.file(keyFile)).mode & 0o777).toBe(0o600);
+    fixture.write(keyFile, "STRIPE_SECRET_KEY=" + fake.liveKey + "\n");
+    expect(fixture.stripe("key-file").status).toBe(0);
+    const refused = fixture.stripe("save-key");
+    expect(refused.status).toBe(1);
+    expect(refused.stderr.trim()).toBe(
+      "That is a live key. Nothing was saved.",
+    );
+    expect(fixture.read(keyFile)).toContain(fake.liveKey);
+    expect(existsSync(fixture.file(".dev.vars"))).toBe(false);
+    fixture.write(keyFile, "STRIPE_SECRET_KEY=" + fake.testKey + "\n");
+    const saved = fixture.stripe("save-key");
+    expect(saved.status, saved.stderr).toBe(0);
+    expect(saved.stdout + saved.stderr).not.toContain(fake.testKey);
+    expect(fixture.read(".dev.vars")).toContain(fake.testKey);
+    expect(existsSync(fixture.file(keyFile))).toBe(false);
+  });
+
   it("refuses live keys and saves a test key from input in a private file", () => {
     const refused = fixture.stripe("save-key", fake.liveKey);
     expect(refused.status).toBe(1);
@@ -62,6 +93,20 @@ describe("local Stripe commands", () => {
     ]);
     expect(fixture.read(".dev.vars")).toContain(fake.webhook);
   });
+
+  it.each([0, 1])(
+    "fails when the listener exits %s before it is ready",
+    (listenExitCode) => {
+      fixture.stripe("save-key", fake.testKey);
+      fixture.state({ listenExitCode });
+      const result = fixture.stripe("listen");
+      expect(result.status).toBe(1);
+      expect(result.stdout).toBe("");
+      expect(result.stderr.trim()).toBe(
+        "The Stripe listener stopped. Check the test key and try again.",
+      );
+    },
+  );
 
   it("checks the saved settings and tool without calling Stripe", () => {
     fixture.write(
