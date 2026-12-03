@@ -11,6 +11,8 @@ metadata:
 
 # Week 13: Write the PRD
 
+**Write nothing to the founder until every tool call of this turn is done.** No line while you read, check, save, merge or read back: one reply, at the end.
+
 Hold to these from the first reply to the last:
 
 - Say nothing while you work: no text between tool calls. The founder sees only the reply you give when a turn's work is done.

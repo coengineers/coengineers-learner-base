@@ -1,6 +1,6 @@
 # Saving in Claude Code
 
-A build week saves twice on one yes: the vault and the app's code. Both go the same way as `vault-save.md`: show every file first, a new branch, one pull request, a squash merge, then read back from main. Never push straight to main. Never save before the yes.
+A build week saves twice on one yes: the vault and the app's code. They are separate: if one cannot finish, still make the other, then say which saved. Both go the same way as `vault-save.md`: show every file first, a new branch, one pull request, a squash merge, then read back from main. Never push straight to main. Never save before the yes.
 
 GitHub on this computer: `gh auth status`. Not signed in: run `gh auth login --web --clipboard` and say "Your computer isn't signed in to GitHub yet. I've opened the sign-in page. If GitHub asks for a code, paste it: it's on your clipboard. Then tell me."
 

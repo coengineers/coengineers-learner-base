@@ -11,6 +11,8 @@ metadata:
 
 # Week 21: Epic 8, go live
 
+**Write nothing to the founder while you read or save.** One reply when the reads, or the save, are done. During a long build, a short plain progress line now and then is fine, never naming a command, branch or tool.
+
 ## Where you are
 
 This week runs in Claude Code, in the founder's app folder. If you cannot run commands on this computer, or this folder has no `scripts/start-local.mjs`, reply with exactly this and stop:
@@ -70,7 +72,7 @@ My app is live at my own address, a new member can join and use it, and producti
 **How every live change goes.** Every hosted step is `node scripts/deploy-hosted.mjs <step> --target production`. Run a changing step first without `--yes`: it prints what it would do and changes nothing. Say that in one plain line: "I'm about to <change> on your live app. Shall I?" Wait. Only that change's yes counts; the goal's yes does not. On yes, run the same step with `--yes`. A no: stop the live steps and ask what to change. A retry is a new change and needs a new yes.
 
 1. **Checks first.** `pnpm verify:source` (record the package audit, do not chase it) and `node scripts/journeys.mjs --target staging`. A journey failing on staging: nothing goes live. Fix it on your computer, put it on staging as Week 20 does (`--target staging`, its own yes) and run the journeys again; still failing, "Week 21 is still open."
-2. **The live Stripe key.** "In Stripe, turn on live payments: it asks for your business and bank details. Tell me when it's done." Then `node scripts/deploy-hosted.mjs key-file --target production --name stripe`: "I've opened a file. Paste your live secret key after the equals sign, save and close the file, then tell me." Never read it out. A key pasted in the chat: "Please delete that from this chat. I'll open the file for it." and never use it.
+2. **The live Stripe key.** "In Stripe, turn on live payments: it asks for your business details, your bank account and proof of who you are, and approval can take a few days. Tell me when it's done." Then `node scripts/deploy-hosted.mjs key-file --target production --name stripe`: "I've opened a file. Paste your live secret key after the equals sign, save and close the file, then tell me." Never read it out. A key pasted in the chat: "Please delete that from this chat. I'll open the file for it." and never use it.
 3. **Ready?** `node scripts/deploy-hosted.mjs check --target production`. Cloudflare or the Supabase token missing: sign in as in Week 19. No live key, or Stripe not yet turned on for live payments: stop before any live change. Say what is left in one line, then "Week 21 is still open."
 4. **The plan.** `node scripts/deploy-hosted.mjs plan --target production`. Say in up to four plain lines what will go live.
 5. **The changes, one yes each, in this order:**
@@ -139,6 +141,7 @@ Say it only when both saves are on main and the done test passed. Otherwise one 
 
 ## When something fails
 
+- **A step waits on the founder** (an account, a key, a try on their phone): build and check what you can, then still offer the save. The page says "Not passed yet" for what waits, `what-i-learnt-epic-8.md` says what is left, and nothing is marked done.
 - **Stripe not yet turned on for live payments:** stop before the first live change, say what is left, "Week 21 is still open."
 - **A sign-in, a live step or the join fails:** one line naming what failed, one fix attempt (a retried live change needs its own yes; a broken join offers the way back first), then stop: "<what failed>. Ask at Saturday office hours in Everyday with this message." Nothing is marked done.
 - **A save step fails:** one line naming the step and what is on GitHub now.

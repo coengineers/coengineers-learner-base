@@ -11,6 +11,8 @@ metadata:
 
 # Week 19: Epic 6, move to staging
 
+**Write nothing to the founder while you read or save.** One reply when the reads, or the save, are done. During a long build, a short plain progress line now and then is fine, never naming a command, branch or tool.
+
 ## Where you are
 
 This week runs in Claude Code, in the founder's app folder. If you cannot run commands on this computer, or this folder has no `scripts/start-local.mjs`, reply with exactly this and stop:
@@ -128,12 +130,13 @@ Only if the done test passed and both saves read back right. If its tools are he
 
 ## Close
 
-"That's Week 19 done. Week 20: epic 7, harden your app."
+"That's Week 19 done. Week 20: epic 7, harden your app. Start turning on live payments in Stripe now: it asks for your business details, your bank account and proof of who you are, and approval can take a few days before Week 21."
 
 Say it only when both saves are on main and the done test passed. Otherwise one line on what is left, then "Week 19 is still open."
 
 ## When something fails
 
+- **A step waits on the founder** (an account, a key, a try on their phone): build and check what you can, then still offer the save. The page says "Not passed yet" for what waits, `what-i-learnt-epic-6.md` says what is left, and nothing is marked done.
 - **A sign-in, an online step or the app will not start:** one line naming what failed, one fix attempt (a retried online change needs its own yes), then stop: "<what failed>. Ask at Saturday office hours in Everyday with this message." Nothing is marked done.
 - **A journey still fails at the staging address after one fix:** the page says "Not passed yet" with the date, `staging.md` says what is left, and nothing is marked done.
 - **A save step fails:** one line naming the step and what is on GitHub now.

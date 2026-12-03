@@ -11,6 +11,8 @@ metadata:
 
 # Week 20: Epic 7, harden the app
 
+**Write nothing to the founder while you read or save.** One reply when the reads, or the save, are done. During a long build, a short plain progress line now and then is fine, never naming a command, branch or tool.
+
 ## Where you are
 
 This week runs in Claude Code, in the founder's app folder. If you cannot run commands on this computer, or this folder has no `scripts/start-local.mjs`, reply with exactly this and stop:
@@ -125,6 +127,7 @@ Say it only when both saves are on main and the done test passed. Otherwise one 
 
 ## When something fails
 
+- **A step waits on the founder** (an account, a key, a try on their phone): build and check what you can, then still offer the save. The page says "Not passed yet" for what waits, `what-i-learnt-epic-7.md` says what is left, and nothing is marked done.
 - **A member-data leak that cannot be fixed this week:** it goes under "Still to watch" as member data, the page says "Not passed yet", and Week 21 does not start until it is fixed.
 - **Speed outside the check's limits after one fix:** recorded under "Still to watch", the page says "Not passed yet", and the week stays open. No chasing beyond that.
 - **A sign-in, an online step or the app will not start:** one line naming what failed, one fix attempt (a retried online change needs its own yes), then stop: "<what failed>. Ask at Saturday office hours in Everyday with this message." Nothing is marked done.

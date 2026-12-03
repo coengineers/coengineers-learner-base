@@ -11,6 +11,8 @@ metadata:
 
 # Week 14: Epic 1, start from the base app
 
+**Write nothing to the founder while you read or save.** One reply when the reads, or the save, are done. During a long build, a short plain progress line now and then is fine, never naming a command, branch or tool.
+
 ## Where you are
 
 This week runs in Claude Code, on the founder's Mac, in the folder they picked. If you cannot run commands on this computer, reply with exactly this and stop:
@@ -140,6 +142,7 @@ Say it only when both saves are on main and the done test passed. Otherwise one 
 
 ## When something fails
 
+- **A step waits on the founder** (an account, a key, a try on their phone): build and check what you can, then still offer the save. The page says "Not passed yet" for what waits, `what-i-learnt-epic-1.md` says what is left, and nothing is marked done.
 - **An install or the app will not start:** one line naming what failed, one fix attempt, then stop: "<what is wrong>. Ask at Saturday office hours in Everyday with this message."
 - **The done test fails after one fix:** the page says "Not passed yet" with the date, `what-i-learnt-epic-1.md` says what is left, and nothing is marked done.
 - **A save step fails:** one line naming the step and what is on GitHub now.

@@ -103,4 +103,4 @@ On yes: the save. Deliverable "my app plan", so the title is "Week 13: my app pl
 
 ## Close
 
-"That's Week 13 done. Week 14: epic 1, in Claude Code. You'll need the Claude desktop app on a computer."
+"That's Week 13 done. Week 14: epic 1, in Claude Code. You'll need the Claude desktop app on a Mac."
