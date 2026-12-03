@@ -79,13 +79,15 @@ export function SignIn() {
           {config.local && (
             <span className="preview-badge">
               <span />
-              Local preview · practice accounts only
+              Local preview
             </span>
           )}
           <p className="eyebrow">{brand.workspaceLabel}</p>
           <h1>
             {mode === "signup"
-              ? brand.signUpHeading
+              ? config.local
+                ? "Create an account"
+                : brand.signUpHeading
               : mode === "recover"
                 ? "Let’s get you back in."
                 : brand.signInFormHeading}
@@ -137,7 +139,7 @@ export function SignIn() {
                 {mode === "signup" && (
                   <small className="field-hint">
                     {config.local
-                      ? "Use at least 12 characters. Use a practice password here."
+                      ? "Use at least 12 characters."
                       : "Use at least 12 characters and a password unique to this app."}
                   </small>
                 )}
@@ -147,9 +149,7 @@ export function SignIn() {
               {pending
                 ? "One moment…"
                 : mode === "signup"
-                  ? config.local
-                    ? "Create practice account"
-                    : "Create account"
+                  ? "Create account"
                   : mode === "recover"
                     ? "Send recovery link"
                     : "Sign in"}
@@ -186,18 +186,14 @@ export function SignIn() {
                 setMessage("");
               }}
             >
-              {mode === "signin"
-                ? config.local
-                  ? "Create a practice account"
-                  : "Create an account"
-                : "Sign in"}
+              {mode === "signin" ? "Create an account" : "Sign in"}
             </button>
           </p>
           <div className="privacy-note">
             <ShieldCheck size={19} />
             <span>
               {config.local
-                ? "This preview runs on your computer. Use made-up details while you explore."
+                ? "This preview runs on your computer."
                 : brand.signInPrivacyNote}
             </span>
           </div>

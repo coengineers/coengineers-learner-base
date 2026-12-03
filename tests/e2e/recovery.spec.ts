@@ -23,12 +23,12 @@ test("new learner creates an account and recovers it through local email", async
   try {
     await page.goto("/");
     await page
-      .getByRole("button", { name: "Create a practice account" })
+      .getByRole("button", { name: "Create an account", exact: true })
       .click();
     await page.getByLabel("Email address").fill(email);
     await page.getByLabel("Password", { exact: true }).fill(password);
     await page
-      .getByRole("button", { name: "Create practice account", exact: true })
+      .getByRole("button", { name: "Create account", exact: true })
       .click();
     await expect(
       page.getByRole("heading", { name: "A strong foundation.", exact: false }),

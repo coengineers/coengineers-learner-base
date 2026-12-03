@@ -22,7 +22,9 @@ export default async function setup() {
   if (files.error) throw Error("Local storage unavailable.");
   const generated = files.data
     .filter((file) =>
-      /^practice-(desktop|mobile|firefox|webkit)-\d+\.txt$/.test(file.name),
+      /^(test|practice)-(desktop|mobile|firefox|webkit)-\d+\.txt$/.test(
+        file.name,
+      ),
     )
     .map((file) => data.user.id + "/" + file.name);
   if (generated.length) {
