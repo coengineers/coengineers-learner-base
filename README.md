@@ -36,7 +36,7 @@ Your work is still there the next time you type **start my app**. To stop it, ty
 ## Each week after that
 
 1. Open Docker Desktop.
-2. In Claude Code, open your app's folder and type `start week 15` (or that week's number). If Claude does not start the week, type: Follow .claude/skills/start-week-15/SKILL.md
+2. In Claude Code, open your app's folder and type `start week 15` (or that week's number). If Claude does not start the week, type: Start the CoEngineers Week 15 session in this folder.
 3. Claude reads the next epic from the plan in your vault (`prd.md`), sums it up and asks what you would add.
 4. It shows you the goal: what it will build and the done test. Say yes and it builds it, checks it and starts your app.
 5. Try it at the link. Claude takes a screenshot of each step and makes a page of them.
