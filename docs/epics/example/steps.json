@@ -1,0 +1,14 @@
+[
+  {
+    "name": "home",
+    "path": "/",
+    "actions": [{ "waitFor": "Make yourself at home" }],
+    "caption": "Home shows a signed-in member where to begin."
+  },
+  {
+    "name": "my-account",
+    "path": "/account",
+    "actions": [{ "waitFor": "A space that feels like you." }],
+    "caption": "My account gives the member a place to add their name."
+  }
+]

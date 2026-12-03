@@ -10,31 +10,30 @@ How the app is built, run and checked on your own computer. Founders on the cour
 
 ## Try it locally
 
-Install Node 22.19 or newer, pnpm 10.33.2, Docker Desktop and the Supabase CLI. Start Docker Desktop, then open a terminal in this folder.
+Install Node 22.19 or newer and Docker Desktop. Open Docker Desktop, then run this in the app folder. The command can fetch pnpm 10.33.2 and the Supabase CLI if needed.
 
 ```sh
-pnpm install --frozen-lockfile
-pnpm run doctor
-supabase start
-pnpm run setup
-pnpm build
+node scripts/start-local.mjs
 ```
 
-Keep two terminal tabs open:
+Open **http://127.0.0.1:4310**. Select **Create an account** and use an email address ending in `@example.test` and a password of at least 12 characters. Local accounts can sign in straight away. Recovery emails go to the [local inbox](http://127.0.0.1:58324).
+
+Try adding your name, saving a file, downloading it, signing out and signing back in. Press Ctrl+C to stop the two app servers. Run the same start command to continue. To stop the app servers and the local database while keeping your data, run this.
 
 ```sh
-pnpm dev:api
+node scripts/start-local.mjs --stop
 ```
+
+The first start sets a database project ID for this folder in `supabase/config.toml`. Keep that change local. The reviewer for automated checks lives under `.local/`. Keep that folder private.
+
+## Take screenshots
+
+Start the app, then run the example from the app folder. Copy the two JSON files to describe your own journey.
 
 ```sh
-pnpm dev
+node scripts/screens.mjs --url http://127.0.0.1:4310 --steps docs/epics/example/steps.json --out docs/epics/example/screens/
+node scripts/screens.mjs --page docs/epics/example/page.json --out docs/week-example.html
 ```
-
-Open **http://127.0.0.1:4310**. Select **Create a practice account**, enter a made-up email and a practice password of at least 12 characters. Local email confirmation is disabled only in the local Supabase configuration. No live email is sent.
-
-Try adding your name, saving a practice file, downloading it, signing out and signing back in. The app uses the local database, identity service and private storage. Closing the browser does not erase saved work. The local email inbox at http://127.0.0.1:58324 lets you test password recovery.
-
-The generated reviewer fixture under `.local/` is for automated tests. Do not share or commit that folder. Keep the API and Vite bound to loopback.
 
 ## Understand the pieces
 
@@ -62,7 +61,7 @@ node scripts/performance.mjs
 
 The ten-minute performance smoke runs locally and saves its receipt under `.local/`. The integration check creates and removes one synthetic account. The browser test creates and removes a synthetic file and changes the synthetic reviewer's display name.
 
-For a deliberate reset of **all local practice data in this project**:
+To deliberately erase **all local data in this project**, run this command.
 
 ```sh
 pnpm db:reset --confirm-local-reset

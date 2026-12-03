@@ -1,0 +1,17 @@
+{
+  "title": "Base app overview",
+  "sentence": "Sign in and find your account from the home screen.",
+  "screens": "docs/epics/example/screens/",
+  "doneTest": "A member can sign in, see Home and open My account.",
+  "result": "Passed",
+  "date": "2026-12-03",
+  "checks": [
+    { "name": "Home opens after sign-in", "result": "Passed" },
+    { "name": "My account shows the name field", "result": "Passed" }
+  ],
+  "learnt": [
+    "Home gives a member a starting point.",
+    "My account holds the member's name and email address.",
+    "The same reviewer account works after the app restarts."
+  ]
+}
