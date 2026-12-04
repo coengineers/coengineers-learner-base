@@ -77,7 +77,7 @@ No person's name or contact details in any artifact, page or vault file, includi
 
 ## When something is missing
 
-- **GitHub not linked:** "GitHub isn't linked yet. In Claude open Customize, then Connectors, find GitHub and press Connect. Then tell me." Carry on with the rounds and the build. Save once it is linked.
+- **GitHub not linked:** "GitHub isn't linked yet. In Claude open Customize (some accounts call it Plugins), then Connectors, find GitHub and press Connect. Then tell me." Carry on with the rounds and the build. Save once it is linked.
 - **Vault not found or several found:** give the week's opening as usual, with its question, then on its own last line: "Please paste your vault's address from GitHub." Use the one they paste. If they paste only the address, read the vault, then make the opening question the first of round 1, with your proposal. Never ask it twice. The reply after they paste it starts with round 1 itself, after at most a thank you.
 - **Vault is public:** "Your vault is public. On GitHub open Settings, then Change visibility, then Private, and tell me." Write nothing until a read shows it private.
 - **A file the week needs is missing:** ask for what it would hold in round 1, in one question with a proposal.

@@ -15,6 +15,6 @@ This skill runs Week 14. If the app was just cloned into a subfolder, use that f
 
 If you cannot run commands here, or the app folder has no `scripts/start-local.mjs`, say this and stop:
 
-"This week runs in Claude Code. Open the Claude desktop app, choose Code, then Local, pick an empty folder, and paste the line from the Do page."
+"This week runs in Claude Code. Open the Claude desktop app, choose Code, then This computer, pick an empty folder, and paste the line from the Do page."
 
 Follow `.claude/skills/start-week-14/SKILL.md` in the app folder from its start, as if the founder had typed `start week 14`.
