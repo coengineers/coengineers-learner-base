@@ -37,22 +37,37 @@ function badge(result) {
   return `<span class="badge ${passed ? "pass" : "pending"}"><span aria-hidden="true">${passed ? "✓" : "○"}</span>${escapeHtml(result)}</span>`;
 }
 
-function captureCard({ name, caption, png }, index) {
-  const alt = escapeHtml(name.replaceAll("-", " "));
-  const src = "data:image/png;base64," + png.toString("base64");
-  let image = `<img src="${src}" alt="${alt}">`;
-  if (index === 0) {
-    // Define the first capture once. The laptop uses the same pixels as step one.
-    const width = png.readUInt32BE(16);
-    const height = png.readUInt32BE(20);
-    image = `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${alt}"><svg id="first-screen" viewBox="0 0 ${width} ${height}"><image href="${src}" width="${width}" height="${height}"/></svg></svg>`;
-  }
-  return `<li><figure><div class="frame">${image}</div><figcaption>${escapeHtml(caption)}</figcaption></figure></li>`;
+function addressBar(address) {
+  if (!address) return "";
+  return `<div class="bar"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span class="address">${escapeHtml(address)}</span></div>`;
 }
 
-function environments(page, week) {
+function captureCard(address) {
+  return ({ name, caption, png }, index) => {
+    const alt = escapeHtml(name.replaceAll("-", " "));
+    const src = "data:image/png;base64," + png.toString("base64");
+    let image = `<img src="${src}" alt="${alt}">`;
+    if (index === 0) {
+      // Define the first capture once. The hero uses the same pixels as step one.
+      const width = png.readUInt32BE(16);
+      const height = png.readUInt32BE(20);
+      image = `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${alt}"><svg id="first-screen" viewBox="0 0 ${width} ${height}"><image href="${src}" width="${width}" height="${height}"/></svg></svg>`;
+    }
+    return `<li><figure><div class="frame">${addressBar(address)}${image}</div><figcaption>${escapeHtml(caption)}</figcaption></figure></li>`;
+  };
+}
+
+function browser({ name, png }, address) {
+  const width = png.readUInt32BE(16);
+  const height = png.readUInt32BE(20);
+  return `<figure class="picture browser">${addressBar(address)}<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeHtml(name.replaceAll("-", " "))}"><use href="#first-screen" width="${width}" height="${height}"/></svg></figure>`;
+}
+
+function environments(page, week, address) {
   // page.json can set environments.local, .staging and .live to display text,
-  // and environments.current to the key for the highlighted step.
+  // and environments.current to the key for the highlighted step. Setting
+  // environments draws this picture even when the page has screenshots.
+  // The highlighted step shows page.json's address when it has no text of its own.
   const states = page.environments ?? {};
   const steps = [
     ["local", "My computer", "localhost"],
@@ -66,10 +81,15 @@ function environments(page, week) {
       : week >= 19
         ? "staging"
         : "local";
-  const rows = steps.map(([key, title, fallback]) => {
+  const currentIndex = steps.findIndex(([key]) => key === current);
+  const rows = steps.map(([key, title, fallback], index) => {
     const state =
-      (typeof states[key] === "string" && states[key].trim()) || fallback;
-    return `<li><div class="environment-box"${key === current ? ' aria-current="step"' : ""}><strong>${title}</strong><span>${escapeHtml(state)}</span></div><span class="data-tag">Own data</span></li>`;
+      (typeof states[key] === "string" && states[key].trim()) ||
+      (key === current && address) ||
+      fallback;
+    const place =
+      index === currentIndex ? "current" : index > currentIndex ? "later" : "";
+    return `<li${place ? ` class="${place}"` : ""}><div class="environment-box"${place === "current" ? ' aria-current="step"' : ""}><strong>${title}</strong><span>${escapeHtml(state)}</span></div><span class="data-tag">Own data</span></li>`;
   });
   return `<figure class="picture environments" aria-label="What runs where"><ol>${rows.join("")}</ol></figure>`;
 }
@@ -119,14 +139,19 @@ export async function renderPage({
   const sceneMark = logo
     ? `<image href="${logo}" x="17" y="15" width="47" height="47"/>`
     : `<rect x="17" y="15" width="47" height="47" rx="8" fill="var(--brand)"/><text x="40.5" y="49" text-anchor="middle" fill="var(--on-brand)" style="font:600 32px var(--display)">${initial}</text>`;
+  // page.json "address" is where the screenshots were taken (staging or live).
+  // It shows in an address bar above each picture. buildPage checks it first.
+  const address = page.address ? new URL(page.address).host : "";
   // A founder can supply a photo from the app's public folder, e.g. /brand/workshop.jpg.
   const photo =
     typeof page.photo === "string" && (await publicImage(page.photo));
   const picture = photo
     ? `<figure class="picture"><img src="${photo}" alt="${escapeHtml(typeof page.photoAlt === "string" ? page.photoAlt : brand.name)}"></figure>`
-    : captures.length
-      ? workbench(sceneMark)
-      : environments(page, week);
+    : captures.length && !page.environments
+      ? address
+        ? browser(captures[0], address)
+        : workbench(sceneMark)
+      : environments(page, week, address);
   const theme = Object.fromEntries(
     Object.entries(brand.theme).map(([key, value]) => [
       key,
@@ -193,7 +218,7 @@ export async function renderPage({
         <div><h1>${escapeHtml(page.title)}</h1><p class="lead">${escapeHtml(page.sentence)}</p></div>
         ${picture}
       </section>
-      ${captures.length ? `<section><h2>The journey</h2><ol class="journey">${captures.map(captureCard).join("\n")}</ol></section>` : ""}
+      ${captures.length ? `<section><h2>The journey</h2><ol class="journey">${captures.map(captureCard(address)).join("\n")}</ol></section>` : ""}
       ${extraSections.join("\n")}
       <section><h2>Done test</h2><div class="done"><blockquote>${escapeHtml(page.doneTest)}</blockquote><div class="result">${badge(page.result)}${time}</div></div></section>
       ${page.checks.length ? `<section><h2>Checks</h2><ul class="checks">${page.checks.map(({ name, result }) => `<li><span>${escapeHtml(name)}</span>${badge(result)}</li>`).join("\n")}</ul></section>` : ""}

@@ -42,6 +42,8 @@ node scripts/screens.mjs --url http://127.0.0.1:4310 --member b --steps docs/epi
 node scripts/screens.mjs --page docs/epics/example/page-sections.json --out docs/week-example-members.html
 ```
 
+When the pictures come from staging or your live app, add that address to `page.json`, for example `"address": "https://www.example.com"`. The page shows it in an address bar above each picture.
+
 ## Understand the pieces
 
 ![How your starting point fits together](architecture/how-the-app-works.svg)

@@ -310,6 +310,15 @@ async function buildPage(pagePath, out) {
       "Check the fields in page.json. Use docs/epics/example/page.json as a guide.",
     );
   }
+  if (page.address !== undefined) {
+    try {
+      httpsAddress(page.address);
+    } catch {
+      throw Error(
+        "Use the staging or live address the screenshots came from as the address in page.json, starting https:// with no page path.",
+      );
+    }
+  }
 
   const maxBytes = 10_000_000;
   let imageBytes = 0;
