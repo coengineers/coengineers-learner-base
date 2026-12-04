@@ -345,7 +345,12 @@ async function buildPage(pagePath, out) {
     }
   }
   const { brand } = await import("../apps/web/src/brand.ts");
-  const week = /^week-(\d+)\.html$/i.exec(basename(out))?.[1];
+  const fileWeek = /^week-(\d+)\.html$/i.exec(basename(out))?.[1];
+  const week =
+    fileWeek ??
+    (Number.isSafeInteger(page.week) && page.week >= 0
+      ? String(page.week)
+      : undefined);
   const html = await renderPage({
     page,
     sections,

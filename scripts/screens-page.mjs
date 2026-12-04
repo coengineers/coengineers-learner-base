@@ -50,11 +50,32 @@ function captureCard({ name, caption, png }, index) {
   return `<li><figure><div class="frame">${image}</div><figcaption>${escapeHtml(caption)}</figcaption></figure></li>`;
 }
 
-function workbench(hasCapture, mark) {
-  const screen = hasCapture
-    ? '<use href="#first-screen" x="48" y="46" width="374" height="234"/>'
-    : '<g fill="var(--surface)"><rect x="62" y="61" width="78" height="202" rx="4"/><path d="M155 80h162m-162 18h211m-211 68h208m-208 48h208" fill="none" stroke="var(--field)"/><rect x="155" y="112" width="249" height="40" rx="5"/></g>';
-  return `<figure class="picture" role="img" aria-label="${hasCapture ? "The first step on a laptop beside a test checklist" : "A laptop and a test checklist"}">
+function environments(page, week) {
+  // page.json can set environments.local, .staging and .live to display text,
+  // and environments.current to the key for the highlighted step.
+  const states = page.environments ?? {};
+  const steps = [
+    ["local", "My computer", "localhost"],
+    ["staging", "Staging, private", "Waits for your accounts"],
+    ["live", "Live", "Week 21"],
+  ];
+  const current = steps.some(([key]) => key === states.current)
+    ? states.current
+    : week >= 21
+      ? "live"
+      : week >= 19
+        ? "staging"
+        : "local";
+  const rows = steps.map(([key, title, fallback]) => {
+    const state =
+      (typeof states[key] === "string" && states[key].trim()) || fallback;
+    return `<li><div class="environment-box"${key === current ? ' aria-current="step"' : ""}><strong>${title}</strong><span>${escapeHtml(state)}</span></div><span class="data-tag">Own data</span></li>`;
+  });
+  return `<figure class="picture environments" aria-label="What runs where"><ol>${rows.join("")}</ol></figure>`;
+}
+
+function workbench(mark) {
+  return `<figure class="picture" role="img" aria-label="The first step on a laptop beside a test checklist">
     <svg viewBox="0 0 544 340" aria-hidden="true">
       <rect width="544" height="340" fill="var(--surface)"/>
       <path d="M0 255h544v85H0z" fill="var(--accent-soft)"/>
@@ -63,7 +84,7 @@ function workbench(hasCapture, mark) {
         <ellipse cx="243" cy="307" rx="226" ry="7" stroke="none" fill="var(--hairline)"/>
         <rect x="38" y="33" width="394" height="259" rx="12" fill="var(--brand)"/>
         <rect x="47" y="45" width="376" height="236" rx="2" fill="var(--card)"/>
-        ${screen}
+        <use href="#first-screen" x="48" y="46" width="374" height="234"/>
         <path d="M38 292h394l24 7c-2 5-9 7-16 7H30c-7 0-13-2-15-7z" fill="var(--card)"/>
         <path d="M196 292h77l-5 5h-66z" fill="var(--surface)"/>
       </g>
@@ -103,7 +124,9 @@ export async function renderPage({
     typeof page.photo === "string" && (await publicImage(page.photo));
   const picture = photo
     ? `<figure class="picture"><img src="${photo}" alt="${escapeHtml(typeof page.photoAlt === "string" ? page.photoAlt : brand.name)}"></figure>`
-    : workbench(captures.length > 0, sceneMark);
+    : captures.length
+      ? workbench(sceneMark)
+      : environments(page, week);
   const theme = Object.fromEntries(
     Object.entries(brand.theme).map(([key, value]) => [
       key,
@@ -163,11 +186,11 @@ export async function renderPage({
   <div class="page">
     <header>
       <div class="wordmark">${headerMark}${logo && brand.logoIncludesName ? "" : business}</div>
-      ${time}
+      <div class="dateline">${week ? `<strong>Week ${week}</strong>` : ""}${time}</div>
     </header>
     <main>
       <section class="hero">
-        <div>${week ? `<p class="eyebrow">Week ${week}</p>` : ""}<h1>${escapeHtml(page.title)}</h1><p class="lead">${escapeHtml(page.sentence)}</p></div>
+        <div><h1>${escapeHtml(page.title)}</h1><p class="lead">${escapeHtml(page.sentence)}</p></div>
         ${picture}
       </section>
       ${captures.length ? `<section><h2>The journey</h2><ol class="journey">${captures.map(captureCard).join("\n")}</ol></section>` : ""}

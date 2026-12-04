@@ -88,13 +88,12 @@ ul {
   align-items: center;
   gap: 56px;
 }
-.eyebrow {
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-bottom: 14px;
+.dateline {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  font-size: 15px;
 }
 .lead {
   font-size: 19px;
@@ -122,6 +121,69 @@ ul {
   display: block;
   width: 100%;
   height: auto;
+}
+.environments {
+  background: var(--surface);
+  padding: clamp(18px, 3vw, 36px);
+}
+.environments ol {
+  list-style: none;
+  padding: 0;
+}
+.environments li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: clamp(12px, 2vw, 28px);
+}
+.environment-box {
+  position: relative;
+  padding: 12px 16px;
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: var(--r-ctl);
+}
+.environment-box strong {
+  display: block;
+  color: var(--heading);
+  font: 600 clamp(21px, 2vw, 26px)/1.2 var(--display);
+}
+.environment-box span {
+  font-size: 15px;
+}
+.environment-box[aria-current="step"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.environments li + li {
+  margin-top: 24px;
+}
+.environments li + li .environment-box::before,
+.environments li + li .environment-box::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  color: var(--ink);
+}
+.environments li + li .environment-box::before {
+  top: -25px;
+  height: 20px;
+  border-left: 2px solid;
+}
+.environments li + li .environment-box::after {
+  top: -15px;
+  width: 8px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateX(-40%) rotate(45deg);
+}
+.data-tag {
+  padding: 4px 12px;
+  border: 1px solid var(--field);
+  border-radius: 999px;
+  background: var(--card);
+  font-size: 15px;
 }
 .journey,
 .learnt,
