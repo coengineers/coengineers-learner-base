@@ -14,14 +14,14 @@
 
 **Round 1.** Up to three questions, each with your proposal:
 
-1. "From your offer-facts.md, I'd say the app is for <who> and helps with <problem>, as a customer put it: '<exact words from the vault>'. Right?" If there is no quote, ask in this same question for the words the customer used.
+1. "From your offer-facts.md, I'd say the app is for <who> and helps with <problem>, as a customer put it: '<exact words from the vault>'. Right?" No quote in the vault: in place of the quote, "Your vault has no customer's words for it, so I'd mark the quote 'To find out'. Right?"
 2. "A feature is one thing your app lets a member do. From your prototype-plan.md, refinements-we-done.md and <opening answer>, I'd keep these <up to three> things for the first version, keep <work> by hand and leave <scope> for later. Right?"
 3. "The base app is the starting app CoEngineers gives you, with sign-in and accounts already working. It also has a profile, a Home screen, private files and settings for your look. I'd use these as they are and apply the look and words from your design.md. Right?"
 
 **Round 2.** Up to three questions, each with your proposal. Every epic gets a done test: a check the founder can try and see.
 
 1. "A journey is the steps a member takes to get one thing done. From your prototype-plan.md and what we agreed, I'd make <first useful journey> epic 2 and <next useful journey> epic 3. A done test is a check you can try and see. I'd check epic 2 by <member action and visible result>, and epic 3 by <member action and visible result>. Do these fit?"
-2. "From Price and terms in your offer-facts.md, I'd make epic 4 <price and terms, what access a member gets, and when it ends>. I'd check it by <member action and visible result for gaining and losing access, as the terms say>. Does that match what a yes gets in your founding-members.md?"
+2. "From Price and terms in your offer-facts.md and What a yes gets in your founding-members.md, I'd make epic 4 <price and terms, what access a member gets, and when it ends>. I'd check it by <member action and visible result for gaining and losing access, as the terms say>. Right?" Where the two files differ, propose one and name the file you followed; never ask which.
 3. "Epics 1 and 5 to 8 are the same for every app. I'd use these words. Right?" Show this table:
 
    | Epic | What it delivers | Done test |
@@ -34,13 +34,13 @@
 
 Then: "Anything else before I build your PRD walkthrough, like the one you saw for Chilli Community?"
 
-A file missing: ask in round 1 for what it would hold, with a proposal from the founder's opening answer. An epic without a done test a member could try: propose one (what to do, and what they see). The save waits until all eight have one; until then, end "Week 13 is still open."
+A file missing: ask in round 1 for what it would hold, with a proposal from the founder's opening answer. An epic without a done test a member could try: propose one (what to do, and what they see). Until all eight have one, save what there is with each missing done test as "To find out", and the week stays open.
 
 ## 3. Build: the PRD walkthrough
 
 "Here's your PRD walkthrough." Then the way of working, in one line: "From Week 14, each epic is built the same way: a session where I read the epic and sum it up, up to two rounds of questions, a goal (a short note of what will be built and its done test) that you approve with a yes, then the run, where Claude Code (the part of the Claude desktop app that works on the files on your computer) builds it, tests it and shows it to you working." If Build Now is linked: "To save it in Build Now later, copy this page's link and paste it here." Then, in the same reply, go straight to the save (turn 4). If they ask for a change, make it and show the save again.
 
-If they need the steps to share the page for Build Now: "To share it, press **Share**, then under **General access** choose **Anyone with the link**, then **Copy link** and paste the link here." If that option is missing: "If **Anyone with the link** isn't offered, the page stays private: copy its link from **Share** anyway and paste it here. It is saved as it is."
+If they need the steps to share the page for Build Now: "To share it, press **Share**, then under **General access** choose **Anyone with the link**, then **Copy link** and paste the link here." If that option is missing: "If **Anyone with the link** isn't offered, the page stays private: copy its link from **Share** anyway and paste it here. I'll save it as it is."
 
 Start from the built page in `references/week-13-page.html`. Read it now and copy it whole: keep every section, class, size and script. Then fill it:
 
@@ -96,12 +96,12 @@ My PRD walkthrough: <link, if given>
 (Week: 21)
 
 ## How each epic is built
-Session: Claude reads the epic and sums it up. Questions: up to two rounds. Goal: Claude shows what it will build and its done test, and I say yes. Run: Claude Code builds, tests and shows it running.
+Session: Claude reads the epic and sums it up. Questions: up to two rounds. Goal: Claude shows what it will build and its done test, and I say yes. Run: Claude builds it, tests it and shows it running.
 ```
 
 Every epic gets the same three lines as Epic 1, with its own week.
 
-`README.md` row: `prd.md` | The plan for my app, in eight epics.
+`README.md` row: `prd.md` | The plan for my app, in eight epics
 
 On yes: the save. Deliverable "my app plan", so the title is "Week 13: my app plan".
 
