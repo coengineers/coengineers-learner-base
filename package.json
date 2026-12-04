@@ -8,6 +8,7 @@
     "node": ">=22.19.0"
   },
   "scripts": {
+    "start": "node scripts/start-local.mjs",
     "dev": "vite --config apps/web/vite.config.ts --host 127.0.0.1",
     "dev:api": "wrangler dev --port 8787",
     "build": "vite build --config apps/web/vite.config.ts && wrangler deploy --dry-run --outdir .local/worker",
@@ -20,9 +21,8 @@
     "setup": "node scripts/local-setup.mjs",
     "db:reset": "node scripts/reset.mjs",
     "verify:source": "pnpm lint && pnpm typecheck && pnpm test && pnpm build && node scripts/secret-scan.mjs && pnpm audit --audit-level moderate",
-    "verify:browsers": "supabase db lint --local --schema public --fail-on warning && pnpm test:e2e",
+    "verify:browsers": "node scripts/supabase-cli.mjs db lint --local --schema public --fail-on warning && pnpm test:e2e",
     "verify": "pnpm verify:source && pnpm verify:browsers",
-    "online": "pnpm build && wrangler deploy --env online --keep-vars",
     "provision": "node scripts/provision.mjs"
   },
   "dependencies": {

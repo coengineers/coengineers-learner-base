@@ -1,4 +1,4 @@
-// Destructive test ONLY for a separately provisioned, synthetic local fixture.
+// Destructive test ONLY for a separately provisioned, local test fixture.
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readFile, writeFile, mkdir, realpath } from "node:fs/promises";
@@ -6,15 +6,19 @@ import path from "node:path";
 import { randomBytes, createHash } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 
+import { supabaseCommand } from "./local-tools.mjs";
+
 const rootArgument = process.argv[2];
 const expectedProject = process.argv[3];
 if (
   !rootArgument ||
   !/^learner-[a-f0-9]{10}$/.test(expectedProject ?? "") ||
-  !process.argv.includes("--confirm-synthetic-reset")
+  !["--confirm-test-reset", "--confirm-synthetic-reset"].some((flag) =>
+    process.argv.includes(flag),
+  )
 )
   throw Error(
-    "Usage: node scripts/recovery-drill.mjs /absolute/fixture learner-PROJECT --confirm-synthetic-reset. Never run against a human-used copy.",
+    "Usage: node scripts/recovery-drill.mjs /absolute/fixture learner-PROJECT --confirm-test-reset. Never run against a human-used copy.",
   );
 const root = await realpath(rootArgument);
 const config = await readFile(path.join(root, "supabase/config.toml"), "utf8");
@@ -30,7 +34,10 @@ const run = (command, args, input) =>
     stdio: ["pipe", "pipe", "pipe"],
     maxBuffer: 64 * 1024 * 1024,
   });
-const status = JSON.parse(run("supabase", ["status", "-o", "json"]));
+const [supabase, ...supabaseArgs] = supabaseCommand();
+const status = JSON.parse(
+  run(supabase, [...supabaseArgs, "status", "-o", "json"]),
+);
 const api = new URL(status.API_URL);
 assert.equal(api.hostname, "127.0.0.1");
 assert.notEqual(api.port, "58321");
@@ -105,7 +112,7 @@ try {
   );
   const objectPath = actor + "/recovery-evidence.txt";
   const bytes = Buffer.from(
-    "Synthetic recovery evidence: preserve these exact bytes.\n",
+    "Keep these test file bytes for the recovery check.\n",
   );
   assert.equal(
     (
@@ -154,11 +161,11 @@ try {
     { mode: 0o600 },
   );
   console.log(
-    "Backup created privately; starting the confirmed synthetic fixture reset.",
+    "Saved the private backup. Starting the confirmed reset of the test copy.",
   );
 
   stage = "reset";
-  run("supabase", ["db", "reset", "--local"]);
+  run(supabase, [...supabaseArgs, "db", "reset", "--local"]);
   assert.equal(sql("select count(*) from auth.users;"), "0");
   assert.equal(sql("select count(*) from public.profiles;"), "0");
   assert.equal(sql("select count(*) from storage.objects;"), "0");
@@ -255,7 +262,7 @@ try {
       "anonymous-file-denied",
     ],
     limits:
-      "Local synthetic fixture only; schema recreated from migrations. No hosted OAuth, provider settings, key rotation, off-site backup or scheduled RPO proof.",
+      "Tested on a local copy. Migrations rebuilt the schema. No hosted OAuth, provider settings, key rotation, off-site backup or scheduled RPO proof.",
   };
   await writeFile(
     path.join(root, ".local/recovery-result.json"),

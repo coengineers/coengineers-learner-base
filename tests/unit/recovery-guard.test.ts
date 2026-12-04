@@ -4,7 +4,7 @@ import { spawnSync } from "node:child_process";
 it.each([
   [],
   [process.cwd(), "learner-1234567890"],
-  [process.cwd(), "coengineers-learner-base", "--confirm-synthetic-reset"],
+  [process.cwd(), "coengineers-learner-base", "--confirm-test-reset"],
   [process.cwd(), "../unsafe", "--confirm-synthetic-reset"],
 ])("refuses recovery without a confirmed isolated fixture: %j", (...args) => {
   const result = spawnSync(

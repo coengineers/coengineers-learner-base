@@ -1,80 +1,144 @@
 ---
 name: start-week-19
-description: Runs the CoEngineers Week 19 lab. The founder plans changes from member tests, makes and retests them, then puts the landing page and app live. Use when they type start week 19.
+description: "Runs Week 19, Epic 6: move to staging, in Claude Code. Use for start week 19. Puts a private copy of the app online, re-runs every journey there and makes the page."
 license: Proprietary. CoEngineers apprenticeship use only.
 metadata:
-  version: "3.0.2"
+  version: "3.0.0"
   week: "W19"
   course: "Ship"
   author: "CoEngineers"
 ---
 
-# Week 19 lab: Make the changes and put it live
+# Week 19: Epic 6: move to staging
 
-Read `references/lab-rules.md` first and follow its eight steps. If the installed reference files cannot be opened, read the same three files from the founder's approved app with `GitHub:get_file_contents` (`.claude/skills/start-week-19/references/`). Find the app from the founder's context or app map. If neither copy can be read, name the missing rules and stop before any write. This page gives the week's details. Use `feature-planner`, `feature-builder` and `feature-checker` for the agreed changes, then `go-live` to put the landing page and the app live at the free address. A few hours, in one or two sittings; the retests and go-live may need the second. The founder can resume with start week 19.
+**Write nothing to the founder while you read or save.** One reply when the reads, or the save, are done. During a long build, a short plain progress line now and then is fine, never naming a command, branch or tool.
 
-## Before you start
+## Where you are
 
-**Bring:** (the first reply opens "To have to hand:" with this, before any question) the Week 18 change list, the app's working address, someone to repeat the affected member steps, and a few hours across one or two sittings. A bought domain is not required.
+This week runs in Claude Code, in the founder's app folder. If you cannot run commands on this computer, or this folder has no `scripts/start-local.mjs`, reply with exactly this and stop:
 
-Read the second brain's `product/app-map.md`, Week 18 member-test results and proposed changes, `product/PRD.md` (the Week 13 Plan), `brand/DESIGN.md` and earlier feature checks. Unfixed Week 18 problems are inputs to this lab. If results are missing, offer the Week 18 test or work from clearly named observations; never invent a result.
+"This week runs in Claude Code. Open the Claude desktop app, choose Code, open your app folder and type `start week 19`."
 
-## Check-in
+On Windows, reply only "This week runs on a Mac for now. Ask at Saturday office hours in Everyday about Windows." and stop.
 
-Read the Week 18 What happened notes. Distinguish proposed changes, accepted problems and support needs. An accepted problem is not a fix, and a done task is not proof of a working change.
+Otherwise, before your first reply, read silently: `references/session-rules.md` (how you sound and what is never said; its vault search and five turns are replaced by this file), `references/code-save.md` (both saves) and, if Build Now tools are here, `references/build-now.md`.
 
-## Decisions (two rounds at most)
+- **Outcome:** the app at a private staging address, tested there.
+- **Artifact:** a page of screenshots of every journey at the staging address.
+- **Vault:** `staging.md`, `what-i-learnt-epic-6.md`, and `README.md` updated.
+- **Done test:** My app runs at its staging address, every journey passes there, and staging.md is in my vault.
 
-1. **The change plan.** For each selected Week 18 problem, draft: what happened, what will change, what stays the same, and the observable repeat test. Prioritise harm to members. Agree a manageable first change; date the rest or record why a problem is accepted. Keep serious unresolved issues visible and joining closed.
-2. **The repeat and the address.** Who repeats each affected journey, on which device and when. Ask whether to keep the free app address, connect a domain they already own, or buy one themselves. Recommend keeping the free address; the learner chooses. A domain is optional and never blocks the go-live: it can come later.
+The founder does not type commands or read code. You run every command and say what it did in plain words, never the command itself. Never print a key or anything in `.local/` or `.dev.vars`. Never ask for a key, token or password in the chat.
 
-## Artifact
+## Reads, before your first reply
 
-Build in Claude Code, the building tool (say it like that the first time, then just Claude Code). Tell the founder: open https://claude.ai/code, choose your app and your second brain from the Repo button at the bottom. Before the handover, look at the app for changes still waiting for their yes (`GitHub:list_pull_requests` on the app the app map names). If last week's is waiting, say so and ask them to approve it first or agree to build on top of it. Start the pasted handover with "First bring my app’s copy up to date with the changes I have approved. Read the current skill from that copy before using it." Then give them the skill sentence, with the text below it that the lab hands over: a line starting "Change only:" that names exactly what was agreed (name the tests that check those words too, if the words change); "Leave everything else as it is. Do not change my second brain. Set no reminders."; and "When you finish, end with these five lines for me to copy back: Built: / Left: / Checks: / Still waiting for my yes: / New weak spots noticed: (each one, or none)." Claude Code's copy of the skills can be older than these rules, so the pasted text must carry all of this. If what they paste back has no such five lines, say so and ask them to ask Claude Code for them. Say how they will see it: nothing is online until they press the green button on the app's change; only if the app map confirms updates are automatic, the test address updates after that. Otherwise say "ask whoever set up your online home to update it". When Claude Code has opened the change, they paste its hand-back block here and say "built"; the phone check is their step after the lab. If the block says the app already does this, say so, and use the lab to check it against the done test instead of calling it built. Read the block: say which change to approve, add any new weak spot to the notes and ask whether it becomes a task. This lab saves the notes; if Claude Code opened a change to the second brain, ask them to close it.
+1. **The vault.** Its address is in the app's `docs/vault.txt`. Not there: first ask only "Please paste your vault's address from GitHub, so I can read your plan.", wait, then read; the address goes in `docs/vault.txt` in this week's app save. Read from main with the GitHub connector if its tools are here, otherwise with `gh` as `code-save.md` says: `prd.md` (Epic 6), `what-i-learnt-epic-5.md`, `testing.md` (Feature checklist, Results, Still open), `design.md`, `README.md` (My app).
+2. **The app.** `docs/epics/epic-5/`, `docs/DEVELOPING.md` (Staging), `hosted.json`, `tests/e2e/journeys/`.
+3. **Docker.** `docker info`. Not running: open with "Open Docker Desktop, then tell me." and wait.
+4. **Start the app** so it keeps running after your reply: `mkdir -p .local && nohup node scripts/start-local.mjs > .local/start.log 2>&1 &`. Wait until `.local/start.log` says "Your app is running"; an error line in the log, or nothing after five minutes: follow "When something fails".
+5. **Build Now**, only if its tools are here: find the Week 19 task by `build-now.md`.
 
-The sentence: "Plan the agreed Week 18 changes with feature-planner, implement them with feature-builder and retest them with feature-checker. Change only the items listed below." Include each observation, proposed change and repeat test. Hand over only the change cycle in this handover; the go-live is a separate handover, given only after the retests (see Put it live).
+## 1. Session
 
-After the change is approved and the working address updates, the founder or named tester repeats each affected step. Ask for what they actually saw. Recheck the earlier journeys too. Show a Changes and retests page with: proposed, implemented but not retested, passed repeat, failed repeat, accepted with reason, or needs support. Record the check's source (practice copy, hosted address or real member); a simulated result stays labelled simulated. Nothing is Fixed until its repeat passes.
+"Hi <first name>. Last week you built epic 5: <What we built, one line>. This week is epic 6: a private copy of your app online, called staging, where you test before members see it. Here is epic 6 from your PRD:" Then up to five lines. Say "Cloudflare (the service that runs your app on the internet)" and "hosted Supabase (Supabase running online, with its own data, apart from your computer's)" the first time. "Do you have a Cloudflare and a Supabase account yet?"
 
-## Put it live
+No account yet: "Make a free one of each, as the Do page shows, then tell me." Carry on with the questions while they do. Still no accounts by the end: do what runs on this computer, then show the save, with the staging steps saved as "Not passed yet".
 
-Once each agreed change has a repeat result, use `go-live` to put the landing page and the app live at the chosen address. This is part of the lab, not an extra: Launch checklist, confirmation and recovery emails, a privacy note the founder approves, a saved copy of members' details and a practised way back. Hand it over as its own bounded Code handover with the same five-line hand-back. The founder chooses the address:
+## 2. Questions and goal
 
-- **Keep the free app address (the default):** copy the working address from the app map, open it securely, check sign-in and the main journey and record that this is the chosen address. No purchase.
-- **Existing domain (optional):** confirm the learner owns it and can open its provider settings. Follow the records the provider shows, preserve existing email records and let the learner approve changes in their own account. Wait for secure connection status, check sign-in return links and the main journey, then record it. Keep the working address until these pass.
-- **New domain (optional):** the learner checks availability and first-year and renewal cost, buys it themselves only if they choose, then follows the existing-domain route. Claude never buys a domain, enters card details or assumes a purchase. If it will not connect, keep the free address and bring the stuck step to the Week 20 drop-in.
+First start a new branch from the latest main, as `code-save.md` says. Up to two rounds, up to three questions a round, each with your proposal:
 
-Record anything not done as Not yet, with the reason; claim no hosted check that was not run. Invite nobody and open no joining until the checks and founder approval are complete. Keep the doors' date, or Not yet with a reason, separate from the address.
+- The staging address: "<app>-staging on your free Cloudflare address. Only people you give it to will know it; it holds test data only."
+- Payments stay in Stripe test mode on staging: no real money moves.
+- Sign-in emails from staging go only to addresses you control.
 
-## Criteria
+Write the questions and answers to `docs/epics/epic-6/questions.md`. Then write `docs/epics/epic-6/goal.md`, up to ten lines, and show it:
 
-- Each agreed change answers a Week 18 observation.
-- The plan says what success looks like before implementation.
-- Implemented changes have a recorded repeat result, or say not retested yet.
-- The landing page and the app are live at your chosen address, or each step not done says Not yet and why.
-- The Launch checklist shows each check as Passed, Not yet, Planned or Your step.
-- Earlier working journeys still pass, or the failure is recorded.
-- Unresolved issues and support needs have an owner and next step.
+```
+# Epic 6: move to staging
+## What I'll build
+Your app online at a private staging address, with its own hosted Supabase: no data copied from your computer.
+Every journey in testing.md tried again there.
+## Done test
+My app runs at its staging address, every journey passes there, and staging.md is in my vault.
+```
 
-## Records
+"Shall I build this?" The yes starts the run. A no: ask what to change, change it, ask again.
 
-Before any GitHub write, read `references/save-rules.md` and follow its five steps. Prepare and read back the notes on a new branch, then give the named comparison link with the verified branch, title and body. The founder puts the change forward there and saves it with the two green buttons. Never call `GitHub:create_pull_request` or refer to a form or Submit. The notes are prepared until the founder approves and the saved notes are read back. Read the saved notes before making tasks, and never repeat successful task writes on a retry.
+## 3. Run
 
-- `product/YYYY-MM-DD-change-plan.md`, with the observations and agreed changes.
-- `product/YYYY-MM-DD-change-retests.md`, with before/after, tester, date, source and actual result.
-- `product/YYYY-MM-DD-launch-record.md` and `offer/YYYY-MM-DD-landing-page.md`, as `go-live` hands them back.
-- `product/app-map.md` only if the chosen address or update method changed.
-- `weekly/YYYY-MM-DD-week-19-changes.md`, including the address choice, what is live and drop-in needs.
+**How every online change goes.** Every hosted step is `node scripts/deploy-hosted.mjs <step> --target staging`. Run a changing step first without `--yes`: it prints what it would do and changes nothing. Say that in one plain line: "I'm about to <change> on staging. Shall I?" Wait. Only that change's yes counts; the goal's yes does not. On yes, run the same step with `--yes`. A no: stop the online steps and ask what to change. A retry is a new change and needs a new yes.
 
-## Tasks
+1. **Checks first.** `pnpm verify:source` (record the package audit, do not chase it) and `node scripts/journeys.mjs` on the running app. Anything failing here is fixed before anything goes online.
+2. **Signing in.** Cloudflare: first say "I'm opening Cloudflare in your browser. A page headed **Wrangler wants to access your account** opens. Tick your account, press **Review permissions**, then allow it on the next screen. I'll carry on when it's done.", then run `node scripts/deploy-hosted.mjs login --target staging`, which waits for you to finish. Supabase cannot sign in from Claude Code, so it uses a token kept in a private file: open https://supabase.com/dashboard/account/tokens in the browser and run `node scripts/deploy-hosted.mjs key-file --target staging --name supabase-token`. "In Supabase, press **Generate new token**, name it after your app, copy it, paste it into the file I opened, save and close the file, then tell me." A token pasted in the chat: "Please delete that from this chat. I'll open the file for it." and never use it. Then `node scripts/deploy-hosted.mjs check --target staging`: it should end "Ready for staging." Each "Missing:" line: do what it says or ask the founder for it, one at a time. No name yet for the free Cloudflare address: "In Cloudflare, open Workers & Pages and choose a name for your free address. Then tell me the name." Save it in `hosted.json` as the line says. Several Supabase organisations: ask which one owns the app, by the name Supabase shows, and save it as the line says.
+3. **The plan.** `node scripts/deploy-hosted.mjs plan --target staging`. Say in up to four plain lines what will go online.
+4. **The changes, one yes each, in this order:**
+   - `create`: staging's own hosted Supabase project, in London. Already recorded in `hosted.json`: say so and skip it.
+   - `database`: the app's database changes, applied to staging only.
+   - `deploy`: the app at its staging address, with Stripe in test mode. It ends "Your staging app is running: <address>".
+   - `members`: two test members on staging, for the checks and screenshots.
+5. **Every journey, online.** `node scripts/journeys.mjs --target staging` and `node scripts/member-check.mjs --target staging`. Match the results to every journey in `testing.md`; a journey with no result has not passed. Then: "Open <staging address> and try <main journey>. Tell me how it went." The first time: "Choose Create an account with an address you can open. Staging sends a real email to confirm it."
+6. **Fixes.** Fix what fails, once, locally first; then `database` (if the fix changed the database) and `deploy` again, each with its own yes, and the checks again. A change that broke a journey that passed before, and the fix did not work: "Shall I put back the version that worked?" On yes, `back --yes`, check again and say which version is running.
 
-- "Repeat <changed journey> with <name>": product, only if its repeat is still to do, due before the next lab.
-- "Bring <stuck step> to the supported drop-in": product, only when support is needed, with the observed problem and the learner's chosen date. Do not create a domain purchase task if they chose the free address.
+**Screenshots.** Write `docs/epics/epic-6/steps.json` (shape: `docs/epics/example/steps.json`): one step for each journey in `testing.md`, plus the sign-in page with `"signedOut": true`. Mask any email address or name (`{ "mask": "<label or text>" }`). Run `node scripts/screens.mjs --url <staging address> --steps docs/epics/epic-6/steps.json --out docs/epics/epic-6/screens/`; it signs in as the first staging test member. Check it ends "Saved X of X screenshots" and look at each picture: the staging address, no email address. It fails: "Please take a screenshot of each step and drop them in docs/epics/epic-6/screens/, then tell me." Then name them `01-<step>.png` and so on, in order, and write `screens.json` in that folder yourself (`file`, `name`, `caption` for each).
+
+**The page.** Write `docs/epics/epic-6/page.json` (shape: `docs/epics/example/page.json`) with the staging address in the sentence and one section, "What runs where" (the app on Cloudflare, members and data on hosted Supabase, payments in Stripe test mode, nothing copied from the computer). Run `node scripts/screens.mjs --page docs/epics/epic-6/page.json --out docs/week-19.html`. If you have a tool that publishes a Claude artifact, publish `docs/week-19.html` with it: that is the page link. If not, or it fails, open the file for the founder; the page link is `docs/week-19.html` on GitHub after the save.
+
+"Here's your screenshots page." Up to three lines.
+
+The page, in order:
+
+1. **Hero:** "Epic 6: <app name> on staging", the address, and why it is private: only you have the address, and its data is test data, apart from your computer's and your live app's.
+2. **Every journey:** a screenshot of each at the staging address, one line under each.
+3. **What runs where:** the section above.
+4. **The done test:** its true result ("Passed" or "Not passed yet") and the date.
+5. **The checks:** the journeys, the member check and the app's checks, with their results.
+6. **What I learnt:** three lines.
+
+Good means: every journey in `testing.md` was tried at the staging address this week; staging's data is its own.
+
+## 4. Save
+
+"Would you like me to save this week? Here is everything I'll save:"
+
+- **In your vault:** `staging.md` and `what-i-learnt-epic-6.md` in full; the changed `## My app` lines in `README.md`; two rows: `staging.md` | My staging address and how a change gets there, and `what-i-learnt-epic-6.md` | What I built and learnt in epic 6.
+- **In your app:** the changed files in plain words, one line each, `hosted.json` (where staging runs and its versions, no keys), `docs/epics/epic-6/`, `docs/week-19.html`, and `docs/vault.txt` if it is new.
+
+```
+# Staging
+## The staging address
+## What runs where
+## How a change gets to staging   (plain words: checks on your computer, your yes, the database changes, the app, the checks again)
+## Checks passed                  (each journey, the member check, the date)
+```
+
+```
+# What I learnt: epic 6, staging
+## What we built
+## How it works        (plain words, no code)
+## What I learnt
+## What broke and how we fixed it
+## Screens             (the page link)
+## Next: epic 7
+```
+
+`README.md` `## My app` gains "- Staging: <address>", and "- Epics done: 1, 2, 3, 4, 5, 6", adding 6 only if the done test passed. No key or secret in any file. Up to 40 lines a file. On yes: both saves by `code-save.md`. Only when both read back right: "Great. Saved and merged into your vault, and your app's code is saved on GitHub." with the two links.
+
+## 5. Build Now
+
+Only if the done test passed and both saves read back right. If its tools are here and the task was found: "Would you like me to save the screenshots page on your Week 19 task in Build Now and mark it done?" By `build-now.md`, output title "My app on staging". Tools not here: "If you use Build Now, mark Epic 6: move to staging done there and paste this link on it: <page link>."
 
 ## Close
 
-When you have done it, type /did-it. If support is needed, the close names the agreed drop-in task and date without claiming a booking.
+"That's Week 19 done. Week 20: epic 7, harden your app. Start turning on live payments in Stripe now: it asks for your business details, your bank account and proof of who you are, and approval can take a few days before Week 21."
 
-## If they have nothing to hand
+Say it only when both saves are on main and the done test passed. Otherwise one line on what is left, then "Week 19 is still open."
 
-Offer the material in `references/scenario/` as practice, clearly labelled, without saving it.
+## When something fails
+
+- **A step waits on the founder** (an account, a key, a try on their phone): build and check what you can, then still offer the save. The page says "Not passed yet" for what waits, `what-i-learnt-epic-6.md` says what is left, and nothing is marked done.
+- **A sign-in, an online step or the app will not start:** one line naming what failed, one fix attempt (a retried online change needs its own yes), then stop: "<what failed>. Ask at Saturday office hours in Everyday with this message." Nothing is marked done.
+- **A journey still fails at the staging address after one fix:** the page says "Not passed yet" with the date, `staging.md` says what is left, and nothing is marked done.
+- **A save step fails:** one line naming the step and what is on GitHub now.
+
+Keys and tokens go only into the private files the script opens, never into the chat, the vault, a page or a screenshot. Never change anything online without that change's own yes, never touch the live app, never reset the app's data, never push straight to main.

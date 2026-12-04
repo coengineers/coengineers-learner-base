@@ -1,0 +1,21 @@
+{
+  "workersDevSubdomain": null,
+  "staging": {
+    "workerName": null,
+    "address": null,
+    "domain": null,
+    "supabaseProjectRef": null,
+    "region": "eu-west-2",
+    "stripeWebhookEndpointId": null,
+    "versions": []
+  },
+  "production": {
+    "workerName": null,
+    "address": null,
+    "domain": null,
+    "supabaseProjectRef": null,
+    "region": "eu-west-2",
+    "stripeWebhookEndpointId": null,
+    "versions": []
+  }
+}

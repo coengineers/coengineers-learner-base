@@ -79,7 +79,7 @@ export const brand = {
     [
       "01",
       "Try the essentials",
-      "Add your name in My account. Upload a practice file, download it, then sign out and back in. Your saved work should still be here.",
+      "Add your name in My account. Upload a file, download it, then sign out and back in. Your saved work should still be here.",
     ],
     [
       "02",

@@ -63,12 +63,12 @@ test("learner signs in, changes their name, keeps a private file and signs out",
   await expect(
     page.getByRole("heading", { name: "Keep useful things close." }),
   ).toBeVisible();
-  const name = "practice-" + testInfo.project.name + "-" + Date.now() + ".txt";
+  const name = "test-" + testInfo.project.name + "-" + Date.now() + ".txt";
   await capture(page, testInfo, "04-files-empty");
   await page.getByLabel("Add a file").setInputFiles({
     name,
     mimeType: "text/plain",
-    buffer: Buffer.from("Synthetic practice file. No business evidence."),
+    buffer: Buffer.from("File for the sign-in and storage test."),
   });
   await expect(page.getByText(name, { exact: true })).toBeVisible();
   await capture(page, testInfo, "05-file-uploaded");

@@ -1,5 +1,5 @@
+import { commandOutput, supabaseCommand } from "../../scripts/local-tools.mjs";
 import { test, expect } from "@playwright/test";
-import { execFileSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
@@ -8,12 +8,9 @@ test("new learner creates an account and recovers it through local email", async
   page,
   request,
 }, info) => {
-  const status = JSON.parse(
-    execFileSync("supabase", ["status", "-o", "json"], {
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "ignore"],
-    }),
-  );
+  const statusOutput = commandOutput(supabaseCommand(), "status", "-o", "json");
+  if (!statusOutput) throw Error("Start the local database and try again.");
+  const status = JSON.parse(statusOutput);
   const admin = createClient(status.API_URL, status.SERVICE_ROLE_KEY, {
     auth: { persistSession: false },
   });
@@ -23,12 +20,12 @@ test("new learner creates an account and recovers it through local email", async
   try {
     await page.goto("/");
     await page
-      .getByRole("button", { name: "Create a practice account" })
+      .getByRole("button", { name: "Create an account", exact: true })
       .click();
     await page.getByLabel("Email address").fill(email);
     await page.getByLabel("Password", { exact: true }).fill(password);
     await page
-      .getByRole("button", { name: "Create practice account", exact: true })
+      .getByRole("button", { name: "Create account", exact: true })
       .click();
     await expect(
       page.getByRole("heading", { name: "A strong foundation.", exact: false }),

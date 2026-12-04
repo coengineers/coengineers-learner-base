@@ -1,64 +1,122 @@
 ---
 name: start-week-15
-description: Runs the CoEngineers Week 15 lab. The founder plans, builds and checks the first feature of their app and judges whether it is right. Use when they type start week 15.
+description: "Runs Week 15, Epic 2: first journey, in Claude Code. Use for start week 15. Builds the first journey from the PRD, runs it on localhost and makes the screenshots page."
 license: Proprietary. CoEngineers apprenticeship use only.
 metadata:
-  version: "2.0.4"
+  version: "3.0.0"
   week: "W15"
   course: "Ship"
   author: "CoEngineers"
 ---
 
-# Week 15 lab: First journey
+# Week 15: Epic 2: first journey
 
-Read `references/lab-rules.md` first and follow its eight steps. This page gives the week's details. The plan is made by the `feature-planner` skill, the build by `feature-builder` and the check by `feature-checker` (names for Claude; the founder hears "the plan, the build and the check"). About 30 minutes.
+**Write nothing to the founder while you read or save.** One reply when the reads, or the save, are done. During a long build, a short plain progress line now and then is fine, never naming a command, branch or tool.
 
-## Before you start
+## Where you are
 
-**Bring:** (the first reply opens "To have to hand:" with this, before any question) their phone, the three notes from Week 14 and the Week 13 Plan. Its done test is the sentence inside that Plan describing how they will know a feature works; it is not another document to find.
+This week runs in Claude Code, in the founder's app folder. If you cannot run commands on this computer, or this folder has no `scripts/start-local.mjs`, reply with exactly this and stop:
 
-Find the founder's second brain (as the lab rules say). Read `product/PRD.md` (the Week 13 Plan: the first feature and its done test), `product/app-map.md` and `brand/DESIGN.md`. If there is no plan, send them to the Week 13 lab first.
+"This week runs in Claude Code. Open the Claude desktop app, choose Code, open your app folder and type `start week 15`."
 
-## Check-in
+Otherwise, before your first reply, read silently: `references/session-rules.md` (how you sound and what is never said; its vault search and five turns are replaced by this file), `references/code-save.md` (both saves) and, if Build Now tools are here, `references/build-now.md`.
 
-Read the Week 14 task "Open the app on your phone and note three things". Any note about the first feature goes into the plan.
+- **Outcome:** the first journey from the PRD works on the founder's computer.
+- **Artifact:** a page of screenshots of each step, from the app running on localhost.
+- **Vault:** `what-i-learnt-epic-2.md`, and `README.md` updated.
+- **Done test:** My first journey passed its done test on my own computer, the screenshots page shows each step, and what-i-learnt-epic-2.md is in my vault.
 
-From the Week 14 What happened section: the three things they noticed on their phone.
+The founder does not type commands or read code. You run every command and say what it did in plain words, never the command itself. Never print a key or anything in `.local/` or `.dev.vars`.
 
-## Decisions (two rounds at most)
+## Reads, before your first reply
 
-1. **What "right" means.** The first feature's done test in one sentence a member could check. Draft it from the Week 13 Plan. It is decided before anything is built.
-2. **The steps.** After the planner's draft: the steps in order, what a member sees at each and what stays private. One round of changes.
+1. **The vault.** Its address is in the app's `docs/vault.txt`. Not there: first ask only "Please paste your vault's address from GitHub, so I can read your plan.", wait, then read, and write the address to `docs/vault.txt`. Read with the GitHub connector's tools if they are here, otherwise with `gh` as `code-save.md` says: `prd.md` (epic 2), `what-i-learnt-epic-1.md`, `design.md`, `README.md`.
+2. **The app.** `docs/epics/epic-1/` if it is there, `apps/web/src/brand.ts`, `docs/EXTENDING.md`.
+3. **Docker.** `docker info`. Not running: open with "Open Docker Desktop, then tell me." and wait.
+4. **Start the app** so it keeps running after your reply: `mkdir -p .local && nohup node scripts/start-local.mjs > .local/start.log 2>&1 &`. Wait until `.local/start.log` says "Your app is running".
+5. **Build Now**, only if its tools are here: find the Week 15 task by `build-now.md`.
 
-## Artifact
+## 1. Session
 
-Build in Claude Code, the building tool (say it like that the first time, then just Claude Code). Tell the founder: open https://claude.ai/code, choose your app and your second brain from the Repo button at the bottom. Before the handover, look at the app for changes still waiting for their yes (`GitHub:list_pull_requests` on the app the app map names). If last week's is waiting, say so and ask them to approve it first or agree to build on top of it. Start the pasted handover with "First bring my app’s copy up to date with the changes I have approved. Read the current skill from that copy before using it." Then give them the skill sentence, with the text below it that the lab hands over: a line starting "Change only:" that names exactly what was agreed (name the tests that check those words too, if the words change); "Leave everything else as it is. Do not change my second brain. Set no reminders."; and "When you finish, end with these five lines for me to copy back: Built: / Left: / Checks: / Still waiting for my yes: / New weak spots noticed: (each one, or none)." Claude Code works from the copy of the skills kept in the app, which can be older than these rules, so the pasted text must carry all of this every time. If what they paste back has no such five lines, say so and ask them to ask Claude Code for them. Their job is to decide what it does and whether it is right. Say how they will see it: nothing is online until they press the green button on the app's change; only if the app map confirms updates are automatic, the test address updates after that. Otherwise say "ask whoever set up your online home to update it". When Claude Code has opened the change, they paste its hand-back block here and say "built"; the phone check is their step after the lab. If the block says the app already does this, say so, and use the lab to check it against the done test instead of calling it built. Read the block: say which change to approve, add any new weak spot to the notes and ask whether it becomes a task. This lab saves the notes; Claude Code opens no change to the second brain, and if it did, say so and ask them to close that one.
+"Hi <first name>. Last week you built epic 1: <one short line from what-i-learnt-epic-1.md>. This week is epic 2, your first journey: the steps a member takes to <the main thing, from prd.md>. Here is epic 2 from your PRD:" Then up to five lines: what a member does, what they see, the done test. "Anything you'd add or change?" Up to 120 words.
 
-The sentence: "Build the first journey from my plan with the feature-builder skill, then check it with the feature-checker skill." Hand over the agreed plan below it.
+No `what-i-learnt-epic-1.md`: "Last week you got the CoEngineers base app running on your computer, in your brand." No epic 2 in `prd.md`: "Your PRD has no epic 2 yet. In a sentence, what should a member be able to do first?"
 
-What they get is the journey, working on the app's test web address. Trying it as a member on their phone comes after the change is approved. If the feature is already in the app, say so, build nothing, and use the lab to check it against the done test instead.
+## 2. Questions and goal
 
-## Criteria
+First start a new branch from the latest main, as `code-save.md` says, keeping any edits already in the folder. Then up to two rounds, up to three questions a round, each with your proposal from `prd.md`, `design.md` and the app as it is: what a member sees first, what they do, what is kept and who can see it. Write the questions and answers to `docs/epics/epic-2/questions.md`.
 
-- A member can finish it without help.
-- It matches the done test in your Week 13 Plan.
-- Checked on a phone.
-- You decided what "right" means before it was built.
+Then write `docs/epics/epic-2/goal.md`, up to ten lines, and show it:
 
-## Records
+```
+# Epic 2: <journey name>
+## What I'll build      (plain words, no code)
+## Done test            (one sentence the founder checks on localhost)
+```
 
-- `product/YYYY-MM-DD-plan-<feature>.md`
-- `product/YYYY-MM-DD-check-<feature>.md`
-- `weekly/YYYY-MM-DD-week-15-first-journey.md`
+"Shall I build this?" The yes starts the run. A no: ask what to change, change it, ask again.
 
-## Tasks
+## 3. Run
 
-- "Try <feature> with <name>": product, linked to their contact, due on a day they choose, earlier than your next lab, because the next lab needs the result sooner. Someone who fits the members you want.
+1. Build in small steps on that branch, following `docs/EXTENDING.md`, in the founder's brand.
+2. Anything a member saves is theirs. A new table gets row level security, so a member sees only their own rows, and a test in `tests/e2e/security.spec.ts` that a second member cannot read them.
+3. Run the app's checks: `pnpm verify:source` (code style, types, unit tests, build, secret scan, package audit). Fix what this week's work broke and run them again once. The package audit may report problems in packages the base app came with: record them, do not chase them.
+4. Restart the app with the new build: `node scripts/start-local.mjs --stop`, then start it again as in Reads step 4, so it keeps running after your reply. It applies new database changes. Wait for "Your app is running" in `.local/start.log`. If the journey keeps member data, now run `pnpm exec playwright test tests/e2e/security.spec.ts --project=desktop`, after the restart has applied the new table. Then: "It's running. Open http://127.0.0.1:4310 and try this: <done test>. Tell me how it went." First time on this app: "Choose **Create an account**, with an address ending in @example.test and a password of 12 or more characters."
+5. Fix what they find and ask again, once. Still failing: the result is "Not passed yet".
+6. **Screenshots.** Write `docs/epics/epic-2/steps.json`, three to six steps of the journey (shape: `docs/epics/example/steps.json`). Run `node scripts/screens.mjs --url http://127.0.0.1:4310 --steps docs/epics/epic-2/steps.json --out docs/epics/epic-2/screens/`. Choose steps whose screens show no email address or person's name. Check it ends "Saved X of X screenshots" and look at each picture. It fails: "Please take a screenshot of each step and drop them in docs/epics/epic-2/screens/, then tell me." Then name them `01-<step>.png` and so on, in journey order, and write `screens.json` in that folder yourself (`file`, `name`, `caption` for each).
+7. **The page.** Write `docs/epics/epic-2/page.json` and run `node scripts/screens.mjs --page docs/epics/epic-2/page.json --out docs/week-15.html`. If you have a tool that publishes a Claude artifact, publish `docs/week-15.html` with it: that is the page link. If not, or it fails, open the file for the founder; the page link is `docs/week-15.html` on GitHub after the save.
+
+"Here's your screenshots page." Up to three lines.
+
+The page, in order:
+
+1. **Hero:** "Epic 2: <journey name>" and one sentence on what a member can now do.
+2. **The journey:** three to six real screenshots from `http://127.0.0.1:4310`, in order, one line under each.
+3. **The done test:** the sentence, its true result ("Passed" or "Not passed yet") and the date.
+4. **The checks:** the checks that ran, by plain name, with their results.
+5. **What I learnt:** three lines.
+
+Good means: every picture is the founder's own app, running, in their brand; a stranger can follow the journey from the pictures alone; the done test matches `goal.md`.
+
+## 4. Save
+
+"Would you like me to save this week? Here is everything I'll save:"
+
+- **In your vault:** `what-i-learnt-epic-2.md` in full; the "My app" lines in `README.md`; its `README.md` row: `what-i-learnt-epic-2.md` | What I learnt building epic 2.
+- **In your app:** the list of changed files, `docs/epics/epic-2/`, `docs/week-15.html`, and `docs/vault.txt` if it is new.
+
+```
+# What I learnt: epic 2, <journey name>
+## What we built
+## How it works        (plain words, no code)
+## What I learnt
+## What broke and how we fixed it
+## Screens             (the page link)
+## Next: epic 3
+```
+
+```
+## My app
+- Code: <the app's GitHub link>
+- Start it: open Docker Desktop, open the app folder in Claude Code and type "start my app".
+- Epics done: 1, 2      (add 2 only if its done test passed)
+```
+
+On yes: both saves by `code-save.md`. Only when both read back right: "Great. Saved and merged into your vault, and your app's code is saved on GitHub."
+
+## 5. Build Now
+
+Only if the done test passed and both saves read back right. If its tools are here and the task was found: "Would you like me to save the screenshots page on your Week 15 task in Build Now and mark it done?" By `build-now.md`, output title "My first journey". Tools not here: "If you use Build Now, mark Epic 2: first journey done there and paste this link on it: <page link>."
 
 ## Close
 
-When you have done it, type /did-it.
+"That's Week 15 done. Week 16: epic 3, your next journey."
 
-## If they have nothing to hand
+## When something fails
 
-Offer the material in `references/scenario/` as practice, clearly labelled, without saving it.
+- **A step waits on the founder** (an account, a key, a try on their phone): build and check what you can, then still offer the save. The page says "Not passed yet" for what waits, `what-i-learnt-epic-2.md` says what is left, and nothing is marked done.
+- **The app will not start:** one line naming what failed, one fix attempt, then stop: "<what is wrong>. Ask at Saturday office hours in Everyday with this message."
+- **The done test fails after one fix:** the page says "Not passed yet" with the date, `what-i-learnt-epic-2.md` says what is left, and nothing is marked done.
+- **A save step fails:** one line naming the step and what is on GitHub now.
+
+Never deploy, never touch a hosted service, never reset the app's data, never push straight to main.

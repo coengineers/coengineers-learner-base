@@ -18,15 +18,15 @@ The canonical preview uses Supabase project ID `coengineers-learner-base`, datab
 
 ## Putting a copy online
 
-Each copy lives in accounts its founder owns: the code on GitHub, the database on Supabase, the app on Cloudflare. Free plans, no card.
+The founder owns the GitHub, Cloudflare and Supabase accounts. Follow [Staging and Going live](DEVELOPING.md#staging) with `scripts/deploy-hosted.mjs`. Dry runs show what the command would do. Changes to the copies online need `--yes`.
 
-- `pnpm run online` builds the app and puts it on the copy's free Cloudflare address, using the `online` block in `wrangler.jsonc`. Rename `my-app-test` in that block to the app's own name first.
-- Three settings are typed once into the hosting's own settings and kept on every update: `APP_ORIGIN` (the app's own address), `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`. None of them is written in the code. Until they are set, `/api/health` answers and everything else says it cannot connect.
-- The database is set up from `supabase/migrations/`, in date order: with `supabase db push` against the founder's own project, or by running each file in the project's SQL editor. Never use `supabase config push`: the checked-in settings are for the local copy (email confirmation is off there).
-- In the project's sign-in settings, the site address is the app's own address and its `/account` page is an allowed return address. Keep email confirmation on.
-- The loopback values in `wrangler.jsonc` must never serve a hosted app. No hosted service-role key is needed by the runtime.
+- The script sets the Worker names from the app's repository name. Staging uses `APP_ENV=uat`. Live uses `APP_ENV=production`. Each has its own Supabase project and password.
+- The script reads `.local/supabase-token` for the Supabase CLI and Management API. It sets hosted sign-in through the Management API. The checked-in Supabase config is for the local stack. [Supabase Auth settings](https://supabase.com/docs/reference/api/v1-update-auth-service-config)
+- The script sends Worker settings through standard input. The base app needs the public Supabase key. An app that reads a server-only Supabase key gets it as a Worker secret. [Worker secrets](https://developers.cloudflare.com/workers/configuration/secrets/)
+- Keep `hosted.json` in Git. It records addresses, project references and Worker versions. Keep `.local/`, `.dev.vars` and `.prod.vars` private.
+- A live database change starts with a private export in `.local/backups/`. For a code rollback, use `back` and check the matching app journey afterwards. See [How to go back](RECOVERY.md). [Cloudflare rollback](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/)
 
-Checked on 2 October 2026 from a fresh copy made with Use this template: the app opens on its sign-in page at a free Cloudflare address, health and readiness are green against a free Supabase project in London, and the settings survive an update. Not yet checked from this base: sign-up, confirmation and recovery email on a hosted address, an update that follows an approved change by itself, and backups.
+These commands need an account-backed rehearsal before the first live run. Check sign-up, confirmation mail, password recovery, a second deploy and a rollback on the rehearsal copy.
 
 ## Hosted email sign-in
 

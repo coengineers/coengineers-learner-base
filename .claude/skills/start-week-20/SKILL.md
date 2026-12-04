@@ -1,67 +1,136 @@
 ---
 name: start-week-20
-description: Runs the CoEngineers Week 20 supported drop-in. The founder brings unfinished changes or checks, agrees help and records what was resolved. Use when they type start week 20.
+description: "Runs Week 20, Epic 7: harden the app, in Claude Code. Use for start week 20. Checks members are kept apart and pages are quick, fixes the worst, re-checks on staging."
 license: Proprietary. CoEngineers apprenticeship use only.
 metadata:
-  version: "3.0.1"
+  version: "3.0.0"
   week: "W20"
   course: "Ship"
   author: "CoEngineers"
 ---
 
-# Week 20 lab: Supported drop-in
+# Week 20: Epic 7: harden the app
 
-Read `references/lab-rules.md` first and follow its eight steps. If the installed reference files cannot be opened, read the same files from the founder's approved app with `GitHub:get_file_contents`: `.claude/skills/start-week-20/references/lab-rules.md`, `save-rules.md` and `task-rules.md` in that same folder. Find the app from the founder's context or app map. Use this read-only fallback before asking the founder to locate files. If neither copy can be read, name the missing rules and stop before any write. This page gives the week's details. About 30 minutes with support for the founder's actual stuck steps. There is no compulsory new technical audit or feature to build.
+**Write nothing to the founder while you read or save.** One reply when the reads, or the save, are done. During a long build, a short plain progress line now and then is fine, never naming a command, branch or tool.
 
-## Before you start
+## Where you are
 
-**Bring:** (the first reply opens "To have to hand:" with this, before any question) the unresolved Week 19 list, what they tried, what they saw, and any member comments or screenshots. No passwords or secret codes.
+This week runs in Claude Code, in the founder's app folder. If you cannot run commands on this computer, or this folder has no `scripts/start-local.mjs`, reply with exactly this and stop:
 
-Read `product/app-map.md`, the Week 18 findings, Week 19 change plan and repeat results, the Week 13 Plan and any recorded launch checks. Missing launch notes or a bought domain do not block this drop-in. A free working address is enough to bring a problem; if there is no working address, that is itself a support item.
+"This week runs in Claude Code. Open the Claude desktop app, choose Code, open your app folder and type `start week 20`."
 
-Ask whether they are at the supported drop-in now. If not, help prepare a short support note and confirm which session they plan to attend using the course timetable; never invent a session time or say it is booked. They can do safe checks they understand now; steps that need help remain waiting for the session.
+On Windows, reply only "This week runs on a Mac for now. Ask at Saturday office hours in Everyday about Windows." and stop.
 
-## Check-in
+Otherwise, before your first reply, read silently: `references/session-rules.md` (how you sound and what is never said; its vault search and five turns are replaced by this file), `references/code-save.md` (both saves) and, if Build Now tools are here, `references/build-now.md`.
 
-Read the saved outcomes, not only task titles or Done status. For each item distinguish a change with a passed repeat, an accepted issue, not reproduced, a failed repeat and not checked. Keep practice, hosted and real-member evidence separate, and retain simulated labels.
+- **Outcome:** security and speed checked and fixed before real members.
+- **Artifact:** a page of screenshots: the checks, the fixes, the re-checks on staging.
+- **Vault:** `hardening.md`, `what-i-learnt-epic-7.md`, and `README.md` updated.
+- **Done test:** The check that members are kept apart and the speed check both pass, the fixes are checked again on staging, and hardening.md is in my vault.
 
-## Decisions (two rounds at most)
+The founder does not type commands or read code. You run every command and say what it did in plain words, never the command itself. Never print a key or anything in `.local/` or `.dev.vars`. Never ask for a key, token or password in the chat. Security first: the member check runs before anything else.
 
-1. **Where help is needed.** Draft the short list from Week 19: the journey or setup step, what was expected, what happened and what they have already tried. The founder chooses which one to tackle with support first.
-2. **The supported next step.** Agree what to change or check, who helps, who does the owner-only step and what will show it worked. If nothing is outstanding, record that and review readiness for the pilot without inventing work.
+## Reads, before your first reply
 
-## Artifact
+1. **The vault.** Its address is in the app's `docs/vault.txt`. Not there: first ask only "Please paste your vault's address from GitHub, so I can read your plan.", wait, then read; the address goes in `docs/vault.txt` in this week's app save. Read from main with the GitHub connector if its tools are here, otherwise with `gh` as `code-save.md` says: `prd.md` (Epic 7), `what-i-learnt-epic-6.md`, `testing.md` (Results, Still open), `staging.md` (The staging address, How a change gets to staging), `design.md`, `README.md` (My app).
+2. **The app.** `docs/epics/epic-6/`, `hosted.json`, `tests/e2e/journeys/`.
+3. **Docker.** `docker info`. Not running: open with "Open Docker Desktop, then tell me." and wait.
+4. **Start the app** so it keeps running after your reply: `mkdir -p .local && nohup node scripts/start-local.mjs > .local/start.log 2>&1 &`. Wait until `.local/start.log` says "Your app is running"; an error line in the log, or nothing after five minutes: follow "When something fails".
+5. **Build Now**, only if its tools are here: find the Week 20 task by `build-now.md`.
 
-A support note, not a new technical specification: each question, what the helper and founder did, what the repeat showed, what is resolved and what still needs a person and date. Show it before saving.
+## 1. Session
 
-When a code change is agreed, use the same bounded Code handover as Week 19: named change only, preserve earlier work, no second-brain writes or reminders, checks and a five-line Built / Left / Checks / Still waiting for your yes / New weak spots noticed hand-back. Use `feature-builder` and `feature-checker`; use `product-hardener` only for a specific security or reliability concern chosen with the helper, not a compulsory broad audit. The founder approves the app change and updates the working address before a hosted repeat can be claimed.
+"Hi <first name>. Last week you built epic 6: <What we built, one line>. This week is epic 7: hardening, making your app safer and faster before real members arrive. Here is epic 7 from your PRD:" Then up to five lines. Say "security (keeping each member's data private and your app safe from misuse)" and "member data (what your app keeps about each member: only that member, and you, should see it)" the first time. "I'll check first and show you what I find. Anything you're worried about?"
 
-For domain, email, privacy, backup or recovery steps, use `go-live` with support only when needed. Keep the free app address if they prefer it. No purchases, real charges, invitations or account actions happen for them. Never imply a helper has been contacted. Unresolved privacy, access or payment faults keep joining closed. Accepted is not Fixed; a setting inspected is not a member test.
+## 2. Questions and goal
 
-## Criteria
+**Check first, change nothing.** Run `node scripts/member-check.mjs` (two members kept apart), then `node scripts/performance.mjs --seconds 60` (how quickly the app answers), then `node scripts/journeys.mjs`. Read each last line. Add anything the founder is worried about and anything under Still open in `testing.md`.
 
-- Each support question says what happened and what help is needed.
-- Each attempted fix has an actual repeat result or says not checked yet.
-- Remaining steps have a named person and date, or an explicit waiting reason.
-- You can say what is resolved and what remains before inviting anyone.
+Then start a new branch from the latest main, as `code-save.md` says. Show what you found, worst first: member data before speed, speed before anything else. Up to two rounds, up to three questions a round, each with your proposal: which fixes to make this week (the worst, at most three); what to leave under "Still to watch". Write the findings, questions and answers to `docs/epics/epic-7/questions.md`. Never put member data or attack detail in it: say what kind of data and what was wrong, in plain words.
 
-## Records
+Then write `docs/epics/epic-7/goal.md`, up to ten lines, and show it:
 
-Before any GitHub write, read `references/save-rules.md` and follow its five steps. Prepare and read back the notes on a new branch, then give the named comparison link with the verified branch, title and body. The founder puts the change forward there and saves it with the two green buttons. Never call `GitHub:create_pull_request`, refer to a form or Submit, or describe an already opened change as still needing to be put forward. The notes are prepared until the founder approves and the saved notes are read back. Read the saved notes before making tasks, and never repeat successful task writes on a retry.
+```
+# Epic 7: harden the app
+## What I'll build
+<each fix, one line, worst first>
+Both checks again on your computer, then on staging.
+## Done test
+The check that members are kept apart and the speed check both pass, the fixes are checked again on staging, and hardening.md is in my vault.
+```
 
-Compare each result with the saved outcome and Code hand-back. Read both prepared notes back before offering the green button. Preserve accepted and no-change outcomes as such.
+"Shall I build this?" The yes starts the run. A no: ask what to change, change it, ask again.
 
-- `product/YYYY-MM-DD-support-note.md`
-- `weekly/YYYY-MM-DD-week-20-drop-in.md`
+## 3. Run
 
-## Tasks
+**How every online change goes.** Every hosted step is `node scripts/deploy-hosted.mjs <step> --target staging`. Run a changing step first without `--yes`: it prints what it would do and changes nothing. Say that in one plain line: "I'm about to <change> on staging. Shall I?" Wait. Only that change's yes counts; the goal's yes does not. On yes, run the same step with `--yes`. A no: stop the online steps and ask what to change. A retry is a new change and needs a new yes.
 
-Only the agreed follow-ups, each with its person and date. If waiting for support, "Bring <question> to the supported drop-in"; if a fix is ready, "Repeat <journey> after <change>". No tasks when nothing remains. Do not turn the drop-in into mandatory solo technical homework.
+1. **Fix, worst first,** on that branch, small and following `docs/EXTENDING.md`. Each fix that closes a gap between members gets a test in `tests/e2e/journeys/` that fails without it.
+2. **Check again on your computer.** Restart with `node scripts/start-local.mjs --stop`, then start it again as in Reads step 4, so it keeps running after your reply, and wait for "Your app is running" in `.local/start.log`. Then `node scripts/member-check.mjs`, `node scripts/performance.mjs --seconds 60`, `node scripts/journeys.mjs`, and `pnpm verify:source` (record the package audit, do not chase it). Write each result and its date as you go.
+3. **Staging**, only when the member check and every journey test that keeps two members apart pass on your computer; a gap between members that is still open stops the week here. `node scripts/deploy-hosted.mjs check --target staging` should end "Ready for staging." (Cloudflare signed out: `login`, and "A page headed **Wrangler wants to access your account** opens. Tick your account, press **Review permissions**, then allow it on the next screen. Then tell me." The Supabase token missing: the token file, as in Week 19.) Then, one yes each: `database` if a fix changed the database, then `deploy`. It ends "Your staging app is running: <address>".
+4. **Check again on staging.** `node scripts/member-check.mjs --target staging`, `node scripts/performance.mjs --target staging`, `node scripts/journeys.mjs --target staging`. Each fix needs its own staging result. Then: "Open <staging address> and try <fixed journey>. Tell me how it went."
+5. A staging change that broke a journey that passed before, and one fix did not work: "Shall I put back the version that worked?" On yes, `back --yes`, check again and say which version is running.
+
+**Screenshots.** Two runs at the staging address. `docs/epics/epic-7/steps.json` (shape: `docs/epics/example/steps.json`): each fixed screen, then member A's view of the private data. `docs/epics/epic-7/steps-b.json`: member B's view of the same place, run with `--member b --out docs/epics/epic-7/screens-b/`. Run `node scripts/screens.mjs --url <staging address> --steps docs/epics/epic-7/steps.json --out docs/epics/epic-7/screens/` first. Mask any email address or name (`{ "mask": "<label or text>" }`). Check each run ends "Saved X of X screenshots" and look at each picture. It fails: "Please take a screenshot of each step and drop them in docs/epics/epic-7/screens/, then tell me." Then name them `01-<step>.png` and so on, in order, and write `screens.json` in that folder yourself (`file`, `name`, `caption` for each).
+
+**The page.** Write `docs/epics/epic-7/page.json` (shape: `docs/epics/example/page.json`) with `"screens": ["docs/epics/epic-7/screens/", "docs/epics/epic-7/screens-b/"]`, the checks (member check and speed check, on your computer and on staging, each with its result in plain words and its date), and one section, "What we fixed" (each fix: the risk, who it affected, the fix, its staging re-check). Run `node scripts/screens.mjs --page docs/epics/epic-7/page.json --out docs/week-20.html`. If you have a tool that publishes a Claude artifact, publish `docs/week-20.html` with it: that is the page link. If not, or it fails, open the file for the founder; the page link is `docs/week-20.html` on GitHub after the save.
+
+"Here's your screenshots page." Up to three lines.
+
+The page, in order:
+
+1. **Hero:** "Epic 7: hardened" and one sentence on what is now safer and faster.
+2. **The screens:** the fixed screens and the two members' views, one line under each.
+3. **What we fixed:** the section above.
+4. **The done test:** its true result ("Passed" or "Not passed yet") and the date.
+5. **The checks:** as above.
+6. **What I learnt:** three lines.
+
+Good means: both checks ran this week; each fix has its own staging re-check.
+
+## 4. Save
+
+"Would you like me to save this week? Here is everything I'll save:"
+
+- **In your vault:** `hardening.md` and `what-i-learnt-epic-7.md` in full; the changed `## My app` line in `README.md`; two rows: `hardening.md` | What I checked and fixed before going live, and `what-i-learnt-epic-7.md` | What I built and learnt in epic 7.
+- **In your app:** the fixes and tests in plain words, one line each, `hosted.json`, `docs/epics/epic-7/`, `docs/week-20.html`, and `docs/vault.txt` if it is new.
+
+```
+# Hardening
+## Security checks     (the member check: what was checked, the result, the date; never the data itself)
+## Speed check         (the result in plain words, on your computer and on staging)
+## What we fixed
+## Still to watch      (what was left, and why)
+```
+
+```
+# What I learnt: epic 7, hardening
+## What we built
+## How it works        (plain words, no code)
+## What I learnt
+## What broke and how we fixed it
+## Screens             (the page link)
+## Next: epic 8
+```
+
+`README.md` `## My app`: "- Epics done: 1, 2, 3, 4, 5, 6, 7", adding 7 only if the done test passed. Up to 40 lines a file. On yes: both saves by `code-save.md`. Only when both read back right: "Great. Saved and merged into your vault, and your app's code is saved on GitHub." with the two links.
+
+## 5. Build Now
+
+Only if the done test passed and both saves read back right. If its tools are here and the task was found: "Would you like me to save the screenshots page on your Week 20 task in Build Now and mark it done?" By `build-now.md`, output title "My app, hardened". Tools not here: "If you use Build Now, mark Epic 7: harden the app done there and paste this link on it: <page link>."
 
 ## Close
 
-Keep the same sources and outcomes as the notes. If a follow-up was agreed, the door is /did-it. If none, say there is no follow-up task and name where the support note was saved or is waiting.
+"That's Week 20 done. Week 21: epic 8, put your app live."
 
-## If they have nothing to hand
+Say it only when both saves are on main and the done test passed. Otherwise one line on what is left, then "Week 20 is still open."
 
-Offer the material in `references/scenario/` as practice, clearly labelled, without saving it.
+## When something fails
+
+- **A step waits on the founder** (an account, a key, a try on their phone): build and check what you can, then still offer the save. The page says "Not passed yet" for what waits, `what-i-learnt-epic-7.md` says what is left, and nothing is marked done.
+- **A member-data leak that cannot be fixed this week:** it goes under "Still to watch" as member data, the page says "Not passed yet", and Week 21 does not start until it is fixed.
+- **Speed outside the check's limits after one fix:** recorded under "Still to watch", the page says "Not passed yet", and the week stays open. No chasing beyond that.
+- **A sign-in, an online step or the app will not start:** one line naming what failed, one fix attempt (a retried online change needs its own yes), then stop: "<what failed>. Ask at Saturday office hours in Everyday with this message." Nothing is marked done.
+- **A save step fails:** one line naming the step and what is on GitHub now.
+
+Never change anything online without that change's own yes, never touch the live app, never reset the app's data, never push straight to main.

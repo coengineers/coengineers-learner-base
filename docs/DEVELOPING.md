@@ -1,6 +1,6 @@
 # Developing the base app
 
-How the app is built, run and checked on your own computer. Founders on the course do not need this page: start at the [README](../README.md).
+How the app is built, run and checked on your own computer. Start at the [README](../README.md) to run your app for the first time.
 
 ## Documentation
 
@@ -10,31 +10,37 @@ How the app is built, run and checked on your own computer. Founders on the cour
 
 ## Try it locally
 
-Install Node 22.19 or newer, pnpm 10.33.2, Docker Desktop and the Supabase CLI. Start Docker Desktop, then open a terminal in this folder.
+Install Node 22.19 or newer and Docker Desktop. Open Docker Desktop, then run this in the app folder. The command can fetch pnpm 10.33.2 and the Supabase CLI if needed.
 
 ```sh
-pnpm install --frozen-lockfile
-pnpm run doctor
-supabase start
-pnpm run setup
-pnpm build
+node scripts/start-local.mjs
 ```
 
-Keep two terminal tabs open:
+Open **http://127.0.0.1:4310**. Select **Create an account** and use an email address ending in `@example.test` and a password of at least 12 characters. Local accounts can sign in straight away. Recovery emails go to the [local inbox](http://127.0.0.1:58324).
+
+Try adding your name, saving a file, downloading it, signing out and signing back in. Press Ctrl+C to stop the two app servers. Run the same start command to continue. To stop the app servers and the local database while keeping your data, run this.
 
 ```sh
-pnpm dev:api
+node scripts/start-local.mjs --stop
 ```
+
+The first start sets this folder's database project ID in `supabase/config.toml` and marks the file `skip-worktree` in Git to keep the change out of commits. The two test members live under `.local/`. Keep that folder private.
+
+## Take screenshots
+
+Start the app, then run the example from the app folder. Copy the JSON files to describe your own journey. Use `page-sections.json` as a guide for showing pictures from two folders and adding notes below them.
 
 ```sh
-pnpm dev
+node scripts/screens.mjs --url http://127.0.0.1:4310 --steps docs/epics/example/steps.json --out docs/epics/example/screens/
+node scripts/screens.mjs --page docs/epics/example/page.json --out docs/week-example.html
 ```
 
-Open **http://127.0.0.1:4310**. Select **Create a practice account**, enter a made-up email and a practice password of at least 12 characters. Local email confirmation is disabled only in the local Supabase configuration. No live email is sent.
+For the page that shows both members, take the second set of pictures and build the page.
 
-Try adding your name, saving a practice file, downloading it, signing out and signing back in. The app uses the local database, identity service and private storage. Closing the browser does not erase saved work. The local email inbox at http://127.0.0.1:58324 lets you test password recovery.
-
-The generated reviewer fixture under `.local/` is for automated tests. Do not share or commit that folder. Keep the API and Vite bound to loopback.
+```sh
+node scripts/screens.mjs --url http://127.0.0.1:4310 --member b --steps docs/epics/example/steps.json --out docs/epics/example/screens-b/
+node scripts/screens.mjs --page docs/epics/example/page-sections.json --out docs/week-example-members.html
+```
 
 ## Understand the pieces
 
@@ -60,15 +66,80 @@ node scripts/integration.mjs
 node scripts/performance.mjs
 ```
 
-The ten-minute performance smoke runs locally and saves its receipt under `.local/`. The integration check creates and removes one synthetic account. The browser test creates and removes a synthetic file and changes the synthetic reviewer's display name.
+The ten-minute performance smoke runs locally and saves its receipt under `.local/`. The integration check creates and removes one test account. The browser test creates and removes a test file and changes the test member's display name.
 
-For a deliberate reset of **all local practice data in this project**:
+To deliberately erase **all local data in this project**, run this command.
 
 ```sh
 pnpm db:reset --confirm-local-reset
 ```
 
 This is irreversible for local data. It cannot target hosted Supabase. Save anything you want to keep first.
+
+## Staging
+
+Staging is a copy online for you to try before you invite customers. It uses its own database and Stripe test mode. Open the staging address and create an account with your own email address. Confirm it from your inbox before you sign in. Use test data here.
+
+1. In Cloudflare, open **Workers & Pages** and choose a name for your free address. Then tell Claude Code the name. Claude Code saves it in `workersDevSubdomain` in `hosted.json`.
+2. On the Cloudflare sign-in page, press **Allow**. Make a personal access token in your Supabase account. Paste it into the file Claude Code opens, then save and close it. Claude Code uses your Supabase organisation automatically if you have one. If you have several, choose the one that should own the app. Claude Code saves the short name shown in Supabase as `supabaseOrganisation` in `hosted.json`.
+3. Claude Code shows what it will do in the plan. On your yes, it makes the staging database, applies the app's database changes, puts the app online and prepares two test members.
+4. Sign in with your own account and try your journey. If the confirmation email does not arrive, ask Claude Code to check the email sender settings in Supabase. Ask Claude Code to run the member and speed checks and try the journeys again.
+
+Claude Code runs these commands.
+
+```sh
+node scripts/deploy-hosted.mjs login --target staging
+node scripts/deploy-hosted.mjs key-file --target staging --name supabase-token
+node scripts/deploy-hosted.mjs check --target staging
+node scripts/deploy-hosted.mjs plan --target staging
+node scripts/deploy-hosted.mjs create --target staging --yes
+node scripts/deploy-hosted.mjs database --target staging --yes
+node scripts/deploy-hosted.mjs deploy --target staging --yes
+node scripts/deploy-hosted.mjs members --target staging --yes
+node scripts/journeys.mjs --target staging
+node scripts/member-check.mjs --target staging
+node scripts/performance.mjs --target staging
+```
+
+If an update breaks a journey, ask Claude Code to put back the previous staging version. Check the same journey again.
+
+```sh
+node scripts/deploy-hosted.mjs back --target staging --yes
+```
+
+## Going live
+
+Go live after you have tried the staging journeys. The live app gets its own database and, if you take payments, your live Stripe settings. Keep your staging accounts and test data on staging.
+
+1. If your app has a `payments.json` file, open the live Stripe key file. Paste your live key after the equals sign, save it and close the editor. Claude Code checks that Stripe has enabled live payments on your account.
+2. Claude Code checks the sign-ins and shows the live plan. On your yes, it makes the live database. Before applying database changes, it saves a private backup on your computer. When it deploys the app, it sends the payment settings to Cloudflare and removes the live key file. On a later deploy, open it and paste the key again.
+3. Put your domain in the same Cloudflare account. Ask Claude Code to connect the app to it. If payments are in use, open the live key file again so Claude Code can move the webhook to the new address. The app returns people to the new address when they confirm their email or reset a password.
+4. Set up an email sender in Supabase before inviting customers. Try sign-up, email confirmation, password recovery and sign-in on your own address. If you take payments, check the live price and webhook in Stripe before inviting anyone. [Hosted email sign-in](MAINTAINER.md#hosted-email-sign-in)
+
+Claude Code runs these commands. Replace `example.co.uk` with your own domain. Use the key-file command before the first check and again before attaching the domain if the app takes payments.
+
+```sh
+node scripts/deploy-hosted.mjs key-file --target production --name stripe
+node scripts/deploy-hosted.mjs check --target production
+node scripts/deploy-hosted.mjs plan --target production
+node scripts/deploy-hosted.mjs create --target production --yes
+node scripts/deploy-hosted.mjs database --target production --yes
+node scripts/deploy-hosted.mjs deploy --target production --yes
+node scripts/deploy-hosted.mjs key-file --target production --name stripe
+node scripts/deploy-hosted.mjs domain --target production --domain example.co.uk --yes
+```
+
+If a live update breaks, Claude Code can put back the previous app version. If data changed, keep the backup and read [How to go back](RECOVERY.md) before anyone restores it.
+
+```sh
+node scripts/deploy-hosted.mjs back --target production --yes
+```
+
+When you finish, you can ask Claude Code to remove the saved access token and any live Stripe key file left on this computer.
+
+```sh
+node scripts/deploy-hosted.mjs forget --target production
+```
 
 ## A second working copy on one computer
 

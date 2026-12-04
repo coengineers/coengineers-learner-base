@@ -14,7 +14,7 @@ import tempfile
 
 TASKS = ["product-prd-builder", "app-make-it-yours", "feature-planner", "feature-builder",
          "feature-checker", "uat-builder", "go-live", "product-hardener", "pilot-reviewer"]
-SKILLS = TASKS + [f"start-week-{week}" for week in range(13, 22)]
+SKILLS = TASKS + [f"start-week-{week}" for week in range(13, 22)] + ["start-my-app"]
 
 
 def changed_since_vendored(output: Path, receipt: Path):

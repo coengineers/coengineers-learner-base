@@ -51,10 +51,10 @@ jobs:
       - name: Start the local database (tries three image stores if one is busy)
         run: |
           for registry in public.ecr.aws ghcr.io docker.io; do
-            if SUPABASE_INTERNAL_IMAGE_REGISTRY=$registry supabase start > /tmp/learner-supabase-start.log 2>&1; then exit 0; fi
+            if SUPABASE_INTERNAL_IMAGE_REGISTRY=$registry node scripts/supabase-cli.mjs start > /tmp/learner-supabase-start.log 2>&1; then exit 0; fi
             echo "Could not start from $registry:"
             grep -v -i -E 'key|secret|jwt' /tmp/learner-supabase-start.log | tail -3
-            supabase stop --no-backup > /dev/null 2>&1 || true
+            node scripts/supabase-cli.mjs stop --no-backup > /dev/null 2>&1 || true
             sleep 15
           done
           exit 1
@@ -82,4 +82,4 @@ jobs:
       - run: pnpm build
       - run: pnpm verify:browsers
       - if: always()
-        run: supabase stop
+        run: node scripts/supabase-cli.mjs stop

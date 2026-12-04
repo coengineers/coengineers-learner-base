@@ -1,0 +1,409 @@
+<!--
+Fill this page for the founder. Copy it whole. Keep every class, style and script.
+Use the words agreed for prd.md on all eight cards. Keep the two journeys in order.
+Set the colours, fonts and corners from design.md. Leave the colours made from them alone.
+Replace every slot, then delete every comment in this file. Leave no {{, hint or comment.
+Never add another business's words. Use roles for people, including the founder.
+The picture: if the founder attached a photo and you can put it in the page itself, as data,
+replace the drawn picture with it in an <img> with alt text. Otherwise keep the drawn picture.
+Never link to an image file or another website. Never a stock photo.
+{{GOOGLE_FONTS_URL}} One Google Fonts stylesheet URL for the fonts and weights in design.md.
+{{MARK_SVG}} The whole of mark.svg, with the outer width and height removed. Keep the viewBox. CSS sets the size.
+{{BUSINESS_NAME}} Business name from design.md, up to 8 words.
+{{DATE}} Today's date, written like Thursday 4 December 2026.
+{{AUDIENCE}} Who it is for and their problem, from offer-facts.md and the session, up to 35 words.
+{{QUOTE}} Exact words about the problem from customer-feedback.md, one short quote.
+{{ROLE}} The speaker by role from customer-feedback.md, up to 8 words.
+{{FEATURE}} One agreed job for members, up to 8 words. Link to its card (2, 3 or 4).
+{{CARD}} The epic number for that job from prd.md, one digit.
+{{BASE}} The starting app's agreed parts, up to 25 words.
+{{MANUAL}} Work still done by hand, from the session or refinements-we-done.md, up to 20 words.
+{{LATER}} What waits, agreed in the session, up to 20 words.
+{{FIRST_SCREEN}} What a member does on the first journey, from the agreed plan, up to 12 words.
+{{NEXT_SCREEN}} What a member does on the next journey, from the agreed plan, up to 12 words.
+{{DELIVERS_1}} What epic 1 delivers, as agreed for prd.md, up to 32 words.
+{{TEST_1}} What to do and see for epic 1, as agreed for prd.md, up to 40 words.
+{{DELIVERS_2}} What epic 2 delivers, as agreed for prd.md, up to 32 words.
+{{TEST_2}} What to do and see for epic 2, as agreed for prd.md, up to 40 words.
+{{DELIVERS_3}} What epic 3 delivers, as agreed for prd.md, up to 32 words.
+{{TEST_3}} What to do and see for epic 3, as agreed for prd.md, up to 40 words.
+{{DELIVERS_4}} What epic 4 delivers, as agreed for prd.md, up to 32 words.
+{{TEST_4}} What to do and see for epic 4, as agreed for prd.md, up to 40 words.
+{{DELIVERS_5}} What epic 5 delivers, as agreed for prd.md, up to 32 words.
+{{TEST_5}} What to do and see for epic 5, as agreed for prd.md, up to 40 words.
+{{DELIVERS_6}} What epic 6 delivers, as agreed for prd.md, up to 32 words.
+{{TEST_6}} What to do and see for epic 6, as agreed for prd.md, up to 40 words.
+{{DELIVERS_7}} What epic 7 delivers, as agreed for prd.md, up to 32 words.
+{{TEST_7}} What to do and see for epic 7, as agreed for prd.md, up to 40 words.
+{{DELIVERS_8}} What epic 8 delivers, as agreed for prd.md, up to 32 words.
+{{TEST_8}} What to do and see for epic 8, as agreed for prd.md, up to 40 words.
+-->
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{BUSINESS_NAME}} PRD walkthrough</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="{{GOOGLE_FONTS_URL}}" type="text/plain" id="page-fonts">
+<style>
+:root {
+  --paper: #F7F7F7; /* Page background */
+  --card: #FFFFFF; /* Card background */
+  --ink: #222222; /* Main text */
+  --muted: #606060; /* Small text */
+  --heading: var(--ink); /* Headings, in ink or the brand colour from design.md */
+  --brand: #383838; /* Main button and strong blocks */
+  --on-brand: #FFFFFF; /* Text on the brand colour */
+  --accent: #888888; /* Highlight fills with no text */
+  --display: "Helvetica Neue", Arial, sans-serif; /* Heading font and fallbacks */
+  --body: "Helvetica Neue", Arial, sans-serif; /* Body font and fallbacks */
+  --r-card: 18px; /* Card corners */
+  --r-ctl: 9px; /* Button corners */
+  /* Made from the colours above: leave as they are */
+  --surface: color-mix(in srgb, var(--brand) 6%, var(--paper));
+  --accent-soft: color-mix(in srgb, var(--accent) 24%, var(--card));
+  --hairline: color-mix(in srgb, var(--ink) 13%, transparent);
+  --field: color-mix(in srgb, var(--ink) 45%, var(--paper));
+  --focus: var(--brand);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+img, svg { max-width: 100%; }
+html { background: var(--paper); }
+body {
+  background: var(--paper); color: var(--ink); margin: 0;
+  font-family: var(--body); font-size: 17px; line-height: 1.6;
+  -webkit-text-size-adjust: 100%; font-synthesis: none;
+}
+a { color: var(--ink); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-color: var(--accent); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { color: var(--heading); font-family: var(--display); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; margin: 0; text-wrap: balance; }
+p { margin: 0; max-width: 64ch; }
+ul, ol { margin: 0; padding: 0; }
+figure { margin: 0; }
+button { font: inherit; color: inherit; cursor: pointer; }
+
+body { overflow-wrap: anywhere; }
+.page { max-width: 1160px; margin: auto; padding: 8px 16px 48px; display: grid; gap: clamp(24px, 4vw, 52px); }
+.l-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  gap: 10px 24px; padding-block: 22px 18px; border-bottom: 1px solid var(--hairline); }
+.l-brand, .l-stamp { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.l-wm, .l-week { font: 600 19px/1.15 var(--display); }
+.l-week { font-size: 18px; }
+.l-date, .picture figcaption { font-size: 15px; color: var(--muted); }
+.mark { width: 32px; aspect-ratio: 1; display: inline-grid; place-items: center; font-size: 0; }
+.mark > svg { display: block; width: 100%; height: 100%; }
+.mark:not(:has(svg)) { border-radius: 23%; background: var(--brand); }
+.mark:not(:has(svg))::after { content: ""; width: 34%; aspect-ratio: 1; border: 2px solid var(--on-brand); transform: rotate(45deg); }
+main { display: grid; grid: auto auto auto / minmax(0,.95fr) minmax(0,1.05fr);
+  gap: clamp(52px,6vw,80px) clamp(28px,4vw,54px); align-items: start; }
+main > section { min-width: 0; }
+.l-hero { grid-area: 1 / 1; }
+.roadmap { grid-area: 1 / 2; }
+.version { grid-area: 2 / 1 / auto / -1; }
+.method { grid-area: 3 / 1 / auto / -1; }
+.l-eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.l-hero h1 { font-size: clamp(40px,5.4vw,62px); line-height: 1.02; letter-spacing: -.035em; text-wrap: initial; }
+.l-lead { font-size: 19px; line-height: 1.6; margin-top: 14px; max-width: 34ch; }
+.audience { margin-top: 26px; max-width: 37ch; }
+.customer { margin: 20px 0 0; padding: 3px 0 3px 17px; border-left: 3px solid var(--accent); }
+.customer p { font: 500 clamp(20px, 2.2vw, 25px)/1.35 var(--display); max-width: 30ch; }
+.customer cite { display: block; margin-top: 8px; color: var(--muted); font-size: 15px; font-style: normal; }
+.version { display: grid; gap: 16px; }
+.version h2, .section-title { font-size: clamp(28px, 3.2vw, 38px); }
+.section-title { margin-bottom: 24px; }
+.trays { display: grid; grid: auto-flow / repeat(3,minmax(0,1fr)); gap: 1px; border: 1px solid var(--hairline); background: var(--hairline); border-radius: var(--r-card); overflow: hidden; }
+.tray { background: var(--card); padding: 14px 19px; }
+.tray h3 { font-size: 19px; margin-bottom: 5px; }
+.tray p, .tray li { font-size: 16px; line-height: 1.45; }
+.tray ol { display: grid; gap: 7px; list-style: none; }
+.tray a { font-weight: 600; }
+.tray a:focus-visible { outline-offset: 0; }
+.epics { list-style: none; display: grid; gap: 10px 14px; grid: auto-flow / repeat(2, minmax(0, 1fr)); align-items: start; }
+.epic { min-width: 0; background: var(--card); border: 1px solid var(--hairline); border-radius: var(--r-card); }
+.epic button { display: grid; grid: auto / 76px minmax(0, 1fr) 22px; gap: 10px; align-items: center;
+  min-height: 64px; width: 100%; padding: 13px 17px; font-weight: 600; text-align: left; background: transparent; border: 0;
+  border-radius: var(--r-card); scroll-margin-top: 16px; }
+.epic button:hover, .epic button[aria-expanded="true"] { background: var(--surface); }
+.epic button[aria-expanded="true"] { border-radius: var(--r-card) var(--r-card) 0 0; }
+.epic button[aria-expanded="true"] svg { transform: rotate(180deg); }
+.epic-week { font: 500 15px/1.3 var(--body); color: var(--muted); }
+.epic-name { font: 600 19px/1.2 var(--display); }
+.epic-name small { display: block; margin-top: 4px; color: var(--muted); font: 400 14px/1.35 var(--body); }
+.epic-panel { padding: 16px 19px 20px; border-top: 1px solid var(--hairline); }
+.epic-panel dl { margin: 0; font-size: 16px; }
+.epic-panel dt { font-weight: 600; }
+.epic-panel dd { margin: 3px 0 0; }
+.epic-panel dd + dt { margin-top: 13px; }
+
+.epic-week span { display: block; }
+.epic button svg { width: 22px; }
+.term { margin-bottom: 8px; }
+.tray p + p { margin-top: 8px; }
+.picture { margin: 17px auto 0; max-width: 340px; }
+.picture > svg, .picture > img { display: block; width: 100%; height: auto; background: var(--surface);
+  border: 1px solid var(--hairline); border-radius: var(--r-ctl); }
+.picture figcaption { margin-top: 6px; }
+.scene { stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: var(--card); }
+.scene * { vector-effect: non-scaling-stroke; }
+.sheet { fill: var(--surface); }
+.light { fill: var(--accent); }
+.line { fill: none; }
+.device-mark { width: 100%; height: 100%; }
+.goal-line { margin: -12px 0 24px; }
+.framework { display: grid; grid: auto / minmax(0,1fr) minmax(0,1fr); align-items: center; gap: clamp(20px,5vw,64px); }
+.framework figure { border: 1px solid var(--hairline); border-radius: var(--r-card); background: var(--card); padding: clamp(12px,3vw,28px); }
+.framework svg { display: block; width: 100%; max-width: 410px; height: auto; margin: auto; }
+.framework text { fill: var(--ink); font: 600 21px var(--display); text-anchor: middle; }
+.framework .loop-note { fill: var(--muted); font: 16px var(--body); }
+.framework .stamp { font: 600 15px var(--body); }
+.framework dl { margin: 0; display: grid; gap: 11px; }
+.framework dl div { border-bottom: 1px solid var(--hairline); padding-bottom: 11px; }
+.framework dt { font-weight: 600; }
+.framework dd { margin: 0; }
+@media (min-width: 861px) and (max-width: 1199px) { .epics { grid: auto-flow / minmax(0,1fr); } }
+@media (max-width: 860px) {
+  main { grid: auto-flow / minmax(0,1fr); }
+  .l-hero, .version, .roadmap, .method { grid-area: auto; }
+}
+@media (max-width: 640px) {
+  .epics, .trays, .framework { grid: auto-flow / minmax(0,1fr); }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="l-top">
+  <span class="l-brand"><span class="mark" aria-hidden="true">{{MARK_SVG}}</span><span class="l-wm">{{BUSINESS_NAME}}</span></span>
+  <span class="l-stamp"><strong class="l-week">Week 13</strong><span class="l-date">{{DATE}}</span></span>
+</header>
+<main>
+<section class="l-hero" aria-labelledby="h-top">
+  <p class="l-eyebrow">Week 13 · Product requirements document (PRD)</p>
+  <h1 id="h-top">{{BUSINESS_NAME}} PRD walkthrough</h1>
+  <p class="l-lead">Eight epics, one big piece of the app each week. Each has a done test, a check you can try and see.</p>
+  <p class="audience">{{AUDIENCE}}</p>
+  <!-- only if: the vault has a customer's exact words -->
+  <blockquote class="customer"><p>“{{QUOTE}}”</p><cite>{{ROLE}}</cite></blockquote>
+  <!-- end only if -->
+  <!-- only if: there is no quote in the vault -->
+  <p class="customer">To find out: what a customer said about the problem</p>
+  <!-- end only if -->
+</section>
+<section class="version" aria-labelledby="h-version">
+  <h2 id="h-version">What version 1 does</h2>
+  <div class="trays">
+    <div class="tray"><h3>New for members</h3>
+      <p class="term">A feature is one thing the app lets a member do. A journey is the steps they take to do it.</p>
+      <ol>
+        <!-- repeat: one per agreed feature, up to three -->
+        <li><a href="#open-epic-{{CARD}}">{{FEATURE}}</a></li>
+        <!-- end repeat -->
+      </ol>
+    </div>
+    <div class="tray"><h3>The base app</h3><p>The starting app comes with {{BASE}}.</p></div>
+    <div class="tray"><h3>By hand or later</h3>
+      <!-- only if: work stays by hand -->
+      <p><strong>By hand</strong><br>{{MANUAL}}</p>
+      <!-- end only if -->
+      <!-- only if: work waits for a later version -->
+      <p><strong>Later</strong><br>{{LATER}}</p>
+      <!-- end only if -->
+    </div>
+  </div>
+</section>
+<section class="roadmap" aria-labelledby="h-epics">
+  <h2 class="section-title" id="h-epics">Eight epics</h2>
+  <ol class="epics">
+    <li class="epic">
+      <h3><button type="button" id="open-epic-1" aria-expanded="false" aria-controls="epic-1">
+        <span class="epic-week">Epic 1<span>Week 14</span></span>
+        <span class="epic-name">Building from the CoEngineers base app</span>
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg>
+      </button></h3>
+      <div class="epic-panel" id="epic-1" hidden>
+        <dl><dt>What it delivers</dt><dd>{{DELIVERS_1}}</dd><dt>Done test</dt><dd>{{TEST_1}}</dd></dl>
+      </div>
+    </li>
+    <li class="epic">
+      <h3><button type="button" id="open-epic-2" aria-expanded="true" aria-controls="epic-2">
+        <span class="epic-week">Epic 2<span>Week 15</span></span>
+        <span class="epic-name">First journey</span>
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg>
+      </button></h3>
+      <div class="epic-panel" id="epic-2">
+        <dl><dt>What it delivers</dt><dd>{{DELIVERS_2}}</dd><dt>Done test</dt><dd>{{TEST_2}}</dd></dl>
+        <figure class="picture">
+          <svg viewBox="0 0 260 218" role="img" aria-label="A hand checks a step on a phone">
+            <g class="scene">
+              <path class="line" d="M25 181h210"/>
+              <g transform="rotate(-7 120 108)">
+                <rect x="65" y="21" width="109" height="174" rx="14"/>
+                <rect class="sheet" x="72" y="29" width="95" height="157" rx="9"/>
+                <path class="line" d="M107 36h26m-26 141h26"/>
+                <rect x="81" y="49" width="77" height="109" rx="6"/>
+                <rect class="light" x="90" y="90" width="18" height="18" rx="4"/>
+                <path class="line" d="m94 99 4 4 6-8m12 0h26m-26 8h18m-43 18h52m-52 10h34"/>
+              </g>
+              <path d="m199 218-25-24c-7-7-15-9-24-17l-15-16c-4-5 0-10 5-8l13 7-35-44c-5-7 2-13 8-7l29 31-6-12c-3-7 4-11 9-5l10 12-4-9c-2-6 4-9 9-4l11 12c-1-8 5-9 10-3l11 15c7 10 5 24 13 32l18 17"/>
+              <path class="sheet" d="m190 204 29-27 31 24v17h-48z"/>
+              <path class="line" d="m201 200 11-11"/>
+            </g>
+            <foreignObject x="89" y="55" width="28" height="28" transform="rotate(-7 120 108)">
+              <span xmlns="http://www.w3.org/1999/xhtml" class="mark device-mark" aria-hidden="true">{{MARK_SVG}}</span>
+            </foreignObject>
+          </svg>
+          <figcaption>{{FIRST_SCREEN}}</figcaption>
+        </figure>
+      </div>
+    </li>
+    <li class="epic">
+      <h3><button type="button" id="open-epic-3" aria-expanded="false" aria-controls="epic-3">
+        <span class="epic-week">Epic 3<span>Week 16</span></span>
+        <span class="epic-name">Next journey</span>
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg>
+      </button></h3>
+      <div class="epic-panel" id="epic-3" hidden>
+        <dl><dt>What it delivers</dt><dd>{{DELIVERS_3}}</dd><dt>Done test</dt><dd>{{TEST_3}}</dd></dl>
+        <figure class="picture">
+          <svg viewBox="0 0 260 204" role="img" aria-label="Two steps of a journey on a laptop beside a notebook">
+            <g class="scene">
+              <path class="line" d="M14 165h232"/>
+              <rect x="25" y="33" width="173" height="117" rx="7"/>
+              <rect class="sheet" x="32" y="40" width="159" height="102" rx="3"/>
+              <rect x="47" y="57" width="50" height="68" rx="5"/>
+              <rect x="129" y="57" width="50" height="68" rx="5"/>
+              <path class="line" d="M55 99h32m-32 10h20m28-18h19m-6-6 6 6-6 6m14 8h32m-32 10h19"/>
+              <circle class="light" cx="153" cy="79" r="11"/>
+              <path class="line" d="m147 79 4 4 7-8"/>
+              <path d="M25 148h173l14 11c0 3-3 6-8 6H21c-6 0-10-4-10-6z"/>
+              <path class="sheet" d="M88 148h45l5 8H83z"/>
+              <g transform="rotate(13 212 144)">
+                <rect x="191" y="115" width="41" height="62" rx="3"/>
+                <path class="line" d="M198 113v8m9-8v8m9-8v8m9-8v8m-27 14h25m-25 9h20m-20 9h23"/>
+              </g>
+            </g>
+            <foreignObject x="57" y="63" width="28" height="28">
+              <span xmlns="http://www.w3.org/1999/xhtml" class="mark device-mark" aria-hidden="true">{{MARK_SVG}}</span>
+            </foreignObject>
+          </svg>
+          <figcaption>{{NEXT_SCREEN}}</figcaption>
+        </figure>
+      </div>
+    </li>
+    <li class="epic">
+      <h3><button type="button" id="open-epic-4" aria-expanded="false" aria-controls="epic-4">
+        <span class="epic-week">Epic 4<span>Week 17</span></span>
+        <span class="epic-name">Payments and access</span>
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg>
+      </button></h3>
+      <div class="epic-panel" id="epic-4" hidden>
+        <dl><dt>What it delivers</dt><dd>{{DELIVERS_4}}</dd><dt>Done test</dt><dd>{{TEST_4}}</dd></dl>
+      </div>
+    </li>
+    <li class="epic">
+      <h3><button type="button" id="open-epic-5" aria-expanded="false" aria-controls="epic-5">
+        <span class="epic-week">Epic 5<span>Week 18</span></span>
+        <span class="epic-name">Test every feature</span>
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg>
+      </button></h3>
+      <div class="epic-panel" id="epic-5" hidden>
+        <dl><dt>What it delivers</dt><dd>{{DELIVERS_5}}</dd><dt>Done test</dt><dd>{{TEST_5}}</dd></dl>
+      </div>
+    </li>
+    <li class="epic">
+      <h3><button type="button" id="open-epic-6" aria-expanded="false" aria-controls="epic-6">
+        <span class="epic-week">Epic 6<span>Week 19</span></span>
+        <span class="epic-name">Staging<small>A private copy online for testing</small></span>
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg>
+      </button></h3>
+      <div class="epic-panel" id="epic-6" hidden>
+        <dl><dt>What it delivers</dt><dd>{{DELIVERS_6}}</dd><dt>Done test</dt><dd>{{TEST_6}}</dd></dl>
+      </div>
+    </li>
+    <li class="epic">
+      <h3><button type="button" id="open-epic-7" aria-expanded="false" aria-controls="epic-7">
+        <span class="epic-week">Epic 7<span>Week 20</span></span>
+        <span class="epic-name">Hardening<small>Making the app safer and faster</small></span>
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg>
+      </button></h3>
+      <div class="epic-panel" id="epic-7" hidden>
+        <dl><dt>What it delivers</dt><dd>{{DELIVERS_7}}</dd><dt>Done test</dt><dd>{{TEST_7}}</dd></dl>
+      </div>
+    </li>
+    <li class="epic">
+      <h3><button type="button" id="open-epic-8" aria-expanded="false" aria-controls="epic-8">
+        <span class="epic-week">Epic 8<span>Week 21</span></span>
+        <span class="epic-name">Production<small>The app live at your own address</small></span>
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg>
+      </button></h3>
+      <div class="epic-panel" id="epic-8" hidden>
+        <dl><dt>What it delivers</dt><dd>{{DELIVERS_8}}</dd><dt>Done test</dt><dd>{{TEST_8}}</dd></dl>
+      </div>
+    </li>
+  </ol>
+</section>
+<section class="method" aria-labelledby="h-method">
+  <h2 class="section-title" id="h-method">How each epic is built</h2>
+  <p class="goal-line">A goal is a short note of what will be built and its done test.</p>
+  <div class="framework">
+    <figure>
+      <svg viewBox="0 0 360 271" role="img" aria-label="Each week, go from Session to Questions to Goal. Say yes, then Run. Return to Session for the next epic.">
+        <g class="scene">
+          <rect x="6" y="6" width="121" height="71" rx="12"/>
+          <rect x="233" y="6" width="121" height="71" rx="12"/>
+          <rect x="233" y="182" width="121" height="81" rx="12"/>
+          <rect x="6" y="182" width="121" height="81" rx="12"/>
+          <path class="line" d="M140 41h79m-8-7 8 7-8 7m83 42v76m-7-8 7 8 7-8m-81 64h-79m8-7-8 7 8 7M65 166V91m-7 8 7-8 7 8"/>
+          <rect class="sheet" x="271" y="226" width="46" height="25" rx="5" transform="rotate(-7 294 239)"/>
+        </g>
+        <text x="66" y="49">Session</text><text x="294" y="49">Questions</text>
+        <text x="294" y="215">Goal</text><text class="stamp" x="294" y="244" transform="rotate(-7 294 239)">yes</text>
+        <text x="66" y="230">Run</text>
+        <text class="loop-note" x="180" y="124">every week,</text><text class="loop-note" x="180" y="148">epics 1 to 8</text>
+      </svg>
+    </figure>
+    <dl>
+      <div><dt>Session</dt><dd>Read the epic and sum it up.</dd></div>
+      <div><dt>Questions</dt><dd>Agree the details in up to two rounds.</dd></div>
+      <div><dt>Goal</dt><dd>Read the goal and say yes to approve it.</dd></div>
+      <div><dt>Run</dt><dd>Build the app, test it and show it working.</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+</div>
+<script>
+(function () {
+  const fonts = document.getElementById('page-fonts');
+  if (fonts.getAttribute('href').startsWith('https://fonts.googleapis.com/')) fonts.removeAttribute('type');
+  const toggles = document.querySelectorAll('.epic button');
+  function setOpen(button, open) {
+    document.getElementById(button.getAttribute('aria-controls')).hidden = !open;
+    button.setAttribute('aria-expanded', String(open));
+  }
+  function followEpicLink() {
+    const button = Array.from(toggles).find((item) => location.hash === '#' + item.id);
+    if (button) {
+      setOpen(button, true);
+      button.focus();
+    }
+  }
+  toggles.forEach((button) => {
+    button.addEventListener('click', () => setOpen(button, button.getAttribute('aria-expanded') === 'false'));
+  });
+  document.querySelectorAll('.tray a').forEach((link) => {
+    link.addEventListener('click', () => {
+      if (location.hash === link.hash) followEpicLink();
+    });
+  });
+  window.addEventListener('hashchange', followEpicLink);
+  followEpicLink();
+})();
+</script>
+</body>
+</html>

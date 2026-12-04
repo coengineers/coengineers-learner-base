@@ -1,0 +1,22 @@
+{
+  "title": "Base app member checks",
+  "sentence": "Sign in as each test member and check their account.",
+  "screens": ["docs/epics/example/screens/", "docs/epics/example/screens-b/"],
+  "sections": [
+    {
+      "title": "Inside your app",
+      "lines": [
+        "Each test member has their own account page.",
+        "The account page only shows the signed-in member's details."
+      ]
+    }
+  ],
+  "doneTest": "Each test member can sign in and open their own account.",
+  "result": "Passed",
+  "date": "2026-12-03",
+  "checks": [
+    { "name": "Member A can open My account", "result": "Passed" },
+    { "name": "Member B can open My account", "result": "Passed" }
+  ],
+  "learnt": ["Two test members let us check what each of them sees."]
+}

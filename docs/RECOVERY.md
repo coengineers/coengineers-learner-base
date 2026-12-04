@@ -1,4 +1,19 @@
-# Recovery: local proof and production limits
+# How to go back
+
+If an update breaks your app, tell Claude Code what happened and which copy you are using. The saved version lets Claude Code put the earlier app back. Try the same journey once the address answers again.
+
+```sh
+node scripts/deploy-hosted.mjs back --target staging --yes
+node scripts/deploy-hosted.mjs back --target production --yes
+```
+
+Claude Code uses the command for the copy you chose. Your app keeps the current address. Database changes and payments stay as they are.
+
+Before each live database change, Claude Code saves a private backup in `.local/backups/`. Keep it safe. A database backup contains member records and file listings. Saved files need their own backup for recovery.
+
+If members have used the app since the backup, restoring it can lose their work. Ask Claude Code to check what changed. A new database change can repair the issue and keep newer records. If you need the backup, first try restoring it into a separate database and check sign-in, member access and the affected journey before anyone touches live data.
+
+## Developer recovery drill
 
 ## Verified local drill
 
@@ -7,24 +22,24 @@ On 20 September 2026, `scripts/recovery-drill.mjs` completed a real backup/reset
 The drill:
 
 1. Refused the canonical project, missing confirmation, non-loopback API, unexpected project identity, non-candidate copy, unfamiliar email domains or pre-existing storage objects.
-2. Created a synthetic account, saved its profile and uploaded a known private text file.
+2. Created a test account, saved its profile and uploaded a known private text file.
 3. Exported authentication and application data with `pg_dump`; saved file bytes separately with a SHA-256 digest. A database dump alone cannot recover object contents.
 4. Reset only the confirmed fixture. Verified that accounts, profiles and storage metadata were empty. Versioned migrations rebuilt application tables, RLS policies and the private bucket.
 5. Restored identity/profile data transactionally, then signed in using the original password and confirmed the same account ID and profile name.
 6. Re-uploaded the backed-up file through the authenticated owner's storage client and compared its downloaded SHA-256 digest.
-7. Verified that the original synthetic reviewer could also sign in, but could not read the restored account's profile or file. Anonymous file access remained denied.
-8. Removed the successful drill's synthetic account and file. Retained private backups for inspection, outside Git.
+7. Verified that the original test reviewer could also sign in, but could not read the restored account's profile or file. Anonymous file access remained denied.
+8. Removed the successful drill's test account and file. Retained private backups for inspection, outside Git.
 
 The first attempt failed because the local `postgres` role does not own provider authentication tables. The corrected drill restores through `supabase_admin` inside the validated local Docker container. The password is taken from that container's environment without printing or passing its value through command arguments. The complete drill was repeated successfully; the failed attempt is not counted as a pass.
 
 ## Reproduce safely
 
-This is a destructive test harness, not a general backup utility. Use only a separately provisioned, disposable synthetic candidate fixture. Never use it on a learner's working business copy, even if that copy happens to pass the guards.
+This is a destructive test harness, not a general backup utility. Use only a separately provisioned, disposable test copy. Never use it on a learner's working business copy, even if that copy happens to pass the guards.
 
 Start that fixture's Supabase services, run its local setup, then from the canonical source run:
 
 ```sh
-node scripts/recovery-drill.mjs /absolute/path/to/synthetic-fixture learner-0123456789 --confirm-synthetic-reset
+node scripts/recovery-drill.mjs /absolute/path/to/test-copy learner-0123456789 --confirm-test-reset
 ```
 
 Replace both example arguments with the actual fixture path and its `project_id`. The explicit project argument must match its configuration and Docker label. The script refuses the canonical preview's project and API port. Four negative-control tests cover missing confirmation and invalid/canonical project arguments.
