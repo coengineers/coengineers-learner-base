@@ -5,8 +5,9 @@
 // { "click": { "text": "Order again", "index": 0 } }. Each step starts at its path.
 
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { dirname, join, resolve } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
+import { renderPage } from "./screens-page.mjs";
 import { openChromium } from "./chromium.mjs";
 import {
   hostedSettings,
@@ -249,27 +250,23 @@ async function captureScreens(address, stepsPath, out, member) {
   }
 }
 
-function escapeHtml(value) {
-  return value.replaceAll("—", "-").replace(
-    /[&<>"']/g,
-    (character) =>
-      ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;",
-      })[character],
-  );
-}
-
-async function embeddedFonts() {
+async function embeddedFonts(theme) {
+  const families = [theme.displayFont, theme.bodyFont]
+    .flatMap((stack) => stack.split(","))
+    .map((family) =>
+      family
+        .trim()
+        .replace(/^["']|["']$/g, "")
+        .toLowerCase(),
+    );
   const css = await readFile(
     new URL("../apps/web/src/styles.css", import.meta.url),
     "utf8",
   );
   const faces = await Promise.all(
     [...css.matchAll(/@font-face\s*\{[^}]*\}/g)].map(async ([face]) => {
+      const family = face.match(/font-family:\s*["']?([^;"']+)/i)?.[1];
+      if (!families.includes(family?.trim().toLowerCase())) return "";
       const localFont = face.match(/url\(["']?(\/[\w./-]+\.woff2)["']?\)/);
       if (!localFont) return "";
       const font = await readFile(
@@ -320,7 +317,7 @@ async function buildPage(pagePath, out) {
     Error(
       "The page would be 10 MB or more. Use smaller screenshots and try again.",
     );
-  const figures = [];
+  const captures = [];
   for (const path of folders) {
     const folder = resolve(path);
     const screens = await readJson(
@@ -344,90 +341,19 @@ async function buildPage(pagePath, out) {
       });
       imageBytes += Math.ceil(png.length / 3) * 4;
       if (imageBytes >= maxBytes) throw tooLarge();
-      figures.push(
-        '<figure><img src="data:image/png;base64,' +
-          png.toString("base64") +
-          '" alt="' +
-          escapeHtml(name.replaceAll("-", " ")) +
-          '"><figcaption>' +
-          escapeHtml(caption) +
-          "</figcaption></figure>",
-      );
+      captures.push({ name, caption, png });
     }
   }
   const { brand } = await import("../apps/web/src/brand.ts");
-  const theme = Object.entries(brand.theme)
-    .map(([name, value]) => {
-      const property = name.replace(
-        /[A-Z]/g,
-        (letter) => "-" + letter.toLowerCase(),
-      );
-      return "--" + property + ":" + value.replaceAll("<", "\\3c ") + ";";
-    })
-    .join("");
-  const checks = page.checks.map(
-    ({ name, result }) =>
-      "<li>" +
-      escapeHtml(name) +
-      " <strong>" +
-      escapeHtml(result) +
-      "</strong></li>",
-  );
-  const learnt = page.learnt.map((item) => "<li>" + escapeHtml(item) + "</li>");
-
-  const extraSections = sections.map(
-    ({ title, lines }) =>
-      '<section class="details"><h2>' +
-      escapeHtml(title) +
-      "</h2>" +
-      lines.map((line) => "<p>" + escapeHtml(line) + "</p>").join("") +
-      "</section>",
-  );
-
-  const html = `<!doctype html>
-<html lang="en-GB">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'">
-  <title>${escapeHtml(page.title)}</title>
-  <style>
-    ${await embeddedFonts()}
-    :root { ${theme} }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--canvas); color: var(--text); font: 1rem/1.6 var(--body-font); overflow-wrap: anywhere; }
-    main { width: min(100% - 2rem, 72rem); margin: 0 auto; padding: 2rem 0 4rem; }
-    header { background: var(--chrome); border-top: 4px solid var(--accent); border-radius: 18px; padding: clamp(1.25rem, 4vw, 3rem); }
-    section { margin-top: 2rem; }
-    h1, h2 { font-family: var(--display-font); font-weight: 550; line-height: 1.15; margin: 0 0 0.75rem; }
-    h1 { font-size: clamp(2rem, 5vw, 3.5rem); }
-    h2 { font-size: 1.6rem; }
-    p { margin: 0 0 0.75rem; }
-    header p { color: var(--muted); margin: 0; }
-    figure, .details { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; margin: 0 0 1rem; overflow: hidden; }
-    img { display: block; width: 100%; height: auto; }
-    figcaption, .details { padding: clamp(1rem, 3vw, 1.5rem); }
-    figcaption { border-top: 1px solid var(--line); }
-    ul { margin: 0; padding-left: 1.4rem; }
-    li + li { margin-top: 0.5rem; }
-    strong { color: var(--accent-ink); }
-    time { color: var(--muted); }
-  </style>
-</head>
-<body>
-  <main>
-    <header><h1>${escapeHtml(page.title)}</h1><p>${escapeHtml(page.sentence)}</p></header>
-    <section><h2>The journey</h2>${figures.join("\n")}</section>
-    ${extraSections.join("\n")}
-    <section class="details"><h2>Done test</h2><p>${escapeHtml(page.doneTest)}</p>
-      <strong>${escapeHtml(page.result)}</strong> <time datetime="${page.date}">${page.date}</time>
-    </section>
-    <section class="details"><h2>Checks</h2><ul>${checks.join("\n")}</ul></section>
-    <section class="details"><h2>What I learnt</h2><ul>${learnt.join("\n")}</ul></section>
-  </main>
-</body>
-</html>
-`;
+  const week = /^week-(\d+)\.html$/i.exec(basename(out))?.[1];
+  const html = await renderPage({
+    page,
+    sections,
+    captures,
+    brand,
+    fonts: await embeddedFonts(brand.theme),
+    week,
+  });
   if (Buffer.byteLength(html) >= maxBytes) throw tooLarge();
   await mkdir(dirname(out), { recursive: true });
   await writeFile(out, html);

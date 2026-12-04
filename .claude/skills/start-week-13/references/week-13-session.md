@@ -40,7 +40,15 @@ A file missing: ask in round 1 for what it would hold, with a proposal from the 
 
 "Here's your PRD walkthrough." Then the way of working, in one line: "From Week 14, each epic is built the same way: a session where I read the epic and sum it up, up to two rounds of questions, a goal (a short note of what will be built and its done test) that you approve with a yes, then the run, where Claude Code (the part of the Claude desktop app that works on the files on your computer) builds it, tests it and shows it to you working." If Build Now is linked: "To save it in Build Now later, copy this page's link and paste it here." Then, in the same reply, go straight to the save (turn 4). If they ask for a change, make it and show the save again.
 
-One page, in the founder's look, with their mark in the header. No code file names, tools or service names: those come in Weeks 14 to 21.
+If they need the steps to share the page for Build Now: "To share it, press **Share**, then under **General access** choose **Anyone with the link**, then **Copy link** and paste the link here." If that option is missing: "If **Anyone with the link** isn't offered, the page stays private: copy its link from **Share** anyway and paste it here. It is saved as it is."
+
+Start from the built page in `references/week-13-page.html`. Read it now and copy it whole: keep every section, class, size and script. Then fill it:
+
+- The colours and fonts at its top from `design.md`, and the mark from `mark.svg` in every mark spot.
+- Every `{{...}}` slot with the founder's words, by the guide at its top. Repeat or remove the marked blocks. Leave no slot, hint or comment.
+- The picture: their own photo if they attached one and it can sit in the page itself; otherwise keep the drawn picture. Never a link to an image or another website.
+
+Keep code file names, tools and service names for Weeks 14 to 21. The walkthrough holds the following.
 
 1. **Hero:** who the app is for and the problem, with a customer's exact words from the vault (no name). No quote in the vault: "To find out: what a customer said about the problem".
 2. **Version 1:** three short groups, side by side and stacked at phone width: what members will do (three things at most); what the base app already does (sign-in and accounts, a profile, a Home screen, private files and the look); what stays by hand or waits.

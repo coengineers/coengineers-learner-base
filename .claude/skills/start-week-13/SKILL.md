@@ -28,6 +28,8 @@ Before your first reply, read these four files, silently:
 
 Then do the reads the week's file lists and run its five turns: open, agree, build, save, Build Now. Then the close line.
 
+The page is built already: at the build turn, read `references/week-13-page.html`, copy it whole and fill it.
+
 This week the founder finishes with:
 
 - The plan for their app, in eight epics with a done test for each.
