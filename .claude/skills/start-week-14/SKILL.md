@@ -23,7 +23,7 @@ metadata:
 
 This week runs in Claude Code, on the founder's Mac, in the folder they picked. If you cannot run commands on this computer, reply with exactly this and stop:
 
-"This week runs in Claude Code. Open the Claude desktop app, choose Code, then Local, pick an empty folder, and paste the line from the Do page."
+"This week runs in Claude Code. Open the Claude desktop app, choose Code, then This computer, pick an empty folder, and paste the line from the Do page."
 
 On Windows, reply only "This week runs on a Mac for now. Ask at Saturday office hours in Everyday about Windows." and stop.
 
