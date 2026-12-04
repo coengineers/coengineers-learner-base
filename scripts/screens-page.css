@@ -122,6 +122,42 @@ ul {
   width: 100%;
   height: auto;
 }
+.picture > .bar,
+.frame > .bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--hairline);
+}
+.dots {
+  display: flex;
+  gap: 6px;
+}
+.dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--hairline);
+}
+.address {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 10px;
+  border-radius: 7px;
+  background: var(--card);
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.browser {
+  border-radius: 12px;
+}
 .environments {
   background: var(--surface);
   padding: clamp(18px, 3vw, 36px);
@@ -152,8 +188,27 @@ ul {
   font-size: 15px;
 }
 .environment-box[aria-current="step"] {
-  border-color: var(--accent);
-  background: var(--accent-soft);
+  border-color: var(--brand);
+  background: var(--brand);
+  color: var(--on-brand);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--brand) 18%, transparent);
+}
+.environment-box[aria-current="step"] strong {
+  color: inherit;
+}
+.current .data-tag {
+  border: 2px solid var(--brand);
+  color: var(--heading);
+  font-weight: 600;
+}
+.later .environment-box {
+  border-style: dashed;
+  border-color: var(--field);
+  background: var(--surface);
+}
+.later .environment-box strong,
+.later .data-tag {
+  color: var(--muted);
 }
 .environments li + li {
   margin-top: 24px;

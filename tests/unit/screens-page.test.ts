@@ -80,3 +80,61 @@ it("renders folders in order and escapes section text before the done test", () 
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+it("shows the address the screenshots came from above each picture", () => {
+  mkdirSync(".local", { recursive: true, mode: 0o700 });
+  const dir = mkdtempSync(".local/screens-address-");
+  try {
+    const example = JSON.parse(
+      readFileSync("docs/epics/example/page.json", "utf8"),
+    );
+    const screens = join(dir, "screens");
+    mkdirSync(screens);
+    writeFileSync(
+      join(screens, "screens.json"),
+      JSON.stringify([{ file: "01-home.png", name: "home", caption: "Home" }]),
+    );
+    writeFileSync(
+      join(screens, "01-home.png"),
+      Buffer.from(
+        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACklEQVR4nGNgAAIAAAUAAen63NgAAAAASUVORK5CYII=",
+        "base64",
+      ),
+    );
+    const build = (extra: object) => {
+      const page = join(dir, "page.json");
+      const out = join(dir, "week-19.html");
+      writeFileSync(page, JSON.stringify({ ...example, screens, ...extra }));
+      const result = spawnSync(
+        process.execPath,
+        ["scripts/screens.mjs", "--page", page, "--out", out],
+        { encoding: "utf8", timeout: 5000 },
+      );
+      return { result, html: () => readFileSync(out, "utf8") };
+    };
+    const bar = '<span class="address">app-staging.example.test</span>';
+
+    // The hero is the first screen in a browser frame, and so is step one.
+    const framed = build({ address: "https://app-staging.example.test" });
+    expect(framed.result.status, framed.result.stderr).toBe(0);
+    expect(framed.html().split(bar)).toHaveLength(3);
+    expect(framed.html()).toContain('<figure class="picture browser">');
+
+    // With environments the hero is the drawing, its current step showing the address.
+    const drawn = build({
+      address: "https://app-staging.example.test/",
+      environments: { current: "staging" },
+    });
+    expect(drawn.result.status, drawn.result.stderr).toBe(0);
+    expect(drawn.html()).toContain(
+      '<li class="current"><div class="environment-box" aria-current="step"><strong>Staging, private</strong><span>app-staging.example.test</span>',
+    );
+    expect(drawn.html().split(bar)).toHaveLength(2);
+
+    const wrong = build({ address: "http://app-staging.example.test/home" });
+    expect(wrong.result.status).toBe(1);
+    expect(wrong.result.stderr).toContain("starting https://");
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
