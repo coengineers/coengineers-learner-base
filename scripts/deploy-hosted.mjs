@@ -51,7 +51,7 @@ const liveKeyFile = ".prod.vars";
 const descriptions = {
   check: "Check the tools, your sign-ins and this copy's settings.",
   "key-file": "Open a private file for you to paste your key into.",
-  login: "Open Cloudflare so you can sign in and press Allow.",
+  login: "Open Cloudflare: tick your account, press Review permissions, then allow it on the next screen.",
   plan: "Show what the database and app steps will change.",
   create: "Make a separate Supabase database and set up email sign-in.",
   database: "Apply this app's database changes to this copy.",
