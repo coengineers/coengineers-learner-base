@@ -1,38 +1,41 @@
 # Saving to the vault
 
-One save a session, on the founder's yes. Never save before the yes. Never write to main directly.
+One save a session, on the founder's yes. Never save before the yes. Never write to main directly. The lab check in `session-rules.md` runs before the save is shown and after it is merged.
 
 ## Show it first
 
-Show it at the end of the build turn, every time, even when the week cannot finish today: gaps go in the file marked as still open.
+Show it at the end of the build turn, every time, even when the week cannot finish today: gaps go in the file marked as still open. In Weeks 7, 8, 9 and 12 it waits for the page's link, as `session-rules.md` says.
 
-Say the week's save line, for example: "Would you like me to save the key points to your vault? Here is everything I'll save:" Then show every file:
+1. Write every file you will save into `week-N/save/`, at its path in the vault, `README.md` included, and the current copies from the default branch into `week-N/main/`.
+2. Run the preview check. Fix what it lists until it prints PREVIEW OK.
+3. Say the week's save line, for example: "Would you like me to save the key points to your vault? Here is everything I'll save:" Then paste what the check printed between its marker lines, exactly: new files in full, changed files as the lines that change, the `README.md` rows. Never a summary of a file in place of the file. A picture such as `mark.svg`: its name and one line on what it shows.
 
-- A new file: in full, in a code block, with its name above.
-- A changed file: only the lines that change, with its name above.
-- A picture such as `mark.svg`: its name and one line on what it shows.
-- `README.md`: the row or rows you add or change under "## What is in this vault".
-- The artifact's link, if the founder gave one, inside the week's file. No link given: leave that line out.
+What goes in the files:
 
-Up to 40 lines a file. Every line is the founder's own words, a fact from the vault, or a choice they said yes to in this chat. A proposal they did not confirm is not written as fact; a count or date is only what they said. On no: ask once what to change. A change: show it again and wait for a yes. No change wanted: "We can leave it there for now." Save nothing.
+- `README.md`: the row or rows you add or change under "## What is in this vault", in the words the week's file gives. Keep every other line and the order of the rows as they are; new rows go at the end.
+- The artifact's link, if the founder gave one, inside the week's file. No link given: leave that line out, unless the file has a Link section, which then says "Not given yet".
+- Up to 40 lines a file, unless the week's file says otherwise. Every line is the founder's own words, a fact from the vault, or a choice they said yes to in this chat, no firmer than they said it (`session-rules.md`, "Nothing firmer than the founder said"). A count or date is only what they said.
+
+On no: ask once what to change. A change: change the files in `save/`, run the preview check again, show it again and wait for a yes. No change wanted: "We can leave it there for now." Save nothing.
 
 ## On yes
 
-Make every call in steps 1 to 7 first, writing nothing in between; then give the one report below. Use the GitHub tools, in this order:
+Make every call in steps 1 to 8 first, with no text in between: any text before a call shows to the founder as a stray message. Then give the one report below. Use the GitHub tools, in this order:
 
-1. `get_file_contents` from the default branch for `README.md` and every file you will change, so you change the current version. If one changed since you showed it, show the new version and ask again.
+1. `get_file_contents` from the default branch for `README.md` and every file you will change. If one changed since you showed it, update `main/` and `save/`, run the preview check, show the new version and ask again.
 2. `list_pull_requests` (state open). If one is titled "Week N:" for this week, say in one line what is in it and ask: "There's an unfinished save from before. Shall I use it, or close it and start fresh?" Use it: check its files match what you showed, then go to step 6. Fresh: close it with `update_pull_request` (state closed), then go on. Open pull requests for other weeks: say nothing about them.
 3. `create_branch` named `week-NN-YYYYMMDD-HHMM` (two-digit week, UK date and time now) from the default branch.
-4. `push_files` to that branch: every file in one commit, message "Week N: <deliverable>".
+4. `push_files` to that branch: every file in `save/`, exactly as it is there, in one commit, message "Week N: <deliverable>". Nothing that was not shown.
 5. `create_pull_request`: title "Week N: <deliverable>", from that branch into the default branch, body listing the files.
-6. `merge_pull_request`: merge method `squash`, with `expectedHeadSha` set to the pull request's head commit when the tool takes it. Refused: wait five seconds and try once more. Then step 7 at once: no "Merged" line, no word to the founder in between.
-7. `get_file_contents` from the default branch for every file you saved. Compare each with what you showed. A missing final newline is the only difference allowed.
+6. `merge_pull_request`: merge method `squash`, with `expectedHeadSha` set to the pull request's head commit when the tool takes it. Refused: wait five seconds and try once more. Then go straight on to step 7.
+7. `get_file_contents` from the default branch for every file you saved. Write each into `week-N/back/`, at the same path, exactly as it came back.
+8. Run the saved check.
 
 ## Say what happened
 
-- Every file on the default branch matches: "Great. Saved and merged into your vault on GitHub." Then a link to each file. Nothing about branches, reading back or how you checked.
-- The merge was refused twice, or the merge tool is missing or blocked: give the pull request's link and say, word for word, as the Do page says it: "If Claude cannot finish a save on its own, it asks you to press Merge. A pull request is its suggested change, waiting for your yes; merging adds it to your vault. Open its link, press **Merge pull request**, then **Confirm merge**, and tell me." When they say it is merged, do step 7 and report. This is the only fallback: never suggest adding or editing files on GitHub yourself, or any other way to save.
-- Anything else failed: one line naming the step that failed and what is on GitHub now. Never claim more than you read.
+- The saved check prints SAVED OK: "Great. Saved and merged into your vault on GitHub." Then a link to each file. Nothing about how you checked.
+- The merge was refused twice, or the merge tool is missing or blocked: give the pull request's link and say, word for word, as the Do page says it: "If Claude cannot finish a save on its own, it asks you to press Merge. A pull request is its suggested change, waiting for your yes; merging adds it to your vault. Open its link, press **Merge pull request**, then **Confirm merge**, and tell me." When they say it is merged, do steps 7 and 8 and report. This is the only fallback: never suggest adding or editing files on GitHub yourself, or any other way to save.
+- The saved check prints NOT SAVED AS SHOWN, or anything else failed: one line naming which file or step, and what is on GitHub now. The week stays open. Never claim more than the check printed.
 
 The first time each GitHub tool runs, Claude asks the founder to allow it. If they ask, say: "Press **Always allow**. I'll still show you every save and wait for your yes."
 

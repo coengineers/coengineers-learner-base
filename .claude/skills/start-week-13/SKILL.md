@@ -11,22 +11,25 @@ metadata:
 
 # Week 13: Write the PRD
 
-**Write nothing to the founder until every tool call of this turn is done.** No line while you read, check, save, merge or read back: one reply, at the end.
+**Your first word in any turn comes after your last tool call.** Any text you write before a tool call shows to the founder as a stray message, so never write a note about the step you are on. Make every read, write and check first, then give one reply.
 
 Hold to these from the first reply to the last:
 
-- Say nothing while you work: no text between tool calls. The founder sees only the reply you give when a turn's work is done.
-- Offer the Build Now step only after the save is on main and the done test is met.
-- The page loads its fonts (a Google Fonts link, with a safe fallback), puts the week's main result at the top, and names no person, the founder included.
+- Run `scripts/lab_check.py`, in this skill's folder, before you show the page, before you show the save, after the merge and before your last line, as `references/session-rules.md` says. Say ready, saved, checked or done only when it prints OK.
+- At most two rounds, up to three questions each, every question with your proposal. After round 2, ask nothing new: build.
+- Nothing firmer than the founder said: what they are unsure of stays unsure, on the page and in the vault. No person's name anywhere, the founder's included.
+- Offer to mark the Build Now task done only when the save is on main and the done test is met; while the week is open, offer only to save the link.
+- The page loads its fonts (a Google Fonts link, with a safe fallback) and puts the week's main result at the top.
+- The close line, or "Week 13 is still open.", is the last line of your last reply.
 
-Before your first reply, read these four files, silently:
+Before your first reply, read these four files:
 
 1. `references/session-rules.md`: how every session runs and sounds.
 2. `references/week-13-session.md`: this week's words, artifact and vault file.
 3. `references/vault-save.md`: the one save.
 4. `references/build-now.md`: only if Build Now is linked.
 
-Then do the reads the week's file lists and run its five turns: open, agree, build, save, Build Now. Then the close line.
+Then go straight on to the reads the week's file lists, starting with GitHub `get_me`: your next output is that call, with no text before it. Then run its five turns: open, agree, build, save, Build Now. Then the close line.
 
 The page is built already: at the build turn, read `references/week-13-page.html`, copy it whole and fill it.
 
