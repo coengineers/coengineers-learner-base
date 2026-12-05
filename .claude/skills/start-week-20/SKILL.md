@@ -3,7 +3,7 @@ name: start-week-20
 description: "Runs Week 20, Epic 7: harden the app, in Claude Code. Use for start week 20. Checks members are kept apart and pages are quick, fixes the worst, re-checks on staging."
 license: Proprietary. CoEngineers apprenticeship use only.
 metadata:
-  version: "3.0.0"
+  version: "3.0.3"
   week: "W20"
   course: "Ship"
   author: "CoEngineers"
@@ -15,7 +15,7 @@ metadata:
 
 - The opening comes first, word for word; a request (Docker, the vault's address) is its last line.
 - At most two rounds of up to three questions, each with your proposal.
-- `scripts/lab_check.py` decides what you may say (`references/session-rules.md`, `references/code-save.md`): `page`, `app` and `preview` before you show them, `saved` and `app --after` after the save, `close` before your last line.
+- Follow `references/session-rules.md` and `references/code-save.md`. Run `scripts/lab_check.py` with `page`, `app` and `preview` before showing them, `before-push` on yes, `saved` and `app --after` after saving, and `close` before your last line.
 - Nothing firmer than what ran: a result from this computer is "on your computer"; a check you did not see pass is "Not passed yet".
 - The close line, or "Week 20 is still open.", is your last line.
 
@@ -96,9 +96,9 @@ Good means: both checks ran this week; each fix has its own staging re-check.
 
 ## 4. Save
 
-"Would you like me to save this week? Here is everything I'll save:"
+Prepare these files, then follow “Show both saves” in `references/code-save.md` before asking for a yes.
 
-- **In your vault:** exactly what the preview check prints: `hardening.md` and `what-i-learnt-epic-7.md` in full; the changed `## My app` line in `README.md`; two rows: `hardening.md` | What I checked and fixed before going live, and `what-i-learnt-epic-7.md` | What I built and learnt in epic 7.
+- **Vault files.** `hardening.md` and `what-i-learnt-epic-7.md` in full; the changed `## My app` line in `README.md`; two rows: `hardening.md` | What I checked and fixed before going live, and `what-i-learnt-epic-7.md` | What I built and learnt in epic 7.
 - **In your app:** every file the app check lists, one a line, by name, nothing grouped: the fixes and tests, `hosted.json` if it changed, each file in `docs/epics/epic-7/` (pictures included), `docs/week-20.html`, and `docs/vault.txt` if it is new.
 
 ```

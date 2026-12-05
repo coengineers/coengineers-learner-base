@@ -3,7 +3,7 @@ name: product-hardener
 description: "Runs Week 20 privacy and speed checks and fixes. Use in the Week 20 lab."
 license: Proprietary. CoEngineers apprenticeship use only.
 metadata:
-  version: "4.0.0"
+  version: "4.0.2"
   week: "W20"
   course: "Ship"
   author: "CoEngineers"

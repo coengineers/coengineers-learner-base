@@ -40,7 +40,7 @@ A file missing: ask in round 1 for what it would hold, with a proposal from the 
 
 "Here's your PRD walkthrough." Then the way of working, in one line: "From Week 14, each epic is built the same way: a session where I read the epic and sum it up, up to two rounds of questions, a goal (a short note of what will be built and its done test) that you approve with a yes, then the run, where Claude Code (the part of the Claude desktop app that works on the files on your computer) builds it, tests it and shows it to you working." If Build Now is linked: "To save it in Build Now later, copy this page's link and paste it here." Then, in the same reply, go straight to the save (turn 4). If they ask for a change, make it and show the save again.
 
-If they need the steps to share the page for Build Now: "To share it, press **Share**, then under **General access** choose **Anyone with the link**, then **Copy link** and paste the link here." If that option is missing: "If **Anyone with the link** isn't offered, the page stays private: copy its link from **Share** anyway and paste it here. I'll save it as it is."
+If they need the steps to share the page for Build Now: "To share it, press **Share**, then under **General access** choose **Anyone with the link**, then **Copy link** and paste the link here." If that option is missing: "If **Anyone with the link** isn't offered, the page stays private: press **Copy private link** in **Share**, or **Copy link** in the menu on the page's title, and paste it here. I'll save it as it is."
 
 Start from the built page in `references/week-13-page.html`. Read it now and copy it whole: keep every section, class, size and script. Then fill it:
 

@@ -4,6 +4,7 @@ show a save, say saved, or close the week. It prints what to fix, or the exact w
 
   python3 lab_check.py page    WEEK PAGE.html --people FILE --unsure FILE [--founder NAME] [--business NAME] [--fonts "A,B"] [--colours "#hex,#hex"]
   python3 lab_check.py preview WEEK SAVE_DIR --main MAIN_DIR --people FILE --unsure FILE [--founder NAME] [--business NAME]
+  python3 lab_check.py before-push WEEK SAVE_DIR --current CURRENT_DIR
   python3 lab_check.py saved   WEEK SAVE_DIR (--back BACK_DIR | --repo OWNER/NAME)
   python3 lab_check.py app     [APP_DIR] --record FILE [--after]
   python3 lab_check.py close   WEEK (--done | --open) [--save SAVE_DIR]
@@ -314,11 +315,46 @@ def digest(folder):
     return files
 
 
+def base_hashes(folder, paths):
+    if not folder.is_dir():
+        raise Stop(f"missing vault read at {folder}")
+    hashes = {}
+    for name in paths:
+        path = folder / name
+        hashes[name] = hashlib.sha256(path.read_bytes()).hexdigest() if path.exists() else None
+    return hashes
+
+
+def cmd_before_push(args):
+    week, _ = week_of(args.week)
+    save = Path(args.save)
+    current = Path(args.current)
+    record = manifest_of(save)
+    if not record.is_file():
+        raise Stop("show the save and get a yes before pushing")
+    shown = json.loads(record.read_text())
+    if shown.get("week") != week or "base" not in shown:
+        raise Stop("show a fresh preview against main and ask again")
+    if current.resolve() in (Path(shown["main"]).resolve(), save.resolve()):
+        raise Stop("read main again into a separate empty folder")
+    files = digest(save)
+    if files != shown["files"]:
+        raise Stop("the files changed after the founder saw them. Show the revised preview and ask again")
+    current_hashes = base_hashes(current, files)
+    changed = [name for name in files if current_hashes[name] != shown["base"][name]]
+    if changed:
+        raise Stop("changed on main: " + ", ".join(changed) +
+                   ". Rebuild on the current text, show the revised lines and ask for a fresh yes")
+    print("BASE OK. The vault files still match the base of the preview.")
+
+
 def cmd_preview(args):
     week, data = week_of(args.week)
     report = Report()
     save = Path(args.save)
-    main = Path(args.main) if args.main else None
+    main = Path(args.main)
+    if main.resolve() == save.resolve():
+        raise Stop("keep the original vault files in a folder separate from the proposed save")
     if not save.is_dir():
         raise Stop(f"there is no save folder at {args.save}: write the files you will save there first")
     names = name_patterns(args.founder, args.business, args.people)
@@ -371,7 +407,9 @@ def cmd_preview(args):
             shown.append(("changed", name, diff))
     if report.problems:
         report.finish([])
-    manifest_of(save).write_text(json.dumps({"week": week, "files": digest(save)}, indent=1))
+    manifest_of(save).write_text(json.dumps({
+        "week": week, "files": digest(save), "main": str(main.resolve()), "base": base_hashes(main, rel),
+    }, indent=1))
     saved_marker(save).unlink(missing_ok=True)
     out = ["PREVIEW OK. Say the week's save line, then paste everything between the two marker lines, exactly as it is, and ask for their yes.",
            "----- show from here -----"]
@@ -405,6 +443,14 @@ def check_readme(report, week, data, save, before, after, names, unsure):
             report.add("README.md", "put the current README.md from the vault in the main folder, so the change can be checked and shown")
         return
     if week == 0:
+        title = next((i for i, line in enumerate(before) if line.startswith("# ")), None)
+        if title is None:
+            kept = bool(after) and after[0].startswith("# ") and after[1:] == before
+        else:
+            kept = (len(before) == len(after) and after[title].startswith("# ")
+                    and before[:title] == after[:title] and before[title + 1:] == after[title + 1:])
+        if not kept:
+            report.add("README.md", "Week 0 changes only the business heading. Keep every other line and row")
         return
     rows_before, other_before = readme_parts("\n".join(before))
     sections = README_SECTIONS.get(week, ())
@@ -438,6 +484,12 @@ def check_readme(report, week, data, save, before, after, names, unsure):
             continue
         expected = data["rows"].get(key) if key else None
         unchanged = name in old_rows and old_rows[name][2] == row[2]
+        if name == "offer.md" and week in (7, 12):
+            link = text_of(save / name).partition("\n## Link\n")[2].strip()
+            public = re.fullmatch(r"Public link: https://\S+(?: \(Offer page tab\))?", link)
+            if not public and (week == 7 or "public link" in row[1].lower()):
+                expected = "My offer page's words and its link"
+                unchanged = False
         if expected and not same_row_text(row[1], expected) and not unchanged:
             report.add("README.md", f'the row for {name} must read "{expected}", word for word. It reads "{row[1]}"')
 
@@ -640,7 +692,11 @@ def main():
     preview = sub.add_parser("preview", parents=[shared])
     preview.add_argument("week")
     preview.add_argument("save")
-    preview.add_argument("--main")
+    preview.add_argument("--main", required=True)
+    before_push = sub.add_parser("before-push")
+    before_push.add_argument("week")
+    before_push.add_argument("save")
+    before_push.add_argument("--current", required=True)
     saved = sub.add_parser("saved")
     saved.add_argument("week")
     saved.add_argument("save")
@@ -659,7 +715,8 @@ def main():
     state.add_argument("--open", action="store_true")
     args = parser.parse_args()
     try:
-        {"page": cmd_page, "preview": cmd_preview, "saved": cmd_saved, "app": cmd_app, "close": cmd_close}[args.command](args)
+        {"page": cmd_page, "preview": cmd_preview, "before-push": cmd_before_push,
+         "saved": cmd_saved, "app": cmd_app, "close": cmd_close}[args.command](args)
     except Stop as stop:
         print(f"CHECK STOPPED: {stop}. Fix that and run the check again. If you cannot, say in one line which step could not be checked; the week stays open.")
         sys.exit(2)

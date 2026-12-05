@@ -3,7 +3,7 @@ name: uat-builder
 description: "Runs Week 18 feature and member checks. Use in the Week 18 lab."
 license: Proprietary. CoEngineers apprenticeship use only.
 metadata:
-  version: "4.0.0"
+  version: "4.0.2"
   week: "W18"
   course: "Ship"
   author: "CoEngineers"

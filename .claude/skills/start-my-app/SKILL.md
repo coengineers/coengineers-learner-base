@@ -3,7 +3,7 @@ name: start-my-app
 description: "Starts the founder's app on their own computer and gives its localhost link. Use for start my app, open my app or stop my app, in Claude Code."
 license: Proprietary. CoEngineers apprenticeship use only.
 metadata:
-  version: "1.0.0"
+  version: "1.0.2"
   week: "W14"
   course: "Ship"
   author: "CoEngineers"

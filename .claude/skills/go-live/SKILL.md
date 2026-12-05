@@ -3,7 +3,7 @@ name: go-live
 description: "Runs Week 19 staging and Week 21 go-live. Use in the Week 19 lab or the Week 21 lab."
 license: Proprietary. CoEngineers apprenticeship use only.
 metadata:
-  version: "3.0.0"
+  version: "3.0.2"
   week: "W19, W21"
   course: "Ship"
   author: "CoEngineers"

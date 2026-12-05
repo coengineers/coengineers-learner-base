@@ -3,7 +3,7 @@ name: start-week-21
 description: "Runs Week 21, Epic 8: go live, in Claude Code. Use for start week 21. Puts the app live at the founder's own address with live payments and a way back."
 license: Proprietary. CoEngineers apprenticeship use only.
 metadata:
-  version: "3.0.0"
+  version: "3.0.3"
   week: "W21"
   course: "Ship"
   author: "CoEngineers"
@@ -15,7 +15,7 @@ metadata:
 
 - The opening comes first, word for word; a request (Docker, the vault's address) is its last line.
 - At most two rounds of up to three questions, each with your proposal.
-- `scripts/lab_check.py` decides what you may say (`references/session-rules.md`, `references/code-save.md`): `page`, `app` and `preview` before you show them, `saved` and `app --after` after the save, `close` before your last line.
+- Follow `references/session-rules.md` and `references/code-save.md`. Run `scripts/lab_check.py` with `page`, `app` and `preview` before showing them, `before-push` on yes, `saved` and `app --after` after saving, and `close` before your last line.
 - Nothing firmer than what ran: a result from this computer is "on your computer"; a check you did not see pass is "Not passed yet".
 - The close line, or "Week 21 is still open.", is your last line.
 
@@ -110,9 +110,9 @@ Good means: the join ran this week at the founder's own address; the way back na
 
 ## 4. Save
 
-"Would you like me to save this week? Here is everything I'll save:"
+Prepare these files, then follow “Show both saves” in `references/code-save.md` before asking for a yes.
 
-- **In your vault:** exactly what the preview check prints: `production.md` and `what-i-learnt-epic-8.md` in full; the changed `## My app` lines in `README.md`; two rows: `production.md` | My live address and how to go back, and `what-i-learnt-epic-8.md` | What I built and learnt in epic 8.
+- **Vault files.** `production.md` and `what-i-learnt-epic-8.md` in full; the changed `## My app` lines in `README.md`; two rows: `production.md` | My live address and how to go back, and `what-i-learnt-epic-8.md` | What I built and learnt in epic 8.
 - **In your app:** every file the app check lists, one a line, by name, nothing grouped, pictures included (`hosted.json`: where the live app runs and its versions, no keys).
 
 ```

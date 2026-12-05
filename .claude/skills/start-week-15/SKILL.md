@@ -3,7 +3,7 @@ name: start-week-15
 description: "Runs Week 15, Epic 2: first journey, in Claude Code. Use for start week 15. Builds the first journey from the PRD, runs it on localhost and makes the screenshots page."
 license: Proprietary. CoEngineers apprenticeship use only.
 metadata:
-  version: "3.0.0"
+  version: "3.0.3"
   week: "W15"
   course: "Ship"
   author: "CoEngineers"
@@ -15,7 +15,7 @@ metadata:
 
 - The opening comes first, word for word; a request (Docker, the vault's address) is its last line.
 - At most two rounds of up to three questions, each with your proposal.
-- `scripts/lab_check.py` decides what you may say (`references/session-rules.md`, `references/code-save.md`): `page`, `app` and `preview` before you show them, `saved` and `app --after` after the save, `close` before your last line.
+- Follow `references/session-rules.md` and `references/code-save.md`. Run `scripts/lab_check.py` with `page`, `app` and `preview` before showing them, `before-push` on yes, `saved` and `app --after` after saving, and `close` before your last line.
 - Nothing firmer than what ran: a result from this computer is "on your computer"; a check you did not see pass is "Not passed yet".
 - The close line, or "Week 15 is still open.", is your last line.
 
@@ -86,9 +86,9 @@ Good means: every picture is the founder's own app, running, in their brand; a s
 
 ## 4. Save
 
-"Would you like me to save this week? Here is everything I'll save:"
+Prepare these files, then follow “Show both saves” in `references/code-save.md` before asking for a yes.
 
-- **In your vault:** as the preview check prints it: `what-i-learnt-epic-2.md` in full; the "My app" lines in `README.md` that change; its `README.md` row: `what-i-learnt-epic-2.md` | What I learnt building epic 2.
+- **Vault files.** `what-i-learnt-epic-2.md` in full; the "My app" lines in `README.md` that change; its `README.md` row: `what-i-learnt-epic-2.md` | What I learnt building epic 2.
 - **In your app:** every file the app check lists, one a line, with a few plain words on what changed; each screenshot by name with what it shows.
 
 ```
