@@ -42,6 +42,8 @@ The founder does not type commands or read code. You run every command and never
 4. **Start the app**, once Docker runs, so it keeps running after your reply: `mkdir -p .local && nohup node scripts/start-local.mjs > .local/start.log 2>&1 &`. Do not wait for it before the opening; before you build, check `.local/start.log` says "Your app is running". Refused or failing: the opening still comes first, then "When something fails".
 5. **Build Now**, only if its tools are here: find the Week 15 task by `build-now.md`.
 
+Read the current offer and check each variant price across the page, app and stored result as session-rules.md describes.
+
 ## 1. Session
 
 "Hi <first name>. Last week you built epic 1: <one short line from what-i-learnt-epic-1.md>. This week is epic 2, your first journey: the steps a member takes to <the main thing, from prd.md>. Here is epic 2 from your PRD:" Then up to five lines: what a member does, what they see, the done test. "Anything you'd add or change?" Up to 120 words in all.

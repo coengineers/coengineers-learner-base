@@ -8,7 +8,7 @@ Show it at the end of the build turn, every time, even when the week cannot fini
 
 1. Read each proposed path from main into a clean `week-N/main/`. Leave a path absent only if GitHub confirms it is missing. Build each file in `week-N/save/` from that text plus this week's edits. Never reconstruct a file from memory or the template. Keep the README heading, one line and every earlier row, apart from the exact edits the week asks for.
 2. Run the preview check. Fix what it lists until it prints PREVIEW OK.
-3. Say the week's save line, for example: "Would you like me to save the key points to your vault? Here is everything I'll save:" Then paste what the check printed between its marker lines, exactly: new files in full, changed files as the lines that change, the `README.md` rows. Never a summary of a file in place of the file. A picture such as `mark.svg`: its name and one line on what it shows.
+3. Say the week's save line, for example: "Would you like me to save the key points to your vault? Here is everything I'll save:" Then paste what the check printed between its marker lines, exactly: every vault file in full, except an existing `README.md` where every added and removed line is shown. Never a summary of a file in place of the file. Show SVG text in full. Display each supplied raster image in full with its file name and fingerprint.
 
 What goes in the files:
 

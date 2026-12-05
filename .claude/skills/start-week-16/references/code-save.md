@@ -4,12 +4,20 @@ A build week saves twice on one yes: the vault and the app's code. They are sepa
 
 GitHub on this computer: `gh auth status`. Not signed in: run `gh auth login --web --clipboard` and say "Your computer isn't signed in to GitHub yet. I've opened the sign-in page. If GitHub asks for a code, paste it: it's on your clipboard. Then tell me."
 
+## Invite the founder to try
+
+Once this build is ready, give its actual test address and one action from its done test. End the turn there and wait for the founder’s reply before either save preview. An earlier “I can’t try it” predates this invitation. If they decline now, record “Not tried by you” and leave the week open. You may then offer to save the unfinished work. A check you ran counts only as your own.
+
+## Test checkout
+
+In a test run, use the local checkout stand-in and signed payment events. Choose an option, open checkout from the app, complete or decline the payment, observe the member’s access or receipt, then cancel or retry as applicable. Verify duplicate events and member isolation. Count the observed journey as local payment proof. Label the hosted checkout as a stand-in. Keep the founder’s try, the done test and the dependency audit gate. In this mode skip account set-up, card collection and hosted screenshots.
+
 ## Show both saves
 
 Your working folder `week-N/` is a new temporary folder outside the app (`session-rules.md`, "The lab check"). Use its full path when running a check from the app folder.
 
 1. Read each vault path from main into `week-N/main/`. Apply this week's edits to those originals in `week-N/save/`, including open checks. Run the preview check in `session-rules.md`.
-2. Under "In your vault", paste everything between the preview markers into your reply. Keep the exact text, including blank lines. If the check drops a line, copy the new file from `save/` or the changed lines from its diff with `main/`. The founder sees each new file in full and every added, replaced or removed line in an existing file, including the rows in `README.md`. A list of what each file holds is never enough.
+2. Under "In your vault", paste everything between the preview markers into your reply. Keep the exact text, including blank lines. If the check drops a line, copy the new file from `save/` or the changed lines from its diff with `main/`. The founder sees every vault file in full, except an existing `README.md` where the preview includes every added and removed line. A list of what each file holds is never enough.
 3. In the app folder run `python3 <skill>/scripts/lab_check.py app --record week-N/app.json`. Under "In your app", name each file and what it does. For any page or note whose final words the founder has yet to see, show its full text or the exact lines that change. Include captions and notes, even if they tried the app at its test address.
 4. Only then ask "Shall I save this week?" and wait. Their yes covers those files exactly as shown. If even one line changes, run the checks again, show the revised preview and ask again.
 

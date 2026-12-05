@@ -380,15 +380,13 @@ def cmd_preview(args):
             shown.append(("picture", name, None))
             continue
         lines = text_of(path).splitlines()
-        while lines and not lines[-1].strip():
-            lines.pop()
-        if not lines:
+        if not any(line.strip() for line in lines):
             report.add(name, "is empty: write the file, with every gap marked as still open")
             continue
         if name.lower().endswith(".svg"):
             visible = [(n, t) for n, t in enumerate(re.findall(r"(?s)<text[^>]*>(.*?)</text>", "\n".join(lines)), 1)]
             scan(report, name, visible, week, names, unsure, numbered=False)
-            shown.append(("picture", name, None))
+            shown.append(("full", name, lines))
             continue
         before = text_of(before_path).splitlines() if before_path and before_path.is_file() else None
         if len(lines) > spec["max"]:
@@ -398,13 +396,9 @@ def cmd_preview(args):
             report.add(name, "is missing these headings, in this order: " + "; ".join(missing))
         old = set(before or [])
         scan(report, name, [(n, t) for n, t in enumerate(lines, 1) if t not in old], week, names, unsure)
-        if before is None:
-            shown.append(("new", name, lines))
-        else:
-            diff = changed_lines(before, lines)
-            if not diff:
-                report.add(name, "has no change from the vault: leave it out of the save")
-            shown.append(("changed", name, diff))
+        if before_path.is_file() and before_path.read_bytes() == path.read_bytes():
+            report.add(name, "has no change from the vault: leave it out of the save")
+        shown.append(("full", name, lines))
     if report.problems:
         report.finish([])
     manifest_of(save).write_text(json.dumps({
@@ -416,16 +410,14 @@ def cmd_preview(args):
     pictures = []
     for kind, name, body in shown:
         if kind == "picture":
-            out.append(f"`{name}`, a picture")
+            out.append(f"`{name}`, picture SHA-256 {hashlib.sha256((save / name).read_bytes()).hexdigest()}")
             pictures.append(name)
-        elif kind == "new":
-            out += [f"`{name}`", "```", *body, "```"]
         else:
-            out += [f"`{name}`, the lines that change:", "```", *body, "```"]
+            out += [f"`{name}`", "```", *body, "```"]
     out += readme_shown(week, save, main)
     out.append("----- to here -----")
     if pictures:
-        out.append("After the block, add one line on what each picture shows: " + ", ".join(pictures) + ".")
+        out.append("Display each complete image from the save folder alongside its fingerprint: " + ", ".join(pictures) + ".")
     report.finish(out)
 
 
@@ -512,13 +504,6 @@ def gh_read(repo, name):
     return result.stdout if result.returncode == 0 else None
 
 
-def same_text(mine, theirs):
-    def norm(data):
-        text = data.decode("utf-8", errors="replace").replace("\r\n", "\n")
-        return text[:-1] if text.endswith("\n") else text
-    return norm(mine) == norm(theirs)
-
-
 def cmd_saved(args):
     week, data = week_of(args.week)
     save = Path(args.save)
@@ -556,9 +541,12 @@ def cmd_saved(args):
             if mine != theirs:
                 report.add(name, "on the default branch is not the picture you showed")
             continue
-        if not same_text(mine, theirs):
+        if mine != theirs:
             a = mine.decode("utf-8", errors="replace").replace("\r\n", "\n").splitlines()
             b = theirs.decode("utf-8", errors="replace").replace("\r\n", "\n").splitlines()
+            if a == b:
+                report.add(name, "on the default branch differs from what you showed in its encoding or line endings")
+                continue
             first = next((i for i in range(max(len(a), len(b))) if (a[i:i + 1] or [None]) != (b[i:i + 1] or [None])), 0)
             shown_line = a[first] if first < len(a) else "(nothing)"
             saved_line = b[first] if first < len(b) else "(nothing)"
