@@ -32,7 +32,7 @@
    | 7 | members' data kept private and slow pages fixed, before real members arrive | the check that members are kept apart and the speed check both pass, and the fixes are checked again online |
    | 8 | the app live at my own address | a new member can join and use it at my own address, and production.md says how to go back |
 
-Then: "Anything else before I build your PRD walkthrough, like the one you saw for Chilli Community?"
+Then: "Anything else before I build your PRD walkthrough?"
 
 A file missing: ask in round 1 for what it would hold, with a proposal from the founder's opening answer. An epic without a done test a member could try: propose one (what to do, and what they see). Until all eight have one, save what there is with each missing done test as "To find out", and the week stays open.
 
@@ -44,9 +44,9 @@ If they need the steps to share the page for Build Now: "To share it, press **Sh
 
 Start from the built page in `references/week-13-page.html`. Read it now and copy it whole: keep every section, class, size and script. Then fill it:
 
-- The colours and fonts at its top from `design.md`, and the mark from `mark.svg` in every mark spot.
+- Fill the design tokens and each mark spot from `design.md` and `mark.svg`. Write the page in the tone under Words we use.
 - Every `{{...}}` slot with the founder's words, by the guide at its top. Repeat or remove the marked blocks. Leave no slot, hint or comment.
-- The picture: their own photo if they attached one and it can sit in the page itself; otherwise keep the drawn picture. Never a link to an image or another website.
+- Fill each picture slot with a drawing for this business. Use a relevant founder photo if supplied. Follow the picture rules in `session-rules.md`.
 
 Keep code file names, tools and service names for Weeks 14 to 21. The walkthrough holds the following.
 

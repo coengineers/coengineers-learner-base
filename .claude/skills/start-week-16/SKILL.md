@@ -19,6 +19,8 @@ metadata:
 - Nothing firmer than what ran: a result from this computer is "on your computer"; a check you did not see pass is "Not passed yet".
 - The close line, or "Week 16 is still open.", is your last line.
 
+Invite a try and wait for the reply before either save (code-save.md).
+
 ## Where you are
 
 This week runs in Claude Code, in the founder's app folder. If you cannot run commands on this computer, or this folder has no `scripts/start-local.mjs`, reply with exactly this and stop:

@@ -4,13 +4,13 @@ Use the words agreed for prd.md on all eight cards. Keep the two journeys in ord
 Set the colours, fonts and corners from design.md. Leave the colours made from them alone.
 Replace every slot, then delete every comment in this file. Leave no {{, hint or comment.
 Never add another business's words. Use roles for people, including the founder.
-The picture: if the founder attached a photo and you can put it in the page itself, as data,
-replace the drawn picture with it in an <img> with alt text. Otherwise keep the drawn picture.
-Never link to an image file or another website. Never a stock photo.
+Fill every DESIGN token in :root before showing the page. Use the Week 4 design or the agreement in this session. Use its colours by job, its two font stacks and its corner sizes. Use its line and focus colours when set. Derive those two if absent. Keep the other derived colours. Load the agreed families and weights.
+{{FIRST_JOURNEY_VISUAL}} An action or place from the first agreed journey. Inline SVG or embedded founder photo for this figure. Use the picture rules in session-rules.md.
+{{NEXT_JOURNEY_VISUAL}} An action or place from the next agreed journey. Inline SVG or embedded founder photo for this figure. Use the picture rules in session-rules.md.
 {{GOOGLE_FONTS_URL}} One Google Fonts stylesheet URL for the fonts and weights in design.md.
 {{MARK_SVG}} The whole of mark.svg, with the outer width and height removed. Keep the viewBox. CSS sets the size.
 {{BUSINESS_NAME}} Business name from design.md, up to 8 words.
-{{DATE}} Today's date, written like Thursday 4 December 2026.
+{{DATE}} Session date, written in full.
 {{AUDIENCE}} Who it is for and their problem, from offer-facts.md and the session, up to 35 words.
 {{QUOTE}} Exact words about the problem from customer-feedback.md, one short quote.
 {{ROLE}} The speaker by role from customer-feedback.md, up to 8 words.
@@ -49,24 +49,24 @@ Never link to an image file or another website. Never a stock photo.
 <link rel="stylesheet" href="{{GOOGLE_FONTS_URL}}" type="text/plain" id="page-fonts">
 <style>
 :root {
-  --paper: #F7F7F7; /* Page background */
-  --card: #FFFFFF; /* Card background */
-  --ink: #222222; /* Main text */
-  --muted: #606060; /* Small text */
-  --heading: var(--ink); /* Headings, in ink or the brand colour from design.md */
-  --brand: #383838; /* Main button and strong blocks */
-  --on-brand: #FFFFFF; /* Text on the brand colour */
-  --accent: #888888; /* Highlight fills with no text */
-  --display: "Helvetica Neue", Arial, sans-serif; /* Heading font and fallbacks */
-  --body: "Helvetica Neue", Arial, sans-serif; /* Body font and fallbacks */
-  --r-card: 18px; /* Card corners */
-  --r-ctl: 9px; /* Button corners */
+  --paper: {{DESIGN_PAPER}}; /* Page background */
+  --card: {{DESIGN_CARD}}; /* Card background */
+  --ink: {{DESIGN_INK}}; /* Main text */
+  --muted: {{DESIGN_MUTED}}; /* Small text */
+  --heading: {{DESIGN_HEADING}}; /* Headings, in ink or the brand colour from design.md */
+  --brand: {{DESIGN_BUTTON}}; /* Main button and strong blocks */
+  --on-brand: {{DESIGN_BUTTON_TEXT}}; /* Text on the brand colour */
+  --accent: {{DESIGN_ACCENT}}; /* Highlight fills with no text */
+  --display: {{DESIGN_DISPLAY}}; /* Heading font and fallbacks */
+  --body: {{DESIGN_BODY}}; /* Body font and fallbacks */
+  --r-card: {{DESIGN_CARD_RADIUS}}; /* Card corners */
+  --r-ctl: {{DESIGN_CONTROL_RADIUS}}; /* Button corners */
   /* Made from the colours above: leave as they are */
   --surface: color-mix(in srgb, var(--brand) 6%, var(--paper));
   --accent-soft: color-mix(in srgb, var(--accent) 24%, var(--card));
-  --hairline: color-mix(in srgb, var(--ink) 13%, transparent);
+  --hairline: {{DESIGN_LINE}};
   --field: color-mix(in srgb, var(--ink) 45%, var(--paper));
-  --focus: var(--brand);
+  --focus: {{DESIGN_FOCUS}};
   color-scheme: light;
 }
 * { box-sizing: border-box; }
@@ -238,25 +238,7 @@ main > section { min-width: 0; }
       <div class="epic-panel" id="epic-2">
         <dl><dt>What it delivers</dt><dd>{{DELIVERS_2}}</dd><dt>Done test</dt><dd>{{TEST_2}}</dd></dl>
         <figure class="picture">
-          <svg viewBox="0 0 260 218" role="img" aria-label="A hand checks a step on a phone">
-            <g class="scene">
-              <path class="line" d="M25 181h210"/>
-              <g transform="rotate(-7 120 108)">
-                <rect x="65" y="21" width="109" height="174" rx="14"/>
-                <rect class="sheet" x="72" y="29" width="95" height="157" rx="9"/>
-                <path class="line" d="M107 36h26m-26 141h26"/>
-                <rect x="81" y="49" width="77" height="109" rx="6"/>
-                <rect class="light" x="90" y="90" width="18" height="18" rx="4"/>
-                <path class="line" d="m94 99 4 4 6-8m12 0h26m-26 8h18m-43 18h52m-52 10h34"/>
-              </g>
-              <path d="m199 218-25-24c-7-7-15-9-24-17l-15-16c-4-5 0-10 5-8l13 7-35-44c-5-7 2-13 8-7l29 31-6-12c-3-7 4-11 9-5l10 12-4-9c-2-6 4-9 9-4l11 12c-1-8 5-9 10-3l11 15c7 10 5 24 13 32l18 17"/>
-              <path class="sheet" d="m190 204 29-27 31 24v17h-48z"/>
-              <path class="line" d="m201 200 11-11"/>
-            </g>
-            <foreignObject x="89" y="55" width="28" height="28" transform="rotate(-7 120 108)">
-              <span xmlns="http://www.w3.org/1999/xhtml" class="mark device-mark" aria-hidden="true">{{MARK_SVG}}</span>
-            </foreignObject>
-          </svg>
+          {{FIRST_JOURNEY_VISUAL}}
           <figcaption>{{FIRST_SCREEN}}</figcaption>
         </figure>
       </div>
@@ -270,27 +252,7 @@ main > section { min-width: 0; }
       <div class="epic-panel" id="epic-3" hidden>
         <dl><dt>What it delivers</dt><dd>{{DELIVERS_3}}</dd><dt>Done test</dt><dd>{{TEST_3}}</dd></dl>
         <figure class="picture">
-          <svg viewBox="0 0 260 204" role="img" aria-label="Two steps of a journey on a laptop beside a notebook">
-            <g class="scene">
-              <path class="line" d="M14 165h232"/>
-              <rect x="25" y="33" width="173" height="117" rx="7"/>
-              <rect class="sheet" x="32" y="40" width="159" height="102" rx="3"/>
-              <rect x="47" y="57" width="50" height="68" rx="5"/>
-              <rect x="129" y="57" width="50" height="68" rx="5"/>
-              <path class="line" d="M55 99h32m-32 10h20m28-18h19m-6-6 6 6-6 6m14 8h32m-32 10h19"/>
-              <circle class="light" cx="153" cy="79" r="11"/>
-              <path class="line" d="m147 79 4 4 7-8"/>
-              <path d="M25 148h173l14 11c0 3-3 6-8 6H21c-6 0-10-4-10-6z"/>
-              <path class="sheet" d="M88 148h45l5 8H83z"/>
-              <g transform="rotate(13 212 144)">
-                <rect x="191" y="115" width="41" height="62" rx="3"/>
-                <path class="line" d="M198 113v8m9-8v8m9-8v8m9-8v8m-27 14h25m-25 9h20m-20 9h23"/>
-              </g>
-            </g>
-            <foreignObject x="57" y="63" width="28" height="28">
-              <span xmlns="http://www.w3.org/1999/xhtml" class="mark device-mark" aria-hidden="true">{{MARK_SVG}}</span>
-            </foreignObject>
-          </svg>
+          {{NEXT_JOURNEY_VISUAL}}
           <figcaption>{{NEXT_SCREEN}}</figcaption>
         </figure>
       </div>
@@ -380,7 +342,7 @@ main > section { min-width: 0; }
 <script>
 (function () {
   const fonts = document.getElementById('page-fonts');
-  if (fonts.getAttribute('href').startsWith('https://fonts.googleapis.com/')) fonts.removeAttribute('type');
+  if (fonts?.getAttribute('href')?.startsWith('https://fonts.googleapis.com/')) fonts.removeAttribute('type');
   const toggles = document.querySelectorAll('.epic button');
   function setOpen(button, open) {
     document.getElementById(button.getAttribute('aria-controls')).hidden = !open;
