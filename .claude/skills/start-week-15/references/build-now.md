@@ -14,9 +14,9 @@ Never move a task, change its title, brief or done means, add a task, or touch a
 
 ## The link
 
-When the week calls for a shared page, give the same steps in the chat or the `/artifact/` viewer: "To share it, press **Share**, then under **General access** choose **Anyone with the link**, then **Copy link** and paste the link here." Give the fallback once: "If **Anyone with the link** isn't offered, the page stays private: copy its link from **Share** anyway and paste it here. I'll save it as it is."
+When the week calls for a shared page, give the same steps in the chat or the `/artifact/` viewer: "To share it, press **Share**, then under **General access** choose **Anyone with the link**, then **Copy link** and paste the link here." Give the fallback once: "If **Anyone with the link** isn't offered, the page stays private: press **Copy private link** in **Share**, or **Copy link** in the menu on the page's title, and paste it here. I'll save it as it is."
 
-Use the HTTPS link the founder pastes, including a private link copied from **Share**. If the week requires a signed-out check, leave it open until it passes. If no link is given, or the week specifically keeps the page private and uses a vault file, use that file on GitHub's default branch. For other weeks that ask for a page link only to save it in Build Now, ask for its existing link without changing access. In Claude Code, use the page link you already have, or `docs/week-N.html` on GitHub after the save.
+Use the HTTPS link the founder pasted, even if it is private. If the week requires a signed-out check, leave it open until it passes. If no link is given, or the week specifically keeps the page private and uses a vault file, use that file on GitHub's default branch. For other weeks that ask for a page link only to save it in Build Now, ask for its existing link without changing access. In Claude Code, use the page link you already have, or `docs/week-N.html` on GitHub after the save.
 
 ## After the save is confirmed on main
 

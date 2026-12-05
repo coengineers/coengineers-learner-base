@@ -29,12 +29,13 @@ Keep a working folder for the week, `week-N/` (on Claude's computer in a chat, o
 - `save/`: every file you will save, at its path in the vault, `README.md` included.
 - `back/`: each saved file as the default branch returns it after the merge, decoded and written exactly as returned, into a folder you start empty.
 
-The four steps, with `<skill>` this skill's folder and N the week:
+The checks, with `<skill>` this skill's folder and N the week:
 
 1. Before you show the page: `python3 <skill>/scripts/lab_check.py page N week-N/page.html --founder "<first name>" --business "<business name>" --people week-N/people.txt --unsure week-N/unsure.txt`, adding from Week 4 on `--fonts "<the fonts in design.md>" --colours "<the colour codes in design.md>"`.
 2. Before you show the save: `python3 <skill>/scripts/lab_check.py preview N week-N/save --main week-N/main` with the same `--founder`, `--business`, `--people` and `--unsure`. Show the founder exactly what it prints between its two marker lines. It keeps its record of what was shown beside `save/`; push only the files in `save/`.
-3. After the merge: `python3 <skill>/scripts/lab_check.py saved N week-N/save --back week-N/back` (in Claude Code: `--repo <owner>/<vault>` in place of `--back`). Say its words.
-4. Before your last line: `python3 <skill>/scripts/lab_check.py close N --done --save week-N/save` when the save is confirmed and the done test is met, otherwise `close N --open`. The sentence it prints on its own line is the last line of your reply.
+3. On every yes, run the fresh read and before-push check in `vault-save.md` before writing.
+4. After the merge: `python3 <skill>/scripts/lab_check.py saved N week-N/save --back week-N/back` (in Claude Code: `--repo <owner>/<vault>` in place of `--back`). Say its words.
+5. Before your last line: `python3 <skill>/scripts/lab_check.py close N --done --save week-N/save` when the save is confirmed and the done test is met, otherwise `close N --open`. The sentence it prints on its own line is the last line of your reply.
 
 ## Before your first reply
 

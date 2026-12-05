@@ -3,7 +3,7 @@ name: product-prd-builder
 description: "Builds the app plan and its eight done tests for Week 13. Use for write my PRD or plan the first version of my app."
 license: Proprietary. CoEngineers apprenticeship use only.
 metadata:
-  version: "3.0.0"
+  version: "3.0.2"
   week: "W13"
   course: "Ship"
   author: "CoEngineers"
@@ -15,7 +15,7 @@ metadata:
 
 Hold to these from the first reply to the last:
 
-- Run `scripts/lab_check.py`, in this skill's folder, before you show the page, before you show the save, after the merge and before your last line, as `references/session-rules.md` says. Say ready, saved, checked or done only when it prints OK.
+- Run `scripts/lab_check.py`, in this skill's folder, before you show the page, before you show the save, straight after the yes before writing, after the merge and before your last line, as `references/session-rules.md` says. Say ready, saved, checked or done only when it prints OK.
 - At most two rounds, up to three questions each, every question with your proposal. After round 2, ask nothing new: build.
 - Nothing firmer than the founder said: what they are unsure of stays unsure, on the page and in the vault. No person's name anywhere, the founder's included.
 - Offer to mark the Build Now task done only when the save is on main and the done test is met; while the week is open, offer only to save the link.

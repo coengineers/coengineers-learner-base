@@ -6,24 +6,30 @@ GitHub on this computer: `gh auth status`. Not signed in: run `gh auth login --w
 
 ## Show both saves
 
-Your working folder `week-N/` is a new temporary folder outside the app (`session-rules.md`, "The lab check").
+Your working folder `week-N/` is a new temporary folder outside the app (`session-rules.md`, "The lab check"). Use its full path when running a check from the app folder.
 
-1. **The vault.** Write every vault file into `week-N/save/` and the current copies into `week-N/main/`, then run the preview check, as `vault-save.md` says. Show exactly what it prints: every vault file in full or as its changed lines, never a summary.
-2. **The app.** In the app folder run `python3 <skill>/scripts/lab_check.py app --record week-N/app.json`. Under "In your app", show every file it lists, one a line, nothing grouped or left out.
+1. Read each vault path from main into `week-N/main/`. Apply this week's edits to those originals in `week-N/save/`, including open checks. Run the preview check in `session-rules.md`.
+2. Under "In your vault", paste everything between the preview markers into your reply. Keep the exact text, including blank lines. If the check drops a line, copy the new file from `save/` or the changed lines from its diff with `main/`. The founder sees each new file in full and every added, replaced or removed line in an existing file, including the rows in `README.md`. A list of what each file holds is never enough.
+3. In the app folder run `python3 <skill>/scripts/lab_check.py app --record week-N/app.json`. Under "In your app", name each file and what it does. For any page or note whose final words the founder has yet to see, show its full text or the exact lines that change. Include captions and notes, even if they tried the app at its test address.
+4. Only then ask "Shall I save this week?" and wait. Their yes covers those files exactly as shown. If even one line changes, run the checks again, show the revised preview and ask again.
+
+## On yes
+
+Straight after the yes, follow “Check the base on every yes” in `vault-save.md` for the vault. With `gh`, use the read in step 1 below for each path. The same check applies after a pause and before merging. Before writing the app, run its check into a fresh record and compare it with `app.json`. If anything differs, refresh the preview and get a new yes. Save from the checked files, byte for byte. Before merging either pull request, including an unfinished one, check its changed paths and contents against the approved save.
 
 ## The vault
 
 Before the first write, check the vault is the founder's own and private: `gh repo view <owner>/<vault> --json isPrivate,owner`. If it is not, say so in one line and write nothing.
 
-If the GitHub connector's tools are here, save exactly by `vault-save.md`. If not, use `gh`:
+With the GitHub connector, follow `vault-save.md`. For either route, read each saved file back into an empty `week-N/back/`. Before reporting success, `diff -r week-N/save week-N/back` must find no difference and the saved check must pass. With `gh`, use these steps.
 
-1. Read: `gh api repos/<owner>/<vault>/contents/<path>` and decode the content.
-2. `gh pr list --repo <owner>/<vault> --state open`. One titled "Week N:" for this week: ask as `vault-save.md` step 2 says, and reuse it or close it.
+1. Read from main with `gh api "repos/<owner>/<vault>/contents/<path>?ref=main"` and decode the content. Record the main commit for the branch. Verify that main still points there after the reads, or repeat them.
+2. `gh pr list --repo <owner>/<vault> --state open`. One titled "Week N:" for this week: ask as `vault-save.md` step 2 says, and check its base as directed there. If reusing it, verify its files against the approval and go to step 6.
 3. Clone into a new temporary folder outside the app folder: `gh repo clone <owner>/<vault> <temp>/vault`. Never inside the app.
-4. `git switch -c week-NN-YYYYMMDD-HHMM` (two-digit week, UK date and time now). Copy in the files from `week-N/save/`, exactly as they are. `git add` those files only. `git commit -m "Week N: <deliverable>"`. `git push -u origin HEAD`.
+4. `git switch -c week-NN-YYYYMMDD-HHMM <checked-main-commit>` (two-digit week, UK date and time now). Copy in the files from `week-N/save/`, exactly as they are. `git add` those files only. `git commit -m "Week N: <deliverable>"`. `git push -u origin HEAD`.
 5. `gh pr create --title "Week N: <deliverable>" --body "<the files>"`.
 6. `gh pr merge --squash --match-head-commit <the commit you pushed>`. Then go straight on to step 7. Refused: wait five seconds and try once more. Still refused: give the pull request's link and say, word for word, as the Do page says it: "If Claude cannot finish a save on its own, it asks you to press Merge. A pull request is its suggested change, waiting for your yes; merging adds it to your vault. Open its link, press **Merge pull request**, then **Confirm merge**, and tell me." This is the only fallback: never suggest adding or editing files on GitHub yourself, or any other way to save, and never save straight to main.
-7. Run `python3 <skill>/scripts/lab_check.py saved N week-N/save --repo <owner>/<vault>`. Delete the temporary vault folder.
+7. Read back the files as in step 1. Compare them as above and run `python3 <skill>/scripts/lab_check.py saved N week-N/save --back week-N/back`. Delete the temporary vault folder.
 
 ## The app
 

@@ -3,7 +3,7 @@ name: feature-checker
 description: "Runs Weeks 15, 16 and 17 for the first journey, next journey, and payments and access. Use in the Week 15 lab, Week 16 lab or Week 17 lab."
 license: Proprietary. CoEngineers apprenticeship use only.
 metadata:
-  version: "4.0.0"
+  version: "4.0.2"
   week: "W15"
   course: "Ship"
   author: "CoEngineers"

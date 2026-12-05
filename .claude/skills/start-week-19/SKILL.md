@@ -3,7 +3,7 @@ name: start-week-19
 description: "Runs Week 19, Epic 6: move to staging, in Claude Code. Use for start week 19. Puts a private copy of the app online, re-runs every journey there and makes the page."
 license: Proprietary. CoEngineers apprenticeship use only.
 metadata:
-  version: "3.0.0"
+  version: "3.0.3"
   week: "W19"
   course: "Ship"
   author: "CoEngineers"
@@ -15,7 +15,7 @@ metadata:
 
 - The opening comes first, word for word; a request (Docker, the vault's address) is its last line.
 - At most two rounds of up to three questions, each with your proposal.
-- `scripts/lab_check.py` decides what you may say (`references/session-rules.md`, `references/code-save.md`): `page`, `app` and `preview` before you show them, `saved` and `app --after` after the save, `close` before your last line.
+- Follow `references/session-rules.md` and `references/code-save.md`. Run `scripts/lab_check.py` with `page`, `app` and `preview` before showing them, `before-push` on yes, `saved` and `app --after` after saving, and `close` before your last line.
 - Nothing firmer than what ran: a result from this computer is "on your computer"; a check you did not see pass is "Not passed yet".
 - The close line, or "Week 19 is still open.", is your last line.
 
@@ -107,9 +107,9 @@ Good means: every journey in `testing.md` was tried at the staging address this 
 
 ## 4. Save
 
-"Would you like me to save this week? Here is everything I'll save:"
+Prepare these files, then follow “Show both saves” in `references/code-save.md` before asking for a yes.
 
-- **In your vault:** exactly what the preview check prints: `staging.md` and `what-i-learnt-epic-6.md` in full; the changed `## My app` lines in `README.md`; two rows: `staging.md` | My staging address and how a change gets there, and `what-i-learnt-epic-6.md` | What I built and learnt in epic 6.
+- **Vault files.** `staging.md` and `what-i-learnt-epic-6.md` in full; the changed `## My app` lines in `README.md`; two rows: `staging.md` | My staging address and how a change gets there, and `what-i-learnt-epic-6.md` | What I built and learnt in epic 6.
 - **In your app:** every file the app check lists, one a line, by name, nothing grouped, pictures included (`hosted.json`: where staging runs and its versions, no keys).
 
 ```

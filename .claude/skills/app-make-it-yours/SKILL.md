@@ -3,7 +3,7 @@ name: app-make-it-yours
 description: "Runs Week 14 to put the founder's brand into the base app. Use in the Week 14 lab."
 license: Proprietary. CoEngineers apprenticeship use only.
 metadata:
-  version: "3.0.0"
+  version: "3.0.2"
   week: "W14"
   course: "Ship"
   author: "CoEngineers"

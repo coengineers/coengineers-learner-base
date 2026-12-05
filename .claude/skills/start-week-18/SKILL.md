@@ -3,7 +3,7 @@ name: start-week-18
 description: "Runs Week 18, Epic 5: test every feature, in Claude Code. Use for start week 18. Tests every PRD feature end to end as two members and makes the test results page."
 license: Proprietary. CoEngineers apprenticeship use only.
 metadata:
-  version: "3.0.0"
+  version: "3.0.3"
   week: "W18"
   course: "Ship"
   author: "CoEngineers"
@@ -15,7 +15,7 @@ metadata:
 
 - The opening comes first, word for word; a request (Docker, the vault's address) is its last line.
 - At most two rounds of up to three questions, each with your proposal.
-- `scripts/lab_check.py` decides what you may say (`references/session-rules.md`, `references/code-save.md`): `page`, `app` and `preview` before you show them, `saved` and `app --after` after the save, `close` before your last line.
+- Follow `references/session-rules.md` and `references/code-save.md`. Run `scripts/lab_check.py` with `page`, `app` and `preview` before showing them, `before-push` on yes, `saved` and `app --after` after saving, and `close` before your last line.
 - Nothing firmer than what ran: a result from this computer is "on your computer"; a check you did not see pass is "Not passed yet".
 - The close line, or "Week 18 is still open.", is your last line.
 
@@ -94,9 +94,9 @@ Good means: every feature in `prd.md` has a row; every result ran this week.
 
 ## 4. Save
 
-"Would you like me to save this week? Here is everything I'll save:"
+Prepare these files, then follow “Show both saves” in `references/code-save.md` before asking for a yes.
 
-- **In your vault:** exactly what the preview check prints: `testing.md` and `what-i-learnt-epic-5.md` in full; the changed `## My app` line in `README.md`; two rows: `testing.md` | Every feature's test result, and `what-i-learnt-epic-5.md` | What I built and learnt in epic 5.
+- **Vault files.** `testing.md` and `what-i-learnt-epic-5.md` in full; the changed `## My app` line in `README.md`; two rows: `testing.md` | Every feature's test result, and `what-i-learnt-epic-5.md` | What I built and learnt in epic 5.
 - **In your app:** every file the app check lists, one a line, by name, nothing grouped: the tests, any fixes, each file in `docs/epics/epic-5/` (pictures included), `docs/week-18.html`, and `docs/vault.txt` if it is new.
 
 ```
