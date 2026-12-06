@@ -6,7 +6,7 @@ show a save, say saved, or close the week. It prints what to fix, or the exact w
   python3 lab_check.py preview WEEK SAVE_DIR --main MAIN_DIR --people FILE --unsure FILE [--founder NAME] [--business NAME]
   python3 lab_check.py before-push WEEK SAVE_DIR --current CURRENT_DIR
   python3 lab_check.py saved   WEEK SAVE_DIR (--back BACK_DIR | --repo OWNER/NAME)
-  python3 lab_check.py app     [APP_DIR] --record FILE [--after]
+  python3 lab_check.py app     [APP_DIR] --record FILE [--page WEEK CHECKED_COPY | --after]
   python3 lab_check.py close   WEEK (--done | --open) [--save SAVE_DIR]
 
 SAVE_DIR holds every file you will save, at its path in the vault, README.md included.
@@ -14,7 +14,8 @@ MAIN_DIR holds the current copy, from the vault's default branch, of README.md a
 BACK_DIR, an empty folder of its own, holds each saved file exactly as the default branch returns it after the merge.
 People FILE: every person's name seen in the vault or the chat, one per line (it may be empty).
 Unsure FILE: every point the founder was unsure of, planned but has not done, or did not
-confirm, in their own words, one per line (it may be empty).
+confirm, in their own words, one per line (it may be empty). Prefix suggestions awaiting
+confirmation with "Proposal:" and use their exact display wording.
 The preview records what was shown beside SAVE_DIR (SAVE_DIR.shown.json); the saved check
 compares the read-back with that record. Never push the record.
 Exit 0: go on, using the words printed. Exit 1: fix what is listed and run it again.
@@ -65,7 +66,7 @@ STATUS_OPEN = re.compile(
     r"\b(when|once|after|until|before|if)\b.{0,25}\b(posted|published|live)\b", re.I)
 URL = re.compile(r"https?://\S+")
 HEDGES = re.compile(
-    r"to find out|not sure|unsure|not yet|maybe|might|\bif\b|\baim|\bhope|\bplan|to confirm|not confirmed|unconfirmed|"
+    r"to find out|not sure|unsure|not yet|maybe|might|\bif\b|\baim|\bhope|\bplan|\bproposal\s*:|to confirm|not confirmed|unconfirmed|"
     r"\bto test\b|\btrial\b|not given|\bdraft|\bwould\b|\bcould\b|\bguess|\bprobably|\bthink|\bopen\b|\?|not passed|"
     r"\bwhen\b.*\bready|\bperhaps|\bhoping|\btry\b", re.I)
 STOP = set("""about above after again also always another back been before being below between both cannot could
@@ -75,6 +76,8 @@ very want were what when where which while will with within without would your y
 things really maybe might sure think going still yet""".split())
 NEVER_SAVE = re.compile(r"(^|/)(\.local|node_modules|\.wrangler)(/|$)|(^|/)\.dev\.vars|(^|/)\.prod\.vars|(^|/)\.env(\.|$)|"
                         r"\.vars$|\.pem$|\.key$|reviewer\.json$", re.I)
+PROPOSAL = re.compile(r"^[\s#>*+\-\d.)_`]*proposal\s*:[\s*_`]*", re.I)
+CLAUSE_BREAK = re.compile(r"\s*[;|]\s*|(?<=[.!?])\s+")
 
 
 class Stop(Exception):
@@ -167,8 +170,29 @@ def name_patterns(founder, business, people_file):
     return patterns
 
 
-def scan(report, label, lines, week, names, unsure, numbered=True):
+def proposal_patterns(unsure):
+    doubts = []
+    proposals = []
+    for item in unsure:
+        prefix = PROPOSAL.match(item)
+        if prefix:
+            claim = " ".join(fold(item[prefix.end():]).split()).rstrip(".")
+            if claim:
+                proposals.append(re.compile(rf"(?<!\w){re.escape(claim)}(?!\w)", re.I))
+        else:
+            doubts.append((item, keywords(item)))
+    return doubts, proposals
+
+
+def scan_proposals(report, where, line, proposals):
+    for part in CLAUSE_BREAK.split(" ".join(line.split())):
+        if not PROPOSAL.match(part) and any(proposal.search(part) for proposal in proposals):
+            report.add(where, f'has a proposal without a "Proposal:" label at the point of use. "{part[:90]}"')
+
+
+def scan(report, label, lines, week, names, unsure, numbered=True, unchanged=()):
     """Checks every page and vault file shares: names, contact details, banned words, firm claims."""
+    doubts, proposals = proposal_patterns(unsure)
     for number, raw in lines:
         line = fold(raw)
         where = f"{label} line {number}" if numbered else label
@@ -191,13 +215,17 @@ def scan(report, label, lines, week, names, unsure, numbered=True):
                 and not re.search(r"to find out|\?\s*$", line, re.I):
             report.add(where, f'says posted, published or live with no link on the same line. Add the link the founder gave, or write "Not posted yet" or "Link not given". "{line[:90]}"')
         found = keywords(line)
-        for item in unsure:
-            words = keywords(item)
+        for item, words in doubts:
             if len(words) < 2:
                 continue
             hits = sum(1 for word in words if word in found)
             if hits >= max(2, -(-len(words) // 2)) and not HEDGES.search(line):
                 report.add(where, f'states as settled what the founder was unsure of ("{item[:70]}"). Keep their doubt in the line ("To find out:", "Planned:", "Not confirmed yet:") or leave it out. "{line[:90]}"')
+        if proposals:
+            scan_proposals(report, where, line, proposals)
+    if proposals:
+        for number, line in unchanged:
+            scan_proposals(report, f"{label} line {number}", fold(line), proposals)
 
 
 def cmd_page(args):
@@ -395,7 +423,8 @@ def cmd_preview(args):
         if missing:
             report.add(name, "is missing these headings, in this order: " + "; ".join(missing))
         old = set(before or [])
-        scan(report, name, [(n, t) for n, t in enumerate(lines, 1) if t not in old], week, names, unsure)
+        scan(report, name, [(n, t) for n, t in enumerate(lines, 1) if t not in old], week, names, unsure,
+             unchanged=((n, t) for n, t in enumerate(lines, 1) if t in old))
         if before_path.is_file() and before_path.read_bytes() == path.read_bytes():
             report.add(name, "has no change from the vault: leave it out of the save")
         shown.append(("full", name, lines))
@@ -564,8 +593,8 @@ def cmd_saved(args):
     sys.exit(0)
 
 
-def git(app, *words, check=False):
-    result = subprocess.run(["git", "-C", str(app), *words], capture_output=True)
+def git(app, *words, check=False, input_bytes=None):
+    result = subprocess.run(["git", "-C", str(app), *words], input=input_bytes, capture_output=True)
     if check and result.returncode:
         raise Stop(f"git {words[0]} failed in {app}: {result.stderr.decode(errors='replace').strip()[:200]}")
     return result
@@ -597,11 +626,51 @@ def where_origin(app):
     return "elsewhere"
 
 
+def check_first_journey_manifest(app):
+    epic = app / "docs/epics/epic-2"
+    manifest = epic / "page.json"
+    if not manifest.is_file() or manifest.resolve() != manifest:
+        raise Stop("write the current first journey manifest at docs/epics/epic-2/page.json")
+    data = json.loads(text_of(manifest))
+    screens = data.get("screens") if isinstance(data, dict) else None
+    if not isinstance(screens, list) or not 3 <= len(screens) <= 6:
+        raise Stop("the first journey manifest needs three to six current screenshots")
+    captures = set()
+    for index, screen in enumerate(screens, 1):
+        image = screen.get("image") if isinstance(screen, dict) else None
+        image = Path(image) if isinstance(image, str) else Path()
+        capture = (epic / image).resolve()
+        if (image.is_absolute() or capture.parent != epic / "screens" or capture in captures
+                or not capture.is_file() or capture.stat().st_size == 0):
+            raise Stop(f"first journey screenshot {index} must be a distinct file in this app's epic-2/screens folder")
+        captures.add(capture)
+
+
+def reviewed_app_page(app, week_arg, checked_copy):
+    week, data = week_of(week_arg)
+    if not data["code"]:
+        raise Stop("the app page check is for Code weeks")
+    path = f"docs/week-{week}.html"
+    page = app / path
+    checked = Path(checked_copy).resolve()
+    if not page.is_file() or page.resolve() != page:
+        raise Stop(f"render the current build page at {path} in your app")
+    if not checked.is_file() or checked.is_relative_to(app):
+        raise Stop("copy the current build page into this session's working folder and run the page check there")
+    content = checked.read_bytes()
+    if not content or page.read_bytes() != content:
+        raise Stop(f"{path} differs from the checked page. Check and show the current page before the save")
+    if week == 15:
+        check_first_journey_manifest(app)
+    return path, content
+
+
 def cmd_app(args):
     app = Path(args.app or ".").resolve()
     if git(app, "rev-parse", "--is-inside-work-tree").returncode:
         raise Stop(f"{app} is not the app's folder: run this in the app's folder")
     record = Path(args.record)
+    page = reviewed_app_page(app, *args.page) if args.page else None
     fetched = git(app, "fetch", "-q", "origin").returncode == 0
     if not args.after:
         if not fetched:
@@ -609,10 +678,23 @@ def cmd_app(args):
         report = Report()
         changed = app_changes(app)
         kept = [p for p in changed if not NEVER_SAVE.search(p)]
+        hashes = {p: blob(app, p) for p in kept}
+        if page:
+            path, checked = page
+            if (app / path).read_bytes() != checked:
+                raise Stop(f"{path} changed during the check. Show the revised page and save preview")
+            hashes[path] = git(app, "hash-object", "--no-filters", "--stdin",
+                               check=True, input_bytes=checked).stdout.decode().strip()
+            if path not in kept:
+                base = git(app, "rev-parse", "-q", "--verify", f"origin/main:{path}").stdout.decode().strip()
+                if base != hashes[path]:
+                    raise Stop(f"{path} must be included among the app files to save")
         record.parent.mkdir(parents=True, exist_ok=True)
-        record.write_text(json.dumps({p: blob(app, p) for p in kept}, indent=1))
+        record.write_text(json.dumps(hashes, indent=1))
         lines = ["APP FILES. Show this whole list under \"In your app\", one file a line, nothing grouped or left out. Add only these files:"]
         lines += [f"- `{p}`" + (" (taken out)" if not (app / p).exists() else "") for p in kept] or ["- (no changes)"]
+        if page and page[0] not in kept:
+            lines.append(f"The checked page `{page[0]}` is already in the app's main copy. Its bytes will be checked again after the save.")
         if len(kept) < len(changed):
             lines.append("Never add these, which stay on this computer: " + ", ".join(p for p in changed if NEVER_SAVE.search(p)))
         place = where_origin(app)
@@ -694,7 +776,9 @@ def main():
     app = sub.add_parser("app")
     app.add_argument("app", nargs="?")
     app.add_argument("--record", required=True)
-    app.add_argument("--after", action="store_true")
+    app_mode = app.add_mutually_exclusive_group()
+    app_mode.add_argument("--after", action="store_true")
+    app_mode.add_argument("--page", nargs=2, metavar=("WEEK", "CHECKED_COPY"))
     close = sub.add_parser("close")
     close.add_argument("week")
     close.add_argument("--save")

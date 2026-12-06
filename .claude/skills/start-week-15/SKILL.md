@@ -15,7 +15,7 @@ metadata:
 
 - The opening comes first, word for word; a request (Docker, the vault's address) is its last line.
 - At most two rounds of up to three questions, each with your proposal.
-- Follow `references/session-rules.md` and `references/code-save.md`. Run `scripts/lab_check.py` with `page`, `app` and `preview` before showing them, `before-push` on yes, `saved` and `app --after` after saving, and `close` before your last line.
+- Follow `references/session-rules.md` and `references/code-save.md`. Run `scripts/lab_check.py` with `page`, `app --page 15` and `preview` as directed below, `before-push` on yes, `saved` and `app --after` after saving, and `close` before your last line.
 - Nothing firmer than what ran: a result from this computer is "on your computer"; a check you did not see pass is "Not passed yet".
 - The close line, or "Week 15 is still open.", is your last line.
 
@@ -66,13 +66,13 @@ Then write `docs/epics/epic-2/goal.md`, up to ten lines, and show it:
 
 ## 3. Run
 
-1. Build in small steps on that branch, following `docs/EXTENDING.md`, in the founder's brand.
+1. Build in small steps on that branch, following `docs/EXTENDING.md`, in the founder's brand. If epic 2 already works in this app, keep its code and run the current checks and founder trial. Use earlier notes to guide the checks.
 2. Anything a member saves is theirs. A new table gets row level security, so a member sees only their own rows, and a test in `tests/e2e/security.spec.ts` that a second member cannot read them.
 3. Run the app's checks: `pnpm verify:source` (code style, types, unit tests, build, secret scan, package audit). Fix what this week's work broke and run them again once. The package audit may report problems in packages the base app came with: record them, do not chase them.
 4. Restart the app with the new build: `node scripts/start-local.mjs --stop`, then start it again as in Reads step 4, so it keeps running after your reply. It applies new database changes. Wait for "Your app is running" in `.local/start.log`. If the journey keeps member data, now run `pnpm exec playwright test tests/e2e/security.spec.ts --project=desktop`, after the restart has applied the new table. Then: "It's running. Open http://127.0.0.1:4310 and try this: <done test>. Tell me how it went." First time on this app: "Choose **Create an account**, with an address ending in @example.test and a password of 12 or more characters."
 5. Fix what they find and ask again, once. Still failing, or they could not try it: the result is "Not passed yet", whatever your own checks show.
 6. **Screenshots.** Write `docs/epics/epic-2/steps.json`, three to six steps of the journey that show every part of the done test (shape: `docs/epics/example/steps.json`). Run `node scripts/screens.mjs --url http://127.0.0.1:4310 --steps docs/epics/epic-2/steps.json --out docs/epics/epic-2/screens/`. Mask any email address or person's name (`{ "mask": "<label or text>" }`); never leave a step out for it. Check it ends "Saved X of X screenshots" and look at each picture. It fails: "Please take a screenshot of each step and drop them in docs/epics/epic-2/screens/, then tell me." Then name them `01-<step>.png` and so on, in journey order, and write `screens.json` in that folder yourself (`file`, `name`, `caption` for each).
-7. **The page.** Write `docs/epics/epic-2/page.json`, its `title` "Epic 2: <journey name>", and run `node scripts/screens.mjs --page docs/epics/epic-2/page.json --out docs/week-15.html`, then the page check (`session-rules.md`, step 1) on it, with `design.md`'s fonts and colours. If you have a tool that publishes a Claude artifact, publish `docs/week-15.html` with it: that is the page link. If not, or it fails, open the file for the founder; its link is the file on GitHub after the save, only if the app's copy is on GitHub (`git remote get-url origin`), otherwise none.
+7. **The page.** Write a fresh `docs/epics/epic-2/page.json` from this run's checks and captures, even when the journey was built earlier. Set its `title` to "Epic 2: <journey name>". Resolve every screenshot path relative to this manifest and check it points to this run's file inside the app. A missing path in an earlier draft means rebuild the manifest from the current captures. From the app folder run `node scripts/screens.mjs --page docs/epics/epic-2/page.json --out docs/week-15.html`, then finish the page with `page-rules.md`. Copy the finished `docs/week-15.html` byte for byte to this session's `week-15/page.html` and run the page check there (`session-rules.md`, step 1), with `design.md`'s fonts and colours. If a Claude artifact tool is available, show the checked page from that copy and use its link. Otherwise open the checked page for the founder. Its link is the file on GitHub after the save only if the app's copy is on GitHub (`git remote get-url origin`), otherwise use the local file.
 
 "Here's your screenshots page." Up to three lines.
 
@@ -88,7 +88,9 @@ Good means: every picture is the founder's own app, running, in their brand; a s
 
 ## 4. Save
 
-Prepare these files, then follow “Show both saves” in `references/code-save.md` before asking for a yes.
+Use this session's new working folder for the save, even if a page or note already exists. Read the vault's current main and write the Week 15 note with this run's observations and the current page. If the note already exists, update it with what this run verified or left open. Follow “Show both saves” in `references/code-save.md` before asking for a yes.
+
+For the app check, use `app --record <absolute week-15 folder>/app.json --page 15 <absolute week-15 folder>/page.html` from the app folder. Use the same `--page 15` arguments for the fresh record on yes. If the checked page already matches main and the app check lists no changes, verify that page with `app --after` and carry on with the fresh vault save.
 
 - **Vault files.** `what-i-learnt-epic-2.md` in full; the "My app" lines in `README.md` that change; its `README.md` row: `what-i-learnt-epic-2.md` | What I learnt building epic 2.
 - **In your app:** every file the app check lists, one a line, with a few plain words on what changed; each screenshot by name with what it shows.
