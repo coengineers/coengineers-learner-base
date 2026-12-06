@@ -1,7 +1,7 @@
 {
   "plugin": "coengineers",
   "version": "0.18.10",
-  "sourceCommit": "363c3242adc64cbb5209df8ab94efa8a03f0918a",
+  "sourceCommit": "23366237e8129d85e712019c599b861c45182a60",
   "skills": [
     "product-prd-builder",
     "app-make-it-yours",
@@ -31,7 +31,7 @@
     "product-prd-builder/references/session-rules.md": "85dc53f437ab7099cabaa6a66a1bda526474df148d6e2fb6ac16c450e4d222a6",
     "product-prd-builder/references/vault-save.md": "6977fac75a9c933b62272818b5bb1ee517445d8a7c2448ee011b4109e2475b34",
     "product-prd-builder/references/week-13-page.html": "d83bf667adc941f40a6542b67aa29923ae0fa9070cb4325ea83ab0a5fc9ed4c7",
-    "product-prd-builder/references/week-13-session.md": "774acd9708d84e4c3ae623e8dbab4c8587eca407e3e09c11a35e0e10f84de54c",
+    "product-prd-builder/references/week-13-session.md": "a05d9edeccd408731f55658a39ab8b9d53bc1ef66bfa06cc86fac9cc7de97d0d",
     "product-prd-builder/scripts/check_prices.py": "015208649ed4a46eff59d95538949c0dc202d8300ae6cae2d7620fc11be92dc6",
     "product-prd-builder/scripts/lab_check.py": "b78c44186df90328fb8acf0d115f72c0a826d72d42d8d4b53869354909306895",
     "app-make-it-yours/SKILL.md": "22b6d9c39e1485608c108e3e7920454e1ea9bca06df954e447daf0612198ee45",
@@ -98,7 +98,7 @@
     "start-week-13/references/session-rules.md": "85dc53f437ab7099cabaa6a66a1bda526474df148d6e2fb6ac16c450e4d222a6",
     "start-week-13/references/vault-save.md": "6977fac75a9c933b62272818b5bb1ee517445d8a7c2448ee011b4109e2475b34",
     "start-week-13/references/week-13-page.html": "d83bf667adc941f40a6542b67aa29923ae0fa9070cb4325ea83ab0a5fc9ed4c7",
-    "start-week-13/references/week-13-session.md": "774acd9708d84e4c3ae623e8dbab4c8587eca407e3e09c11a35e0e10f84de54c",
+    "start-week-13/references/week-13-session.md": "a05d9edeccd408731f55658a39ab8b9d53bc1ef66bfa06cc86fac9cc7de97d0d",
     "start-week-13/scripts/check_prices.py": "015208649ed4a46eff59d95538949c0dc202d8300ae6cae2d7620fc11be92dc6",
     "start-week-13/scripts/lab_check.py": "b78c44186df90328fb8acf0d115f72c0a826d72d42d8d4b53869354909306895",
     "start-week-14/SKILL.md": "e9e24034ca0e83153b1145fcd02dba885d0b5bd843238a33a6ae7a8dc8b77c83",

@@ -36,9 +36,11 @@ Then: "Anything else before I build your PRD walkthrough?"
 
 A file missing: ask in round 1 for what it would hold, with a proposal from the founder's opening answer. An epic without a done test a member could try: propose one (what to do, and what they see). Until all eight have one, save what there is with each missing done test as "To find out", and the week stays open.
 
-A check can use confirmed offer details with a suggested action or screen result. Label the suggested part `Proposal:` beside the done test on the walkthrough and in the PRD. Keep confirmed prices, choices and terms unlabelled.
-
 ## 3. Build: the PRD walkthrough
+
+Before writing the walkthrough and `prd.md`, make a working table with one row per detail: draft wording, current source line or founder reply, and where it appears in the page and Markdown. Check version 1 scope and each epic's deliverable, test steps and expected results clause by clause. Include payment and access terms such as expiry or no expiry, operational procedures, test inputs and acceptance criteria.
+
+A go-ahead to build or save leaves the specific decisions where they were. A reply settling part of a plan confirms only the part it covers. Treat each added detail as proposed until a current source or reply confirms it. Keep the useful suggestion in a separate sentence beginning `Proposal:`. Keep confirmed facts and fixed course details unlabelled. Use the same qualified wording in each card and `prd.md`.
 
 "Here's your PRD walkthrough." Then the way of working, in one line: "From Week 14, each epic is built the same way: a session where I read the epic and sum it up, up to two rounds of questions, a goal (a short note of what will be built and its done test) that you approve with a yes, then the run, where Claude Code (the part of the Claude desktop app that works on the files on your computer) builds it, tests it and shows it to you working." If Build Now is linked: "To save it in Build Now later, copy this page's link and paste it here." Then, in the same reply, go straight to the save (turn 4). If they ask for a change, make it and show the save again.
 
@@ -58,6 +60,8 @@ Keep code file names, tools and service names for Weeks 14 to 21. The walkthroug
 4. **How each epic is built:** an inline SVG loop: Session, Questions, Goal (with a "yes" stamp), Run, back to Session, labelled "every week, epics 1 to 8", readable on a phone, with the four steps also written underneath in one line each.
 
 Each term is defined where it first appears on the page, in the words used in the session: PRD, epic, feature, journey, base app, goal, done test (a check you can try and see).
+
+Before the page and preview checks, compare the rendered page, including opened cards, feature links, journey summaries and captions, and `prd.md` with the table. Check newly worded details against their sources too. Put each unconfirmed phrase in `unsure.txt` as `Proposal: <exact words used>` for both checks. Include each wording if it varies by location. Keep the table in the working folder.
 
 Good means: every card matches `prd.md`; every done test is something the founder could try and see; the loop shows all four steps and the yes; no term is used before it is defined.
 
