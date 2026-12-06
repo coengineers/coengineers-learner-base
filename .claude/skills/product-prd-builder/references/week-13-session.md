@@ -36,6 +36,8 @@ Then: "Anything else before I build your PRD walkthrough?"
 
 A file missing: ask in round 1 for what it would hold, with a proposal from the founder's opening answer. An epic without a done test a member could try: propose one (what to do, and what they see). Until all eight have one, save what there is with each missing done test as "To find out", and the week stays open.
 
+A check can use confirmed offer details with a suggested action or screen result. Label the suggested part `Proposal:` beside the done test on the walkthrough and in the PRD. Keep confirmed prices, choices and terms unlabelled.
+
 ## 3. Build: the PRD walkthrough
 
 "Here's your PRD walkthrough." Then the way of working, in one line: "From Week 14, each epic is built the same way: a session where I read the epic and sum it up, up to two rounds of questions, a goal (a short note of what will be built and its done test) that you approve with a yes, then the run, where Claude Code (the part of the Claude desktop app that works on the files on your computer) builds it, tests it and shows it to you working." If Build Now is linked: "To save it in Build Now later, copy this page's link and paste it here." Then, in the same reply, go straight to the save (turn 4). If they ask for a change, make it and show the save again.
