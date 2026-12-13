@@ -10,3 +10,5 @@ test-results
 playwright-report
 # Vendored skill resources retain the reviewed plugin bytes and provenance.
 .claude/skills/
+# The screenshots pages the skills build each week, kept byte for byte as the page check saw them.
+docs/week-*.html
