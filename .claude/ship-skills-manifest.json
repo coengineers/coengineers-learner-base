@@ -101,7 +101,7 @@
     "start-week-13/references/week-13-session.md": "d547e8fd0d412181e882cfbc1b5551f72e2a6b9921db6ccc8eecd5db70d2266b",
     "start-week-13/scripts/check_prices.py": "015208649ed4a46eff59d95538949c0dc202d8300ae6cae2d7620fc11be92dc6",
     "start-week-13/scripts/lab_check.py": "c67fc2a35beb1b2f8b39919e4611fad96120631978bdfa9dd6ff1d2087b72126",
-    "start-week-14/SKILL.md": "db242297443353b93cfe06141c96699e91fb0cb27c3bd91cd8b9683bafe65299",
+    "start-week-14/SKILL.md": "4eb2b5c915e51570265e48287c308656768e2be328dfb119c4e5c0154a53b557",
     "start-week-14/references/build-now.md": "603ecdaf0f290689028fc2d0cea9605e7f2fce2604bbc0c835ce6c160b4ff506",
     "start-week-14/references/code-save.md": "be941e58687738b0e09891740d7ee0e38fe29a55d2730b66b06369c46198ab30",
     "start-week-14/references/page-rules.md": "8d0f7e340042d3ea593ebe7ab73b9c7793ff9258f43362affb5400cceb3beb27",
@@ -217,7 +217,7 @@
       "why": "Week 14 on a Mac or a Windows PC, and the Challenge page",
       "files": 1,
       "old": "d8f2820969c3850cc652579a7b713e9f389fe2392657463fb5b64f3cd133b3d2",
-      "new": "35e5a588521937e9acf2c096936406fda0cdbb2f87e70e13c1db14c7bcc52c8e"
+      "new": "1a96978874f4c74224a7cde5d3a0b3a533a4f577cbd402a573bff8b7d138a1fa"
     },
     {
       "why": "Week 14 numbering after the Python check",
