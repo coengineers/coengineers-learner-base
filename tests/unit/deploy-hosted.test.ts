@@ -1,5 +1,6 @@
 import {
   existsSync,
+  mkdirSync,
   readFileSync,
   readdirSync,
   rmSync,
@@ -31,6 +32,12 @@ const missingLiveCharges =
   "Missing: Stripe has not turned on live payments for your account yet.";
 const saveLiveKey = () =>
   fixture.write(".prod.vars", "STRIPE_SECRET_KEY=" + fake.liveKey + "\n");
+const editor = process.platform === "darwin" ? "open -e " : "xdg-open ";
+const resendFile = ".local/resend-key";
+const from = "hello@mail.example.test";
+const sender = "Sam's Club & Co.";
+const to = "sam@example.test";
+const emailArgs = ["--from", from, "--sender", sender, "--to", to];
 
 function passes(result: ReturnType<typeof fixture.hosted>) {
   expect(result.status, output(result)).toBe(0);
@@ -38,6 +45,7 @@ function passes(result: ReturnType<typeof fixture.hosted>) {
     fake.token,
     fake.testKey,
     fake.liveKey,
+    fake.resendKey,
     fake.database,
     fake.webhook,
     fake.supabaseSecret,
@@ -54,6 +62,7 @@ describe("hosted app commands", () => {
     ["members", "staging"],
     ["back", "production"],
     ["domain", "production", "--domain", "example.test"],
+    ["email", "staging", ...emailArgs],
   ])(
     "previews %s for %s until the founder says yes",
     (step, target, ...args) => {
@@ -86,9 +95,9 @@ describe("hosted app commands", () => {
     expect(fixture.calls()).toEqual([
       "wrangler login",
       "wrangler login",
-      "open -e .local/supabase-token",
-      "open -e .prod.vars",
-      "open -e .prod.vars",
+      editor + ".local/supabase-token",
+      editor + ".prod.vars",
+      editor + ".prod.vars",
     ]);
   });
 
@@ -109,6 +118,22 @@ describe("hosted app commands", () => {
     passes(result);
     expect(result.stdout.trim().split("\n").at(-1)).toBe("Ready for staging.");
     expect(fixture.calls()).toEqual(accountChecks);
+  });
+
+  it("runs the local Wrangler script through Node before looking on PATH", () => {
+    fixture.setup("staging");
+    mkdirSync(fixture.file("node_modules/wrangler/bin"), { recursive: true });
+    fixture.write(
+      "node_modules/wrangler/bin/wrangler.js",
+      String.raw`require("node:fs").appendFileSync(".local/calls",
+        "local Wrangler " + process.argv.slice(2).join(" ") + "\n");`,
+    );
+    passes(fixture.hosted("check", "staging"));
+    expect(fixture.calls()).toEqual([
+      "local Wrangler --version",
+      "local Wrangler whoami --json",
+      ...accountChecks.slice(2),
+    ]);
   });
 
   it("uses the pinned Supabase fallback when there is no installed CLI", () => {
@@ -468,6 +493,119 @@ describe("hosted app commands", () => {
       "POST api.stripe.com/v1/webhook_endpoints/we_FAKE",
     );
     expect(existsSync(fixture.file(".prod.vars"))).toBe(false);
+  });
+});
+
+describe("hosted sign-up emails", () => {
+  it("opens a private Resend key file", () => {
+    const result = fixture.hosted("key-file", "staging", "--name", "resend");
+    passes(result);
+    expect(result.stdout.trim()).toBe(
+      "Paste your Resend sending key after RESEND_API_KEY= in .local/resend-key, then save and close it.",
+    );
+    expect(fixture.read(resendFile)).toBe("RESEND_API_KEY=\n");
+    expect(statSync(fixture.file(resendFile)).mode & 0o777).toBe(0o600);
+    expect(fixture.calls()).toEqual([editor + resendFile]);
+  });
+
+  it("shows all four email actions on a dry run without calling either provider", () => {
+    const result = fixture.hosted(
+      "email",
+      "staging",
+      ...emailArgs,
+      "--dry-run",
+      "--yes",
+    );
+    passes(result);
+    expect(result.stdout.trim().split("\n")).toEqual([
+      "Send your app's sign-up emails from your own address, through Resend.",
+      "Would run: Resend: POST /emails with [hidden] to send one test email to sam@example.test.",
+      "Would run: Supabase: PATCH /v1/projects/<project-ref>/config/auth with [hidden] to send sign-up emails through smtp.resend.com.",
+      "Would run: Remove .local/resend-key.",
+      "Would run: Record the sender in hosted.json.",
+    ]);
+    expect(fixture.calls()).toEqual([]);
+  });
+
+  it("sends one test email before setting up Supabase and saves only the sender details", () => {
+    fixture.setup("production", { domain: "example.test" });
+    fixture.write(resendFile, "RESEND_API_KEY=" + fake.resendKey);
+    const result = fixture.hosted("email", "production", ...emailArgs, "--yes");
+    passes(result);
+    expect(fixture.calls()).toEqual([
+      "POST api.resend.com/emails",
+      "PATCH api.supabase.com/v1/projects/" +
+        fake.productionRef +
+        "/config/auth",
+    ]);
+    const state = JSON.parse(fixture.read(".local/state.json"));
+    expect(state.testEmail).toEqual({
+      from: JSON.stringify(sender) + " <" + from + ">",
+      to: [to],
+      subject: "Your app can send email",
+      text: "This is a test from your app. Sign-up emails to your members will come from hello@mail.example.test.",
+    });
+    expect(state.emailSettings).toEqual({
+      external_email_enabled: true,
+      mailer_autoconfirm: false,
+      smtp_admin_email: from,
+      smtp_host: "smtp.resend.com",
+      smtp_port: "465",
+      smtp_user: "resend",
+      smtp_pass: fake.resendKey,
+      smtp_sender_name: sender,
+      rate_limit_email_sent: 30,
+    });
+    expect(existsSync(fixture.file(resendFile))).toBe(false);
+    const { staging, production } = fixture.settings();
+    expect(staging.email).toBeUndefined();
+    expect(production.email).toEqual({
+      provider: "resend",
+      from,
+      sender,
+      date: new Date(production.email.date).toISOString(),
+    });
+    expect(fixture.read("hosted.json")).not.toContain(fake.resendKey);
+    expect(result.stdout.trim()).toBe(
+      "Sign-up emails from your live app now come from hello@mail.example.test. A test email went to sam@example.test.",
+    );
+  });
+
+  it.each([
+    [
+      "an unverified domain",
+      { resendUnverified: true },
+      "Resend has not verified mail.example.test yet. In Resend, open Domains, check its records show Verified, then try again.",
+    ],
+    [
+      "a bad key",
+      { resendBadKey: true },
+      "Resend did not accept the key. Make a new sending key in Resend and paste it again.",
+    ],
+  ])(
+    "keeps the key and stops before Supabase for %s",
+    (_reason, state, message) => {
+      fixture.setup("staging");
+      fixture.state(state);
+      fixture.write(resendFile, "RESEND_API_KEY=" + fake.resendKey);
+      const result = fixture.hosted("email", "staging", ...emailArgs, "--yes");
+      expect(result.status).toBe(1);
+      expect(output(result)).not.toContain(fake.resendKey);
+      expect(result.stderr.trim()).toBe(message);
+      expect(fixture.calls()).toEqual(["POST api.resend.com/emails"]);
+      expect(fixture.read(resendFile)).toContain(fake.resendKey);
+      expect(fixture.settings().staging.email).toBeUndefined();
+    },
+  );
+
+  it("refuses a sender outside the live domain", () => {
+    fixture.setup("production", { domain: "ample.test" });
+    const result = fixture.hosted("email", "production", ...emailArgs, "--yes");
+    expect(result.status).toBe(1);
+    expect(result.stderr.trim()).toBe(
+      "Use an address at your own domain, such as hello@ample.test.",
+    );
+    expect(fixture.calls()).toEqual([]);
   });
 });
 

@@ -11,6 +11,7 @@ import { basename } from "node:path";
 import { parseArgs } from "node:util";
 import { hostedSettings, httpsAddress } from "./hosted-settings.mjs";
 import { pnpmCommand, supabaseCommand } from "./local-tools.mjs";
+import { openInEditor } from "./open-editor.mjs";
 import {
   localFolder,
   privateVars,
@@ -35,6 +36,7 @@ import {
   hostedAuth,
   prepareStagingMembers,
   projectKeys,
+  supabaseApi,
   supabaseOrganisation,
   supabaseRef,
 } from "./hosted-supabase.mjs";
@@ -48,6 +50,30 @@ import {
 
 const tokenFile = ".local/supabase-token";
 const liveKeyFile = ".prod.vars";
+const resendKeyFile = ".local/resend-key";
+const keyFiles = {
+  "supabase-token": {
+    file: tokenFile,
+    initial: "",
+    description: "Open .local/supabase-token for your Supabase access token.",
+    instructions:
+      "Paste your Supabase access token into .local/supabase-token, then save and close it.",
+  },
+  stripe: {
+    file: liveKeyFile,
+    initial: "STRIPE_SECRET_KEY=\n",
+    description: "Open .prod.vars for your live Stripe key.",
+    instructions:
+      "Paste your live Stripe secret key after STRIPE_SECRET_KEY= in .prod.vars, then save and close it.",
+  },
+  resend: {
+    file: resendKeyFile,
+    initial: "RESEND_API_KEY=\n",
+    description: "Open .local/resend-key for your Resend sending key.",
+    instructions:
+      "Paste your Resend sending key after RESEND_API_KEY= in .local/resend-key, then save and close it.",
+  },
+};
 const descriptions = {
   check: "Check the tools, your sign-ins and this copy's settings.",
   "key-file": "Open a private file for you to paste your key into.",
@@ -61,10 +87,20 @@ const descriptions = {
   back: "Put back the previous app version and check the address.",
   domain:
     "Move the live app to your own address and update sign-in and payments.",
+  email:
+    "Send your app's sign-up emails from your own address, through Resend.",
   forget:
-    "Remove the saved Supabase token and any live Stripe key file left here.",
+    "Remove the saved Supabase token and any Stripe or Resend key files left here.",
 };
-const needsYes = ["create", "database", "deploy", "members", "back", "domain"];
+const needsYes = [
+  "create",
+  "database",
+  "deploy",
+  "members",
+  "back",
+  "domain",
+  "email",
+];
 const productionPreflightSteps = ["create", "database", "deploy"];
 const freeAddressHelp =
   "In Cloudflare, open Workers & Pages and choose a name for your free address. Then tell Claude Code the name.";
@@ -81,6 +117,9 @@ function options() {
         name: { type: "string" },
         region: { type: "string" },
         domain: { type: "string" },
+        from: { type: "string" },
+        sender: { type: "string" },
+        to: { type: "string" },
       },
     });
   } catch {
@@ -92,7 +131,7 @@ function options() {
     positionals: [step, extra],
     values,
   } = parsed;
-  const { target, name, region, domain } = values;
+  const { target, name, region, domain, from, sender, to } = values;
   if (
     !Object.hasOwn(descriptions, step) ||
     extra ||
@@ -107,19 +146,33 @@ function options() {
     throw new StepError("A custom domain is for the live app only.");
   if (
     step === "key-file" &&
-    name !== "supabase-token" &&
-    !(target === "production" && name === "stripe")
+    (!Object.hasOwn(keyFiles, name) ||
+      (name === "stripe" && target !== "production"))
   )
     throw new StepError(
-      "Use --name supabase-token, or use --target production --name stripe for the live Stripe key.",
+      "Use --name supabase-token or --name resend, or use --target production --name stripe for the live Stripe key.",
     );
   if (
-    (name && step !== "key-file") ||
-    (region && step !== "create") ||
-    (domain && step !== "domain")
+    (name !== undefined && step !== "key-file") ||
+    (region !== undefined && step !== "create") ||
+    (domain !== undefined && step !== "domain")
   )
     throw new StepError(
       "Use --name with key-file, --region with create or --domain with domain.",
+    );
+  if (step === "email") {
+    const address = /^[^\s@<>"]+@[a-z0-9.-]+\.[a-z]{2,}$/i;
+    if (!address.test(from) || !address.test(to))
+      throw new StepError(
+        "Use --from with your sending address and --to with your own email address.",
+      );
+    if (!sender?.trim() || !/^[\p{L}\p{Nd} .'&-]{1,60}$/u.test(sender))
+      throw new StepError(
+        "Use --sender with a name of up to 60 characters. Use letters, numbers, spaces, full stops, apostrophes, ampersands or hyphens.",
+      );
+  } else if (from !== undefined || sender !== undefined || to !== undefined)
+    throw new StepError(
+      "Use --from, --sender and --to only with the email step.",
     );
   if (region && !/^[a-z]{2}(?:-[a-z]+)+-[1-9]$/.test(region))
     throw new StepError("Use a Supabase region such as eu-west-2 for London.");
@@ -144,10 +197,7 @@ const domainAddress = (domain) => {
 function describe(step, args) {
   if (step === "database" && args.target === "production")
     return "Back up the live database, then apply this app's database changes to it.";
-  if (step === "key-file")
-    return args.name === "stripe"
-      ? "Open .prod.vars for your live Stripe key."
-      : "Open .local/supabase-token for your Supabase access token.";
+  if (step === "key-file") return keyFiles[args.name].description;
   if (step === "create")
     return (
       descriptions.create +
@@ -194,8 +244,8 @@ function preview(args) {
     ],
     "key-file": [
       name === "stripe"
-        ? "Make .prod.vars with an empty Stripe key and run open -e .prod.vars"
-        : "Make .local/supabase-token and run open -e .local/supabase-token",
+        ? "Make .prod.vars with an empty Stripe key and open it in your text editor"
+        : "Make " + keyFiles[name]?.file + " and open it in your text editor",
     ],
     login: ["wrangler login"],
     plan: ["Show the create, database and deploy steps."],
@@ -263,7 +313,19 @@ function preview(args) {
       status,
       "Record the new address in hosted.json.",
     ],
-    forget: ["Remove .local/supabase-token and .prod.vars if they exist."],
+    email: [
+      "Resend: POST /emails with [hidden] to send one test email to " +
+        args.to +
+        ".",
+      "Supabase: PATCH " +
+        config +
+        " with [hidden] to send sign-up emails through smtp.resend.com.",
+      "Remove .local/resend-key.",
+      "Record the sender in hosted.json.",
+    ],
+    forget: [
+      "Remove .local/supabase-token, .prod.vars and .local/resend-key if they exist.",
+    ],
   };
   if (step === "plan") {
     for (const next of ["create", "database", "deploy"])
@@ -372,12 +434,11 @@ function resolveWorker({ target, settings, entry, other }) {
   };
 }
 
-function keyFile(name) {
-  const stripe = name === "stripe";
-  const file = stripe ? liveKeyFile : tokenFile;
+async function keyFile(name) {
+  const { file, initial, instructions } = keyFiles[name];
   localFolder();
   try {
-    writeFileSync(file, stripe ? "STRIPE_SECRET_KEY=\n" : "", {
+    writeFileSync(file, initial, {
       flag: "wx",
       mode: 0o600,
     });
@@ -385,15 +446,95 @@ function keyFile(name) {
     if (error.code !== "EEXIST") throw error;
   }
   chmodSync(file, 0o600);
-  console.log(
-    stripe
-      ? "Paste your live Stripe secret key after STRIPE_SECRET_KEY= in .prod.vars, then save and close it."
-      : "Paste your Supabase access token into .local/supabase-token, then save and close it.",
+  console.log(instructions);
+  if (!(await openInEditor(file)))
+    throw new StepError(
+      "Could not open the editor. Open the file named above in your text editor.",
+    );
+}
+
+async function sendTestEmail({ from, sender, to }, key, domain) {
+  const response = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: "Bearer " + key,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      from: JSON.stringify(sender) + " <" + from + ">",
+      to: [to],
+      subject: "Your app can send email",
+      text:
+        "This is a test from your app. Sign-up emails to your members will come from " +
+        from +
+        ".",
+    }),
+    redirect: "error",
+    signal: AbortSignal.timeout(20_000),
+  }).catch(() => null);
+  const body = await response?.json().catch(() => null);
+  if (response?.status === 200 && body?.id) return;
+  if (
+    response?.status === 403 &&
+    body?.name === "validation_error" &&
+    /not verified|verify/i.test(body.message)
+  )
+    throw new StepError(
+      "Resend has not verified " +
+        domain +
+        " yet. In Resend, open Domains, check its records show Verified, then try again.",
+    );
+  if (response?.status === 401 || response?.status === 403)
+    throw new StepError(
+      "Resend did not accept the key. Make a new sending key in Resend and paste it again.",
+    );
+  throw new StepError(
+    "Resend could not send the test email. Try again in a few minutes.",
   );
-  requireTool(
-    tool("open", ["-e", file]),
-    "Could not open the editor. Open the file named above in your text editor.",
+}
+
+async function setupEmail(args) {
+  const { entry, target, from, sender } = args;
+  const domain = from.split("@")[1].toLowerCase();
+  const liveDomain = entry.domain?.toLowerCase();
+  if (
+    target === "production" &&
+    liveDomain &&
+    domain !== liveDomain &&
+    !domain.endsWith("." + liveDomain)
+  )
+    throw new StepError(
+      "Use an address at your own domain, such as hello@" + liveDomain + ".",
+    );
+  const key =
+    process.env.RESEND_API_KEY ?? privateVars(resendKeyFile).RESEND_API_KEY;
+  if (!/^re_[A-Za-z0-9_]+$/.test(key))
+    throw new StepError(
+      "Paste your Resend sending key in .local/resend-key first. Run the key-file step with --name resend.",
+    );
+  await sendTestEmail(args, key, domain);
+  await supabaseApi(
+    "projects/" + entry.supabaseProjectRef + "/config/auth",
+    "PATCH",
+    {
+      external_email_enabled: true,
+      mailer_autoconfirm: false,
+      smtp_admin_email: from,
+      smtp_host: "smtp.resend.com",
+      smtp_port: "465",
+      smtp_user: "resend",
+      smtp_pass: key,
+      smtp_sender_name: sender,
+      rate_limit_email_sent: 30,
+    },
   );
+  rmSync(resendKeyFile, { force: true });
+  entry.email = {
+    provider: "resend",
+    from,
+    sender,
+    date: new Date().toISOString(),
+  };
 }
 
 async function missingChecks(args, config) {
@@ -611,6 +752,21 @@ async function change(args) {
   }
   if (!entry.supabaseProjectRef)
     throw new StepError("Run the create step for this copy first.");
+  const label = target === "production" ? "live" : target;
+  if (step === "email") {
+    await setupEmail(args);
+    save();
+    console.log(
+      "Sign-up emails from your " +
+        label +
+        " app now come from " +
+        args.from +
+        ". A test email went to " +
+        args.to +
+        ".",
+    );
+    return;
+  }
   if (step === "database") {
     changeDatabase(target, ref, privateState);
     console.log("Applied the database changes for " + target + ".");
@@ -622,7 +778,6 @@ async function change(args) {
     return;
   }
   const { name, address } = resolveWorker(args);
-  const label = target === "production" ? "live" : target;
   if (step === "back") {
     if (!entry.versions.length)
       throw new StepError("There is no earlier saved version for this copy.");
@@ -775,7 +930,8 @@ async function main() {
   }
   if (step === "key-file") return keyFile(args.name);
   if (step === "forget") {
-    for (const file of [tokenFile, liveKeyFile]) rmSync(file, { force: true });
+    for (const { file } of Object.values(keyFiles))
+      rmSync(file, { force: true });
     console.log("Removed the saved sign-in files.");
     return;
   }

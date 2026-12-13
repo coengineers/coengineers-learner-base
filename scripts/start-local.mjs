@@ -14,6 +14,7 @@ import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
+import { startInBackground } from "./background.mjs";
 import { commandOutput, pnpmCommand, supabaseCommand } from "./local-tools.mjs";
 
 const windows = process.platform === "win32";
@@ -29,7 +30,7 @@ const dockerHelp =
 const supabaseHelp =
   "The local database could not start. Check Docker Desktop and your internet connection, then run this again.";
 const startHelp =
-  "The app did not open. Run node scripts/start-local.mjs again. Ask at Saturday office hours in Everyday, with the one line Claude showed you.";
+  "The app did not open. Run node scripts/start-local.mjs again, or bring the one line Claude showed you to office hours.";
 const children = new Set();
 const control = createServer();
 let endpoint;
@@ -420,13 +421,26 @@ async function main() {
   }
   const args = process.argv.slice(2);
   const stop = args[0] === "--stop";
-  if (args.length && (!stop || args.length > 1)) {
+  const background = args[0] === "--background";
+  if (args.length > 1 || (args.length && !stop && !background)) {
     throw Error(
-      "Run node scripts/start-local.mjs to start the app, or add --stop to stop it.",
+      "Run node scripts/start-local.mjs to start the app, add --background to start it and carry on, or add --stop to stop it.",
     );
   }
 
   const folder = await realpath(fileURLToPath(new URL("..", import.meta.url)));
+  if (background) {
+    startInBackground({
+      script: import.meta.filename,
+      args: [],
+      cwd: folder,
+      log: ".local/start.log",
+    });
+    console.log(
+      "Starting your app. It keeps running after this. Its progress is in .local/start.log.",
+    );
+    return;
+  }
   process.chdir(folder);
   const hash = createHash("sha256").update(folder).digest("hex").slice(0, 12);
   const temp = join(tmpdir(), "ce-" + (process.getuid?.() ?? ""));

@@ -14,6 +14,7 @@ export const fake = {
   database: "FAKE_DATABASE_PASSWORD",
   testKey: "sk_test_" + "FAKE_TEST_KEY",
   liveKey: "sk_live_" + "FAKE_LIVE_KEY",
+  resendKey: "re_" + "FAKE_SENDING_KEY",
   publishable: "sb_publishable_" + "FAKE_PUBLIC_KEY",
   supabaseSecret: "sb_secret_" + "FAKE_SERVER_KEY",
   webhook: "whsec_" + "FAKE_SIGNING_KEY",
@@ -144,6 +145,7 @@ export function cliFixture() {
         timeout: 15_000,
         env: {
           ...process.env,
+          RESEND_API_KEY: undefined,
           PATH: file("bin"),
           COURSE_TEST_NODE: process.execPath,
           COURSE_TEST_TOOL: file("tool.cjs"),
@@ -292,6 +294,20 @@ global.fetch = async (input, init = {}) => {
   const reply = (data, status = 200) => Response.json(data, { status });
   fs.appendFileSync(".local/calls", method + " " + url.hostname + url.pathname + "\n");
   if (state.fetchFails) throw Error(fake.token + fake.liveKey);
+  if (url.hostname === "api.resend.com") {
+    assert.equal(url.href, "https://api.resend.com/emails");
+    assert.equal(method, "POST");
+    assert.equal(init.headers.Authorization, "Bearer " + fake.resendKey);
+    assert.equal(init.headers["Content-Type"], "application/json");
+    assert.equal(init.redirect, "error");
+    assert.ok(init.signal instanceof AbortSignal);
+    if (state.resendUnverified)
+      return reply({ name: "validation_error", message: "Domain not verified " + fake.resendKey }, 403);
+    if (state.resendBadKey) return reply({ message: fake.resendKey }, 401);
+    state.testEmail = body;
+    save();
+    return reply({ id: "test-email" });
+  }
   if (url.hostname === "api.supabase.com") {
     assert.equal(init.headers.Authorization, "Bearer " + fake.token);
     if (url.pathname === "/v1/organizations") return reply(state.organisations || [{ slug: "test-organisation" }]);
@@ -305,6 +321,11 @@ global.fetch = async (input, init = {}) => {
       return reply([]);
     }
     if (url.pathname.endsWith("/config/auth")) {
+      if (method === "PATCH" && state.testEmail) {
+        state.emailSettings = body;
+        save();
+        return reply({});
+      }
       if (method === "PATCH") {
         const expected = state.authAddress || "https://test-staging.example.test";
         assert.equal(body.site_url, expected);
