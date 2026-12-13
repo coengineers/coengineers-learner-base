@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { delimiter, resolve } from "node:path";
 import ts from "typescript";
 import { format, resolveConfig } from "prettier";
@@ -25,6 +25,9 @@ export function wrangler(args, options = {}) {
     CI: "true",
     ...options.env,
   };
+  const script = resolve("node_modules/wrangler/bin/wrangler.js");
+  if (existsSync(script))
+    return tool(process.execPath, [script, ...args], { ...options, env });
   return tool("wrangler", args, { ...options, env });
 }
 

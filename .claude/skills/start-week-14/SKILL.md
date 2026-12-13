@@ -23,19 +23,18 @@ Invite a try and wait for the reply before either save (code-save.md).
 
 ## Where you are
 
-This week runs in Claude Code, on the founder's Mac, in the folder they picked. If you cannot run commands on this computer, reply with exactly this and stop:
+This week runs in Claude Code, on the founder's computer (a Mac or a Windows PC), in the folder they picked. If you cannot run commands on this computer, reply with exactly this and stop:
 
-"This week runs in Claude Code. Open the Claude desktop app, choose Code, then This computer, pick an empty folder, and paste the line from the Do page."
+"This week runs in Claude Code. Open the Claude desktop app, choose Code, then This computer, pick an empty folder, and paste the line from the Challenge page."
 
-On Windows, reply only "This week runs on a Mac for now. Ask at Saturday office hours in Everyday about Windows." and stop.
+From the Challenge page's paste line, you may already have signed in and cloned. Check these in order and fix what you can, with a line to the founder only when they must do something. On Windows, a check that fails may mean the tool is installed but this session started before it: a new Claude Code session finds it.
 
-From the Do page's paste line, you may already have signed in and cloned. Check these in order and fix what you can, with a line to the founder only when they must do something:
-
-1. **Git.** `git --version`. Missing: run `xcode-select --install` and say "Apple's tools give me Git, which keeps track of every change to your app. Please press Install on Apple's window and tell me when it has finished." Wait, then check again.
-2. **GitHub.** `gh auth status`. The GitHub CLI missing: put the official release for this Mac's chip in the founder's own folder (no admin password) and add it to their shell profile. Not signed in: run `gh auth login --web --clipboard` and say "I've opened GitHub's sign-in page in your browser. If it asks for a code, paste it: it's on your clipboard. Then press **Authorize** and tell me." Then `gh auth setup-git`.
-3. **Private.** `gh repo view <address> --json visibility,owner`: the owner is the signed-in login. Public: "Your app's copy is public. On GitHub open Settings, then Change visibility, then Private, and tell me." Clone nothing and write nothing until it reads private.
-4. **The copy.** The app is in this folder: `scripts/start-local.mjs` is here. Cloned into a subfolder: work there from now on. Not cloned: `gh repo clone <address> .` in this empty folder.
-5. **Who saves.** For the app folder only, set Git's name to the GitHub login and its email to that login's private address (`<id>+<login>@users.noreply.github.com`, from `gh api user`), so saves show no email address.
+1. **Git.** `git --version`. Missing on a Mac: run `xcode-select --install` and say "Apple's tools give me Git, which keeps track of every change to your app. Please press Install on Apple's window and tell me when it has finished." Wait, then check again. Missing on Windows: run `winget install --id Git.Git -e` and say "I'm installing Git, which keeps track of every change to your app. If Windows asks to allow it, press **Yes**. When it has finished, close the Claude app, open it again, choose **Code**, pick this folder and paste the line from the Challenge page again." Then stop.
+2. **Python**, which runs the checks: `python3 --version` on a Mac (it comes with Apple's tools), `python --version` on Windows. Missing on Windows: say "If Windows asks to allow an install, press **Yes**.", run `winget install --id Python.Python.3.13 -e --scope user`, then check in a new shell.
+3. **GitHub.** `gh auth status`. The GitHub CLI missing: put the official release for this computer and its chip in the founder's own folder (no admin password) and add that folder to their PATH (a Mac: their shell profile; Windows: their user PATH). Not signed in: run `gh auth login --web --clipboard` and say "I've opened GitHub's sign-in page in your browser. If it asks for a code, paste it: it's on your clipboard. Then press **Authorize** and tell me." Then `gh auth setup-git`.
+4. **Private.** `gh repo view <address> --json visibility,owner`: the owner is the signed-in login. Public: "Your app's copy is public. On GitHub open Settings, then Change visibility, then Private, and tell me." Clone nothing and write nothing until it reads private.
+5. **The copy.** The app is in this folder: `scripts/start-local.mjs` is here. Cloned into a subfolder: work there from now on. Not cloned: `gh repo clone <address> .` in this empty folder.
+6. **Who saves.** For the app folder only, set Git's name to the GitHub login and its email to that login's private address (`<id>+<login>@users.noreply.github.com`, from `gh api user`), so saves show no email address.
 
 Then read: `references/session-rules.md` (how you sound and what is never said; its vault search and five turns are replaced by this file), `references/code-save.md` (both saves) and, if Build Now tools are here, `references/build-now.md`.
 
@@ -84,15 +83,15 @@ Start the app on your computer and take a screenshot of each screen.
 
 ## 3. Run
 
-1. **Installs, one at a time.** Ask before each, in one plain line saying what it is for, and wait for the yes. One already there and working needs no line. Use the official build for this Mac's chip.
-   - Node 22.19 or newer: "May I install Node, the program that runs your app's code on this computer?" Put it in the founder's own folder (no admin password) and add it to their shell profile.
-   - Docker Desktop: "May I download Docker Desktop? It's a free program that runs your app's data on this computer, and it needs to be open while you build." Download and open the installer. "Please drag Docker into Applications, open it from there and accept its terms. Tell me when it says it is running." Wait until `docker info` works. Installed but closed: "Open Docker Desktop, then tell me."
-   - pnpm 10.33.2, which fetches the code your app is built from: `npm install -g pnpm@10.33.2` (with Node in their own folder it needs no admin password). Check `pnpm --version` in a new shell.
+1. **Installs, one at a time.** Ask before each, in one plain line saying what it is for, and wait for the yes. One already there and working needs no line. Use the official build for this computer and its chip.
+   - Node 22.19 or newer: "May I install Node, the program that runs your app's code on this computer?" A Mac: put it in the founder's own folder (no admin password) and add it to their shell profile. Windows: the official zip for this PC's chip, unpacked in the founder's own folder and added to their user PATH.
+   - Docker Desktop: "May I download Docker Desktop? It's a free program that runs your app's data on this computer, and it needs to be open while you build." Download and open the installer. A Mac: "Please drag Docker into Applications, open it from there and accept its terms. It asks for your computer's password once, and you can skip its sign-in. Tell me when it says it is running." Windows: "Please press **Yes** if Windows asks, and keep the choices it offers, WSL 2 included. If it asks you to restart, restart, then open the Claude app, choose **Code**, pick this folder and type start week 14. Then open Docker Desktop and accept its terms; you can skip its sign-in. Tell me when it says **Engine running**." Wait until `docker info` works. Installed but closed: "Open Docker Desktop, then tell me."
+   - pnpm 10.33.2, which fetches the code your app is built from: `npm install -g pnpm@10.33.2` (with Node in their own folder it needs no admin password; on Windows, also add npm's folder to the user PATH if `pnpm` is not found). Check `pnpm --version` in a new shell.
    - The app's packages and the Supabase CLI: the first start fetches them. Ask: "May I start your app? The first time, it downloads the code it is built from, and Supabase, which keeps your members and data."
    - A font in `design.md` the app lacks: "May I download <font> from Google Fonts? It's free." Its `.woff2` goes in `apps/web/public/fonts/`, with an `@font-face` in `apps/web/src/styles.css` like Inter's.
    - After each install, check it works in a new shell, not only this one.
 2. **Your brand.** Follow `docs/BRANDING.md`: the name, mark, colours, fonts and words go where it says. Copy `mark.svg` from the vault. For each file you change, one plain line: "This file holds your app's colours and fonts." Check the result against `design.md`. In `apps/web/src/brand.ts`, replace every starter line with their words from the vault: the One line in `README.md`, `product.md`, `marketing.md` and Words we use in `design.md`. Replace the starter picture (`illustrationUrl`, the workbench) with their own photo if they attached one, otherwise a picture you draw from their mark and colours as an SVG in `apps/web/public/brand/`. Before the screenshots, check no starter line is left: any text in `brand.ts` still the same as in `git show origin/main:apps/web/src/brand.ts` is one, menu names aside. Say none is left only after reading each screenshot for them.
-3. **First start**, on the yes to it, so it keeps running after your reply: `mkdir -p .local && nohup node scripts/start-local.mjs > .local/start.log 2>&1 &`. The first time can take ten minutes. Wait until `.local/start.log` says "Your app is running". An error line in the log, or nothing after fifteen minutes: follow "When something fails".
+3. **First start**, on the yes to it, so it keeps running after your reply: `node scripts/start-local.mjs --background`. The first time can take ten minutes. Wait until `.local/start.log` says "Your app is running". An error line in the log, or nothing after fifteen minutes: follow "When something fails".
 4. **Checks.** `pnpm verify:source` (code style, types, unit tests, build, secret scan, package audit). Fix what this week's change broke and run them once more. The package audit may report problems in packages the base app came with: record them, do not chase them; they are not part of the done test. Then restart so the app shows the latest build: `node scripts/start-local.mjs --stop`, start it again as in step 3, and wait for "Your app is running". Then: "It's running. Open http://127.0.0.1:4310, choose Create an account and check your Home screen. Tell me how it looks." And: "Use an address ending in @example.test and a password of 12 or more characters."
 5. Fix what they find and ask again, once. Still wrong, or they could not look: the result is "Not passed yet", whatever your own checks show.
 
@@ -152,7 +151,7 @@ Say it only when both saves are on main and the done test passed. Otherwise one 
 ## When something fails
 
 - **A step waits on the founder, or the done test fails after one fix:** build and check what you can, then still offer the save. The page says "Not passed yet" with the date, `what-i-learnt-epic-1.md` says what is left, and nothing is marked done.
-- **An install or the app will not start:** one line naming what failed, one fix attempt, then stop: "<what is wrong>. Ask at Saturday office hours in Everyday with this message."
+- **An install or the app will not start:** one line naming what failed, one fix attempt, then stop: "<what is wrong>. Bring this message to office hours."
 - **A save step fails:** one line naming the step and what is on GitHub now.
 
 Never deploy, never touch a hosted service, never reset the app's data, never push straight to main.

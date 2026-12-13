@@ -15,4 +15,4 @@ No business-specific pages, recipes, videos, payments, teams, fabricated contact
 
 Files are private, restricted to approved formats, limited to 2 MB and downloaded as attachments. The current list shows up to 100 files. The browser never submits an owner ID for profile or file operations.
 
-Pending hardening before release: durable quota enforcement/alerts, audit-event adapter, deployment environments and backup/recovery tooling.
+Not built in: automatic quota limits and alerts, an audit log and scheduled backups. Staging, going live and going back are in `scripts/deploy-hosted.mjs`, which saves a private backup before each live database change.

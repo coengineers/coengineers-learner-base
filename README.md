@@ -16,13 +16,15 @@ Your copy must be **private**, so only you can see your app's code.
 
 ## 2. Open it in Claude Code
 
-1. Open the Claude desktop app. Choose **Code**, then **Local** (your own computer).
-2. Pick an empty folder for your app.
+You need a Mac or a Windows PC with at least 8 GB of memory and 20 GB free.
+
+1. Open the Claude desktop app. Choose **Code**, then **This computer**.
+2. Pick an empty folder for your app in your home folder, not on the Desktop or in Documents, which can sync to iCloud or OneDrive.
 3. Paste this, with your address in it:
 
 > My app is a private copy on GitHub at <your address>. Sign me in to GitHub, clone it into this folder, then follow .claude/skills/start-week-14/SKILL.md.
 
-Claude Code installs what your app needs, one at a time: Git, Node, pnpm, Docker Desktop, the Supabase CLI and the GitHub CLI. Approve each step it asks about. When GitHub asks you to sign in, follow the page in your browser.
+Claude Code installs what your app needs, one at a time: Git, Python, Node, pnpm, Docker Desktop, the Supabase CLI and the GitHub CLI. Approve each step it asks about. When GitHub asks you to sign in, follow the page in your browser.
 
 ## 3. Start it
 
@@ -52,7 +54,7 @@ Claude shows you what will change and saves it when you say yes.
 
 ## Stuck?
 
-Ask at Saturday office hours in Everyday, with the one line Claude showed you.
+Bring the one line Claude showed you to office hours.
 
 ## For developers
 

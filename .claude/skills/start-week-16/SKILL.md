@@ -27,8 +27,6 @@ This week runs in Claude Code, in the founder's app folder. If you cannot run co
 
 "This week runs in Claude Code. Open the Claude desktop app, choose Code, open your app folder and type `start week 16`."
 
-On Windows, reply only "This week runs on a Mac for now. Ask at Saturday office hours in Everyday about Windows." and stop.
-
 Otherwise, before your first reply, read: `references/session-rules.md` (how you sound and what is never said; its vault search and five turns are replaced by this file), `references/code-save.md` (both saves) and, if Build Now tools are here, `references/build-now.md`.
 
 - **Outcome:** the next journey works on the founder's computer, and the first still works.
@@ -43,7 +41,7 @@ The founder does not type commands or read code. You run every command and never
 1. **The vault.** Its address is in the app's `docs/vault.txt`. If it is missing, give the opening without the vault's lines, then ask once, as its last line: "Please paste your vault's address from GitHub, so I can read your plan." Read it once they do and bring epic 3 into round 1; the address goes in `docs/vault.txt` in this week's app save. Read from main with the GitHub connector if its tools are here, otherwise with `gh` as `code-save.md` says: `prd.md` (Epic 3), `what-i-learnt-epic-2.md` (What we built, What broke and how we fixed it), `design.md` and `README.md` (My app).
 2. **The app.** `docs/epics/epic-2/goal.md`, `tests/e2e/journeys/` if it is there, `apps/web/src/brand.ts`, `docs/EXTENDING.md`.
 3. **Docker.** Run `docker info`. If it is not running: "Open Docker Desktop, then tell me." is the opening's last line; wait until it is running.
-4. **Start the app**, once Docker runs, so it keeps running after your reply: `mkdir -p .local && nohup node scripts/start-local.mjs > .local/start.log 2>&1 &`. Do not wait for it before the opening; before you build, check `.local/start.log` says "Your app is running". Refused, an error line in the log, or nothing after five minutes: the opening still comes first, then "When something fails".
+4. **Start the app**, once Docker runs, so it keeps running after your reply: `node scripts/start-local.mjs --background`. Do not wait for it before the opening; before you build, check `.local/start.log` says "Your app is running". Refused, an error line in the log, or nothing after five minutes: the opening still comes first, then "When something fails".
 5. **Build Now**, only if its tools are here: find the Week 16 task by `build-now.md`.
 
 ## 1. Session
@@ -125,7 +123,7 @@ Say it only when both saves are on main and the done test passed. Otherwise one 
 ## When something fails
 
 - **A step waits on the founder** (an account, a key, a try on their phone): build and check what you can, then still offer the save. The page says "Not passed yet" for what waits, `what-i-learnt-epic-3.md` says what is left, and nothing is marked done.
-- **The app will not start:** one line naming what failed, one fix attempt, then stop: "<what is wrong>. Ask at Saturday office hours in Everyday with this message."
+- **The app will not start:** one line naming what failed, one fix attempt, then stop: "<what is wrong>. Bring this message to office hours."
 - **The done test fails after one fix:** the page says "Not passed yet" with the date, `what-i-learnt-epic-3.md` says what is left, and nothing is marked done.
 - **A save step fails:** one line naming the step and what is on GitHub now.
 
