@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto";
 import { chmodSync, cpSync, mkdtempSync, rmSync, statSync } from "node:fs";
-import { resolve } from "node:path";
+import path, { resolve } from "node:path";
 import { setTimeout as wait } from "node:timers/promises";
 import { StepError, requireTool, tool } from "./hosted-cloudflare.mjs";
 import {
@@ -165,6 +165,12 @@ export async function projectKeys(ref, secretNeeded) {
   return { publishable, secret };
 }
 
+export function migrationCopyFilter(source, separator = path.sep) {
+  return /^supabase(?:\/(?:config\.toml|migrations(?:\/[^/]+\.sql)?))?$/.test(
+    source.replaceAll(separator, "/"),
+  );
+}
+
 export function changeDatabase(target, ref, privateState) {
   if (privateState.ref !== ref || !privateState.databasePassword)
     throw new StepError(
@@ -195,10 +201,7 @@ export function changeDatabase(target, ref, privateState) {
   try {
     cpSync("supabase", workdir + "/supabase", {
       recursive: true,
-      filter: (source) =>
-        /^supabase(?:\/(?:config\.toml|migrations(?:\/[^/]+\.sql)?))?$/.test(
-          source,
-        ),
+      filter: (source) => migrationCopyFilter(source),
     });
     supabase(
       ["link", "--project-ref", ref],

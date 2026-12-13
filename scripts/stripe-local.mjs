@@ -9,6 +9,9 @@ import {
   writeFileSync,
 } from "node:fs";
 import { basename, resolve } from "node:path";
+import { startInBackground } from "./background.mjs";
+import { openInEditor } from "./open-editor.mjs";
+import { zipEntry } from "./zip-entry.mjs";
 import {
   localFolder,
   privateVars,
@@ -26,7 +29,15 @@ const macChecksums = {
   arm64: "b3905ff547448e17055edadd5b60b51e6e1517a42a27879e60ec4c7ad736f5ea",
   x64: "8c1b842d86ffd22511ba9c5bb33e61b5319ebc1846827b7e0257045d6f3a7189",
 };
-const cached = resolve(".local/tools/stripe-" + version + "-" + process.arch);
+const windows = process.platform === "win32";
+const windowsChecksum =
+  "ea9f9237157bf5021ab2790e5371570ede52b943e6f4112fb50f8a045f3afa0e";
+const cached = resolve(
+  ".local/tools/stripe-" +
+    version +
+    "-" +
+    (windows ? "win32.exe" : process.arch),
+);
 const vars = ".dev.vars";
 const keyFile = ".local/stripe-test-key";
 const cliPresent = (file) =>
@@ -34,38 +45,53 @@ const cliPresent = (file) =>
   0;
 const validKey = (key) => /^sk_test_[A-Za-z0-9_]+$/.test(key ?? "");
 
-async function stripeCli() {
-  if (cliPresent("stripe")) return "stripe";
-  if (cliPresent(cached)) return cached;
-  const hash = macChecksums[process.arch];
-  if (process.platform !== "darwin" || !hash) {
-    throw Error("Install the Stripe tool for this computer before listening.");
-  }
-  localFolder(".local");
-  localFolder(".local/tools");
+function macBinary(archive) {
   const folder = mkdtempSync(".local/tools/stripe-");
   try {
-    const arch = process.arch === "x64" ? "x86_64" : "arm64";
-    const url =
-      "https://github.com/stripe/stripe-cli/releases/download/v" +
-      version +
-      "/stripe_" +
-      version +
-      "_mac-os_" +
-      arch +
-      ".tar.gz";
-    const response = await fetch(url, { signal: AbortSignal.timeout(60_000) });
-    if (!response.ok) throw Error();
-    const archive = Buffer.from(await response.arrayBuffer());
-    if (createHash("sha256").update(archive).digest("hex") !== hash)
-      throw Error();
     const path = folder + "/stripe.tar.gz";
     writeFileSync(path, archive, { mode: 0o600 });
     const extracted = spawnSync("tar", ["-xzf", path, "-C", folder, "stripe"], {
       stdio: "ignore",
     });
     if (extracted.status !== 0) throw Error();
-    writeFileSync(cached, readFileSync(folder + "/stripe"), { mode: 0o700 });
+    return readFileSync(folder + "/stripe");
+  } finally {
+    rmSync(folder, { recursive: true, force: true });
+  }
+}
+
+async function stripeCli() {
+  if (cliPresent("stripe")) return "stripe";
+  if (cliPresent(cached)) return cached;
+  if (
+    (!windows && process.platform !== "darwin") ||
+    !["x64", "arm64"].includes(process.arch)
+  )
+    throw Error("Install the Stripe tool for this computer before listening.");
+  localFolder(".local");
+  localFolder(".local/tools");
+  try {
+    const arch = process.arch === "x64" ? "x86_64" : "arm64";
+    const suffix = windows
+      ? "windows_x86_64.zip"
+      : "mac-os_" + arch + ".tar.gz";
+    const hash = windows ? windowsChecksum : macChecksums[process.arch];
+    const url =
+      "https://github.com/stripe/stripe-cli/releases/download/v" +
+      version +
+      "/stripe_" +
+      version +
+      "_" +
+      suffix;
+    const response = await fetch(url, { signal: AbortSignal.timeout(60_000) });
+    if (!response.ok) throw Error();
+    const archive = Buffer.from(await response.arrayBuffer());
+    if (createHash("sha256").update(archive).digest("hex") !== hash)
+      throw Error();
+    const binary = windows
+      ? zipEntry(archive, "stripe.exe")
+      : macBinary(archive);
+    writeFileSync(cached, binary, { mode: 0o700 });
     chmodSync(cached, 0o700);
     if (!cliPresent(cached)) throw Error();
     return cached;
@@ -73,8 +99,6 @@ async function stripeCli() {
     throw Error(
       "Could not verify or install the Stripe tool. Try again or install it before listening.",
     );
-  } finally {
-    rmSync(folder, { recursive: true, force: true });
   }
 }
 
@@ -144,12 +168,22 @@ async function listen(key) {
 }
 
 async function main() {
-  if (process.platform === "win32")
-    throw Error("Local Stripe setup is not supported on Windows yet.");
-  const [step, extra] = process.argv.slice(2);
+  const [step, ...extra] = process.argv.slice(2);
+  if (step === "listen" && extra.length === 1 && extra[0] === "--background") {
+    startInBackground({
+      script: import.meta.filename,
+      args: ["listen"],
+      cwd: process.cwd(),
+      log: ".local/stripe.log",
+    });
+    console.log(
+      "Starting the Stripe listener. It keeps running after this. Its progress is in .local/stripe.log.",
+    );
+    return;
+  }
   if (
     !["key-file", "save-key", "setup", "listen", "check"].includes(step) ||
-    extra
+    extra.length
   )
     throw Error("Choose key-file, save-key, setup, listen or check.");
   if (step === "key-file") {
@@ -163,11 +197,7 @@ async function main() {
       if (error.code !== "EEXIST") throw error;
     }
     chmodSync(keyFile, 0o600);
-    const [editor, ...args] =
-      process.platform === "darwin"
-        ? ["open", "-e", keyFile]
-        : ["xdg-open", keyFile];
-    if (spawnSync(editor, args, { stdio: "ignore" }).status !== 0)
+    if (!(await openInEditor(keyFile)))
       throw Error(
         "Open .local/stripe-test-key in your text editor, then try again.",
       );

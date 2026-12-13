@@ -11,8 +11,9 @@ export async function sourceFiles(dir) {
   return result;
 }
 export function violation(file, dependency, typeOnly = false) {
+  file = file.replaceAll("\\", "/");
   const target = dependency.startsWith(".")
-    ? path.normalize(path.join(path.dirname(file), dependency))
+    ? path.posix.join(path.posix.dirname(file), dependency)
     : dependency;
   const layer = file.match(
     /modules\/([^/]+)\/(domain|application|infrastructure|transport)\//,
