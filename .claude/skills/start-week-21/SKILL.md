@@ -25,14 +25,12 @@ This week runs in Claude Code, in the founder's app folder. If you cannot run co
 
 "This week runs in Claude Code. Open the Claude desktop app, choose Code, open your app folder and type `start week 21`."
 
-On Windows, reply only "This week runs on a Mac for now. Ask at Saturday office hours in Everyday about Windows." and stop.
-
 Otherwise, before your first reply, read: `references/session-rules.md` (how you sound; its vault search and five turns are replaced by this file), `references/code-save.md` (both saves) and, if Build Now tools are here, `references/build-now.md`.
 
 - **Outcome:** the app live at the founder's own address.
 - **Artifact:** a page of screenshots of a new member joining at that address.
 - **Vault:** `production.md`, `what-i-learnt-epic-8.md`, and `README.md` updated.
-- **Done test:** My app is live at my own address, a new member can join and use it, and production.md says how to go back.
+- **Done test:** My app is live at my own address, I can join it as a new member and use it, and production.md says how to go back.
 
 The founder does not type commands or read code. You run every command and never name one. Never print a key or anything in `.local/`, `.dev.vars` or `.prod.vars`.
 
@@ -41,7 +39,7 @@ The founder does not type commands or read code. You run every command and never
 1. **The vault.** Its address is in the app's `docs/vault.txt`. Not there: give the opening from what the app holds, with "Please paste your vault's address from GitHub, so I can read your plan." as its last line, then read it; the address goes in `docs/vault.txt` in this week's app save. Read from main (the GitHub connector, or `gh` as `code-save.md` says): `prd.md` (Epic 8), `what-i-learnt-epic-7.md`, `staging.md` (What runs where, How a change gets to staging), `hardening.md` (Security checks, Still to watch), `offer-facts.md` (Price and terms), `design.md`, `README.md` (My app).
 2. **The app.** `docs/epics/epic-7/`, `docs/DEVELOPING.md` (Going live), `docs/RECOVERY.md` (How to go back), `hosted.json`, `payments.json`.
 3. **Docker.** `docker info`, on its own. Not running: "Open Docker Desktop, then tell me." goes after the opening, as its last line.
-4. **Start the app** so it keeps running after your reply: `mkdir -p .local && nohup node scripts/start-local.mjs > .local/start.log 2>&1 &`. Wait until `.local/start.log` says "Your app is running"; an error line in the log, or nothing after five minutes: follow "When something fails".
+4. **Start the app** so it keeps running after your reply: `node scripts/start-local.mjs --background`. Wait until `.local/start.log` says "Your app is running"; an error line in the log, or nothing after five minutes: follow "When something fails".
 5. **Build Now**, only if its tools are here: find the Week 21 task by `build-now.md`.
 6. **Week 20 first.** `hardening.md` has a member-data item under "Still to watch", or there is no `hardening.md`: your first reply is only "Hi <first name>. Your app still has a gap between members from Week 20, so it can't go live yet. Week 20 is still open." and nothing else this session. No staging address in `hosted.json`: nothing goes live this week; say so in one line after the opening, and the run builds the page from this computer and saves what is left.
 
@@ -49,7 +47,7 @@ The founder does not type commands or read code. You run every command and never
 
 "Hi <first name>. Last week you built epic 7: <What we built, one line>. This week is epic 8: your app live at your own address, with real payments. Here is epic 8 from your PRD:" Then up to five lines. Say "production (the live copy of your app that real members use)" and "domain (your own web address, such as yourbusiness.co.uk)" the first time. "Do you have your own domain yet?" Then "I'd guess not yet." (or the domain a vault file or `hosted.json` names). Up to 120 words in all. Stop and wait.
 
-No domain: "You can buy one in Cloudflare, under **Domain Registration**. You pay; I never do. Tell me when it's yours."
+No domain: "You can buy one in Cloudflare, under **Domain Registration**. It costs a few pounds a year, and Cloudflare asks for a card. You pay; I never do. Tell me when it's yours."
 
 ## 2. Questions and goal
 
@@ -58,6 +56,7 @@ Start a new branch from the latest main, as `code-save.md` says. Up to two round
 - The domain: the one they named.
 - The live price: from Price and terms in `offer-facts.md`. If it differs from `payments.json`, the agreed price goes into `payments.json` as part of this week's app change.
 - Who joins first to check it: "You, with your own email address."
+- A privacy notice and terms: "Before real members join, your app needs a privacy notice and terms. I'd write both from your vault, as two pages in your app. Right?"
 
 Skip any already answered; the goal and "Shall I build this?" still come before you build.
 
@@ -69,8 +68,9 @@ Write the questions and answers to `docs/epics/epic-8/questions.md`. Then write 
 Your live app at <domain>, with its own hosted Supabase: nothing copied from staging or your computer.
 Live payments at <price>.
 The version that worked, written down, so we can go back.
+<Only on their yes: A privacy notice and terms, written from your vault.>
 ## Done test
-My app is live at my own address, a new member can join and use it, and production.md says how to go back.
+My app is live at my own address, I can join it as a new member and use it, and production.md says how to go back.
 ```
 
 "Shall I build this?" The yes starts the run. A no: ask what to change, change it, ask again.
@@ -78,6 +78,8 @@ My app is live at my own address, a new member can join and use it, and producti
 ## 3. Run
 
 **How every live change goes.** Every hosted step is `node scripts/deploy-hosted.mjs <step> --target production`. Run a changing step first without `--yes`: it prints what it would do and changes nothing. Then ask: "I'm about to <change> on your live app. Shall I?" Only that change's yes counts, never the goal's; on yes, run it with `--yes`. A no: stop the live steps and ask what to change. A retry needs a new yes.
+
+**Privacy notice and terms**, on their yes, before the checks: write a `/privacy` page and a `/terms` page in the founder's brand, from `offer-facts.md`, `product.md` and what the app keeps (accounts, files, payments through Stripe, sign-up emails), with the business name and a contact email, and link both from the sign-in page. Show both in full before the save. Say once: "A UK business that keeps members' details may need to pay the ICO's data protection fee. ico.org.uk/fee tells you in a few minutes." They go live with the app.
 
 1. **Checks first.** `pnpm verify:source` (record the package audit's summary line; do not chase it) and `node scripts/journeys.mjs --target staging`. A journey failing on staging: nothing goes live. Fix it on your computer, put it on staging as Week 20 does (`--target staging`, its own yes) and run the journeys again; still failing, nothing goes live.
 2. **The live Stripe key.** "In Stripe, turn on live payments: it asks for your business details, your bank account and proof of who you are, and approval can take a few days. Tell me when it's done." Then `node scripts/deploy-hosted.mjs key-file --target production --name stripe`: "I've opened a file. Paste your live secret key after the equals sign, save and close the file, then tell me." Never read it out. A key pasted in the chat: "Please delete that from this chat. I'll open the file for it." and never use it.
@@ -88,8 +90,14 @@ My app is live at my own address, a new member can join and use it, and producti
    - `database`: a backup of the live data first, then the app's database changes, on the live project only.
    - `deploy`: the live app, with live payments. It sends the keys to Cloudflare's settings and deletes the key file. It ends "Your live app is running: <address>".
    - `domain --domain <domain>`: the live app at the founder's own domain (it must be in the same Cloudflare account), with sign-in and payments moved to it. It needs the live key again: open the key file as in step 2 first.
-6. **The join.** "Open <your address> signed out, join as a new member and use the app. Tell me how it went." Any real payment is the founder's own; or they stop at the payment step and say so. Ask whether the sign-up email arrived. Supabase's own sender reaches only your Supabase team: say in one line that real members need an email sender before any invitation, and write it in `production.md` as still to do.
+6. **The join.** "Open <your address> signed out, join as a new member and use the app. Paying here is a real charge on your card: stop at the payment page, or pay and refund yourself in Stripe under **Payments**. Tell me how it went." Ask whether the sign-up email arrived. Supabase's own sender reaches only your Supabase team, so nobody else can finish joining until step 8.
 7. **The way back.** Write in `production.md` the version whose join passed. A live change breaks the join and an earlier version's join passed: "Shall I put back the version that worked?" On yes, `back --yes`, check the address answers, ask them to try the join again, and name the version running. No version's join has passed: the way back is not proven, and the week stays open.
+8. **Sign-up emails for real members**, once the live app answers at the domain. "Sign-up emails reach only you for now. Real members need them from your own address. Resend sends them: free for up to 100 a day, then from $20 a month. Shall we set it up? It takes about ten minutes." No domain yet, or a no: write "Sign-up emails: still to do" in `production.md`. On yes, one at a time:
+   - "Make a free account at resend.com. Open **Domains**, press **Add domain**, type <domain> and choose the Ireland region. Press **Sign in to Cloudflare** and allow it, so it adds Resend's records to your domain (no button: add each record Resend shows in Cloudflare, under **DNS**). Tell me when Resend shows **Verified**. It can take a few minutes."
+   - "Open **API Keys**, press **Create API key**, name it after your app, choose **Sending access** and your domain, press **Add** and copy the key." Then `node scripts/deploy-hosted.mjs key-file --target production --name resend`: "I've opened a file. Paste the key after the equals sign, save and close the file, then tell me." Never read it out. A key pasted in the chat: "Please delete that from this chat. I'll open the file for it." and never use it.
+   - `email --from hello@<domain> --sender "<app name>" --to <the founder's own email>`, with its own yes: "I'm about to send your app's sign-up emails from hello@<domain>, through Resend, and send you one test email. Shall I?" Then ask whether it arrived, and: "Ask someone you know to join, or join again with another address of yours. The email should arrive within a minute."
+   - Write the sender in `production.md` under Checks on the live app.
+9. **The free plan.** Say once: "Your live app is on Supabase's free plan. If nobody opens it for a week, Supabase pauses it. Before you invite members, choose a paid Supabase plan (from $25 a month), or open your app each week and press **Restore** in Supabase if it has paused." Write it in `production.md` under Checks on the live app.
 
 **Screenshots.** Write `docs/epics/epic-8/steps.json` (shape: `docs/epics/example/steps.json`) with the signed-out steps only, each with `"signedOut": true`: the first page at the founder's address, Create an account with the form empty. Run `node scripts/screens.mjs --url <your address> --steps docs/epics/epic-8/steps.json --out docs/epics/epic-8/screens/`. Not live yet: the same at `http://127.0.0.1:4310`, plus signed-in steps (the payment step with its price, the app in use), each captioned as on your computer. Live, for the steps after joining: "Please take a screenshot of the app after you joined, and of the payment step if you reached it, with no card or personal details showing, and drop them in docs/epics/epic-8/screens/. Then tell me." Any picture with an email address, a card number or a name: ask for it again. Name them `01-<step>.png` and so on, in order, and write `screens.json` in that folder yourself (`file`, `name`, `caption` for each).
 
@@ -150,7 +158,7 @@ Say it only when both saves are on main and the done test passed. Otherwise one 
 ## When something fails
 
 - **A step waits on the founder** (a domain, an account, a key, Stripe's approval, a try on their phone): build and check what you can, make the page (from this computer if the app is not live), then still offer the save. The page says "Not passed yet" for what waits, `what-i-learnt-epic-8.md` says what is left (the email sender for real members too), and nothing is marked done.
-- **A sign-in, a live step or the join fails:** one line naming what failed, one fix attempt (a retried live change needs its own yes; a broken join offers the way back first), then stop: "<what failed>. Ask at Saturday office hours in Everyday with this message." Nothing is marked done.
+- **A sign-in, a live step or the join fails:** one line naming what failed, one fix attempt (a retried live change needs its own yes; a broken join offers the way back first), then stop: "<what failed>. Bring this message to office hours." Nothing is marked done.
 - **A save step fails:** one line naming the step and what is on GitHub now.
 
 Keys and tokens go only into the private files the script opens, never into the chat, the vault, a page or a screenshot. Never change anything live without that change's own yes, never pay for anything, never reset the app's data, never push straight to main.

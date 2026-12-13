@@ -22,7 +22,7 @@ If you cannot run commands on this computer, or this folder has no `scripts/star
 ## Start it
 
 1. `docker info`. Not running: "Open Docker Desktop, wait until it says it's running, then tell me." Wait.
-2. Run `node scripts/start-local.mjs` in the background. It prints each step in plain words. The first start can take a few minutes. Wait for the line "Your app is running: http://127.0.0.1:4310".
+2. Run `node scripts/start-local.mjs --background`. It returns at once and writes each step in plain words to `.local/start.log`. The first start can take a few minutes. Wait for the line "Your app is running: http://127.0.0.1:4310" there.
 3. Say: "Your app is running: http://127.0.0.1:4310. Open it in your browser. It keeps running while this chat is open."
 4. First time on this app: "Choose **Create an account**, with an address ending in @example.test and a password of 12 or more characters."
 
@@ -32,7 +32,7 @@ On "stop my app": run `node scripts/start-local.mjs --stop` and wait for "Stoppe
 
 ## When it fails
 
-The script prints one plain line on what is wrong and the fix. Say it in plain words, without commands, try the fix yourself once, and run it again. Still failing: "<what is wrong>. Ask at Saturday office hours in Everyday with this message."
+The script prints one plain line on what is wrong and the fix. Say it in plain words, without commands, try the fix yourself once, and run it again. Still failing: "<what is wrong>. Bring this message to office hours."
 
 ## Checks
 

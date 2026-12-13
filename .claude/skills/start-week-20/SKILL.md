@@ -25,8 +25,6 @@ This week runs in Claude Code, in the founder's app folder. If you cannot run co
 
 "This week runs in Claude Code. Open the Claude desktop app, choose Code, open your app folder and type `start week 20`."
 
-On Windows, reply only "This week runs on a Mac for now. Ask at Saturday office hours in Everyday about Windows." and stop.
-
 Otherwise, before your first reply, read: `references/session-rules.md` (how you sound and what is never said; its vault search and five turns are replaced by this file), `references/code-save.md` (both saves) and, if Build Now tools are here, `references/build-now.md`.
 
 - **Outcome:** security and speed checked and fixed before real members.
@@ -41,7 +39,7 @@ The founder does not type commands or read code. You run every command and never
 1. **The vault.** Its address is in the app's `docs/vault.txt`. Not there: give the opening from what the app holds, with "Please paste your vault's address from GitHub, so I can read your plan." as its last line, then read it; the address goes in `docs/vault.txt` in this week's app save. Read from main with the GitHub connector if its tools are here, otherwise with `gh` as `code-save.md` says: `prd.md` (Epic 7), `what-i-learnt-epic-6.md`, `testing.md` (Results, Still open), `staging.md` (The staging address, How a change gets to staging), `design.md`, `README.md` (My app).
 2. **The app.** `docs/epics/epic-6/`, `hosted.json`, `tests/e2e/journeys/`.
 3. **Docker.** `docker info`, on its own. Not running: "Open Docker Desktop, then tell me." goes after the opening, as its last line.
-4. **Start the app** so it keeps running after your reply: `mkdir -p .local && nohup node scripts/start-local.mjs > .local/start.log 2>&1 &`. Wait until `.local/start.log` says "Your app is running"; an error line in the log, or nothing after five minutes: follow "When something fails".
+4. **Start the app** so it keeps running after your reply: `node scripts/start-local.mjs --background`. Wait until `.local/start.log` says "Your app is running"; an error line in the log, or nothing after five minutes: follow "When something fails".
 5. **Build Now**, only if its tools are here: find the Week 20 task by `build-now.md`.
 
 ## 1. Session
@@ -136,7 +134,7 @@ Say it only when both saves are on main and the done test passed. Otherwise one 
 - **A step waits on the founder** (an account, a key, a try on their phone): build and check what you can, then still offer the save. The page says "Not passed yet" for what waits, `what-i-learnt-epic-7.md` says what is left, and nothing is marked done.
 - **A member-data leak that cannot be fixed this week:** it goes under "Still to watch" as member data, the page says "Not passed yet", and Week 21 does not start until it is fixed.
 - **Speed outside the check's limits after one fix:** recorded under "Still to watch", the page says "Not passed yet", and the week stays open. No chasing beyond that.
-- **A sign-in, an online step or the app will not start:** one line naming what failed, one fix attempt (a retried online change needs its own yes), then stop: "<what failed>. Ask at Saturday office hours in Everyday with this message." Nothing is marked done.
+- **A sign-in, an online step or the app will not start:** one line naming what failed, one fix attempt (a retried online change needs its own yes), then stop: "<what failed>. Bring this message to office hours." Nothing is marked done.
 - **A save step fails:** one line naming the step and what is on GitHub now.
 
 Never change anything online without that change's own yes, never touch the live app, never reset the app's data, never push straight to main.

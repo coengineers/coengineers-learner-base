@@ -25,8 +25,6 @@ This week runs in Claude Code, in the founder's app folder. If you cannot run co
 
 "This week runs in Claude Code. Open the Claude desktop app, choose Code, open your app folder and type `start week 19`."
 
-On Windows, reply only "This week runs on a Mac for now. Ask at Saturday office hours in Everyday about Windows." and stop.
-
 Otherwise, before your first reply, read: `references/session-rules.md` (how you sound and what is never said; its vault search and five turns are replaced by this file), `references/code-save.md` (both saves) and, if Build Now tools are here, `references/build-now.md`.
 
 - **Outcome:** the app at a private staging address, tested there.
@@ -41,14 +39,14 @@ The founder does not type commands or read code. You run every command and never
 1. **The vault.** Its address is in the app's `docs/vault.txt`. Not there: give the opening from what the app holds, with "Please paste your vault's address from GitHub, so I can read your plan." as its last line, then read it; the address goes in `docs/vault.txt` in this week's app save. Read from main with the GitHub connector if its tools are here, otherwise with `gh` as `code-save.md` says: `prd.md` (Epic 6), `what-i-learnt-epic-5.md`, `testing.md` (Feature checklist, Results, Still open), `design.md`, `README.md` (My app).
 2. **The app.** `docs/epics/epic-5/`, `docs/DEVELOPING.md` (Staging), `hosted.json`, `tests/e2e/journeys/`.
 3. **Docker.** `docker info`, on its own. Not running: "Open Docker Desktop, then tell me." goes after the opening, as its last line.
-4. **Start the app** so it keeps running after your reply: `mkdir -p .local && nohup node scripts/start-local.mjs > .local/start.log 2>&1 &`. Wait until `.local/start.log` says "Your app is running"; an error line in the log, or nothing after five minutes: follow "When something fails".
+4. **Start the app** so it keeps running after your reply: `node scripts/start-local.mjs --background`. Wait until `.local/start.log` says "Your app is running"; an error line in the log, or nothing after five minutes: follow "When something fails".
 5. **Build Now**, only if its tools are here: find the Week 19 task by `build-now.md`.
 
 ## 1. Session
 
 "Hi <first name>. Last week you built epic 5: <What we built, one line>. This week is epic 6: a private copy of your app online, called staging, where you test before members see it. Here is epic 6 from your PRD:" Then up to five lines. Say "Cloudflare (the service that runs your app on the internet)" and "hosted Supabase (Supabase running online, with its own data, apart from your computer's)" the first time. "Do you have a Cloudflare and a Supabase account yet?" Then your guess: "I'd guess not yet." Up to 120 words in all. Stop and wait.
 
-No account yet: "Make a free one of each, as the Do page shows, then tell me." Carry on with the rounds and the goal while they do: the accounts are needed only from Run step 2. Still none when you reach it: do Run step 1 and the screenshots on this computer, then the page and the save, with the staging steps saved as "Not passed yet".
+No account yet: "Make a free one of each, as the Challenge page shows, then tell me." Carry on with the rounds and the goal while they do: the accounts are needed only from Run step 2. Still none when you reach it: do Run step 1 and the screenshots on this computer, then the page and the save, with the staging steps saved as "Not passed yet".
 
 ## 2. Questions and goal
 
@@ -56,7 +54,7 @@ First start a new branch from the latest main, as `code-save.md` says. Up to two
 
 - The staging address: "<app>-staging on your free Cloudflare address. Only people you give it to will know it; it holds test data only."
 - Payments stay in Stripe test mode on staging: no real money moves.
-- Sign-in emails from staging go only to addresses you control.
+- Sign-in emails from staging reach only the people in your Supabase account.
 
 Skip any already answered; the goal and "Shall I build this?" still come before you build.
 
@@ -85,7 +83,7 @@ My app runs at its staging address, every journey passes there, and staging.md i
    - `database`: the app's database changes, applied to staging only.
    - `deploy`: the app at its staging address, with Stripe in test mode. It ends "Your staging app is running: <address>".
    - `members`: two test members on staging, for the checks and screenshots.
-5. **Every journey, online.** `node scripts/journeys.mjs --target staging` and `node scripts/member-check.mjs --target staging`. Match the results to every journey in `testing.md`; a journey with no result has not passed. Then: "Open <staging address> and try <main journey>. Tell me how it went." The first time: "Choose Create an account with an address you can open. Staging sends a real email to confirm it."
+5. **Every journey, online.** `node scripts/journeys.mjs --target staging` and `node scripts/member-check.mjs --target staging`. Match the results to every journey in `testing.md`; a journey with no result has not passed. Then: "Open <staging address> and try <main journey>. Tell me how it went." The first time: "Choose **Create an account** with the email you use for Supabase. Staging sends a real email to confirm it, and for now it only reaches you."
 6. **Fixes.** Fix what fails, once, locally first; then `database` (if the fix changed the database) and `deploy` again, each with its own yes, and the checks again. A change that broke a journey that passed before, and the fix did not work: "Shall I put back the version that worked?" On yes, `back --yes`, check again and say which version is running.
 
 **Screenshots.** Write `docs/epics/epic-6/steps.json` (shape: `docs/epics/example/steps.json`): one step for each journey in `testing.md`, plus the sign-in page with `"signedOut": true`. Mask any email address or name (`{ "mask": "<label or text>" }`). Run `node scripts/screens.mjs --url <staging address> --steps docs/epics/epic-6/steps.json --out docs/epics/epic-6/screens/`; it signs in as the first staging test member. Staging not online: run the same steps with `--url http://127.0.0.1:4310`, each caption saying it is on your computer. Check it ends "Saved X of X screenshots" and look at each picture: the staging address, no email address. It fails: "Please take a screenshot of each step and drop them in docs/epics/epic-6/screens/, then tell me." Then name them `01-<step>.png` and so on, in order, and write `screens.json` in that folder yourself (`file`, `name`, `caption` for each).
@@ -145,7 +143,7 @@ Say it only when both saves are on main and the done test passed. Otherwise one 
 ## When something fails
 
 - **A step waits on the founder** (an account, a key, a try on their phone): build and check what you can, then still offer the save. The page says "Not passed yet" for what waits, `what-i-learnt-epic-6.md` says what is left, and nothing is marked done.
-- **A sign-in, an online step or the app will not start:** one line naming what failed, one fix attempt (a retried online change needs its own yes), then stop: "<what failed>. Ask at Saturday office hours in Everyday with this message." Nothing is marked done.
+- **A sign-in, an online step or the app will not start:** one line naming what failed, one fix attempt (a retried online change needs its own yes), then stop: "<what failed>. Bring this message to office hours." Nothing is marked done.
 - **A journey still fails at the staging address after one fix:** the page says "Not passed yet" with the date, `staging.md` says what is left, and nothing is marked done.
 - **A save step fails:** one line naming the step and what is on GitHub now.
 

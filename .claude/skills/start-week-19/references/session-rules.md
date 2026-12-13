@@ -29,6 +29,8 @@ Keep a working folder for the week, `week-N/` (on Claude's computer in a chat, o
 - `save/`: every file you will save, at its path in the vault, `README.md` included.
 - `back/`: each saved file as the default branch returns it after the merge, decoded and written exactly as returned, into a folder you start empty.
 
+On Windows, run each Python script in these files with `python -X utf8` in place of `python3`, and compare folders with `git diff --no-index --quiet` in place of `diff -r`.
+
 The checks, with `<skill>` this skill's folder and N the week:
 
 1. Before you show the page in chat or Code, finish it as `page-rules.md` says. Then run `python3 <skill>/scripts/lab_check.py page N week-N/page.html --founder "<first name>" --business "<business name>" --people week-N/people.txt --unsure week-N/unsure.txt`, adding from Week 4 on `--fonts "<the fonts used on the page>" --colours "<the design colour codes used on the page>"`. These come from the vault design, or from the available design details and fallbacks in `page-rules.md` where a detail is missing.

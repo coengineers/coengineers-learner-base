@@ -30,7 +30,7 @@
    | 5 | every journey tried from start to finish on my computer, and members kept apart | every feature has a passing line in testing.md, and member B cannot see member A's private data |
    | 6 | a private copy of the app online, for testing before members see it | the app runs at its private test address online and every journey passes there |
    | 7 | members' data kept private and slow pages fixed, before real members arrive | the check that members are kept apart and the speed check both pass, and the fixes are checked again online |
-   | 8 | the app live at my own address | a new member can join and use it at my own address, and production.md says how to go back |
+   | 8 | the app live at my own address | I can join it as a new member at my own address and use it, and production.md says how to go back |
 
 Then: "Anything else before I build your PRD walkthrough?"
 
@@ -117,4 +117,4 @@ On yes: the save. Deliverable "my app plan", so the title is "Week 13: my app pl
 
 ## Close
 
-"That's Week 13 done. Week 14: epic 1, in Claude Code. You'll need the Claude desktop app on a Mac."
+"That's Week 13 done. Week 14: epic 1, in Claude Code. You'll need the Claude desktop app on a Mac or a Windows PC."
