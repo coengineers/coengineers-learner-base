@@ -264,15 +264,19 @@ if (name === "wrangler") {
     save();
   }
   if (a === "secret") {
+    // As the real one does: given a name and an environment, it adds the environment to the name.
+    const worker = option("--name") + (args.includes("--env") ? "-" + option("--env") : "");
+    assert.match(worker, /^test-(staging|production)$/);
+    const staging = worker === "test-staging";
     const settings = JSON.parse(fs.readFileSync(0, "utf8"));
     assert.ok(settings.APP_ORIGIN.startsWith("https://"));
     if (settings.SUPABASE_URL) {
-      const expected = option("--env") === "staging" ? fake.stagingRef : fake.productionRef;
+      const expected = staging ? fake.stagingRef : fake.productionRef;
       assert.equal(settings.SUPABASE_URL, "https://" + expected + ".supabase.co");
       assert.equal(settings.SUPABASE_PUBLISHABLE_KEY, fake.publishable);
       assert.equal(settings.SUPABASE_SECRET_KEY, state.expectServiceKey ? fake.supabaseSecret : undefined);
       if (settings.STRIPE_SECRET_KEY) {
-        assert.equal(settings.STRIPE_SECRET_KEY, option("--env") === "staging" ? fake.testKey : fake.liveKey);
+        assert.equal(settings.STRIPE_SECRET_KEY, staging ? fake.testKey : fake.liveKey);
         assert.equal(settings.STRIPE_WEBHOOK_SECRET, fake.webhook);
       }
     }

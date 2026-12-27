@@ -145,9 +145,11 @@ export function liveVersion(target, name, allowMissing = false) {
   };
 }
 
-export function uploadWorkerSettings(target, name, settings) {
+export function uploadWorkerSettings(name, settings) {
+  // The name alone. With --env too, Wrangler adds the environment to the name
+  // and saves the settings to another Worker.
   requireTool(
-    wrangler(["secret", "bulk", "--env", target, "--name", name], {
+    wrangler(["secret", "bulk", "--name", name], {
       input: JSON.stringify(settings),
     }),
     "Cloudflare could not save the app's settings. Check the Worker and try again.",

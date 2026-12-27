@@ -229,7 +229,7 @@ function preview(args) {
   ];
   const status = "wrangler deployments status" + wranglerEnv + " --json";
   const bulk =
-    "wrangler secret bulk" + wranglerEnv + " with [hidden] on standard input";
+    "wrangler secret bulk --name <worker-name> with [hidden] on standard input";
   const actions = {
     check: [
       "wrangler --version",
@@ -810,8 +810,7 @@ async function change(args) {
       throw new StepError(
         "Cloudflare did not report the requested version as live.",
       );
-    if (entry.domain)
-      uploadWorkerSettings(target, name, { APP_ORIGIN: address });
+    if (entry.domain) uploadWorkerSettings(name, { APP_ORIGIN: address });
     await checkAddress(address);
     entry.versions.length = previousIndex + 1;
     if (entry.domain) {
@@ -848,7 +847,7 @@ async function change(args) {
       wrangler(["triggers", "deploy", "--env", target, "--name", name]),
       "Cloudflare could not attach the domain. Check that the domain is on this Cloudflare account.",
     );
-    uploadWorkerSettings(target, name, { APP_ORIGIN: next });
+    uploadWorkerSettings(name, { APP_ORIGIN: next });
     await hostedAuth(ref, next, { previousAddress: address });
     if (entry.stripeWebhookEndpointId) {
       if (!stripeId(entry.stripeWebhookEndpointId, "we_"))
@@ -892,7 +891,7 @@ async function change(args) {
     privateState,
   });
   deployWorker(target, name);
-  uploadWorkerSettings(target, name, {
+  uploadWorkerSettings(name, {
     APP_ORIGIN: address,
     SUPABASE_URL: "https://" + ref + ".supabase.co",
     SUPABASE_PUBLISHABLE_KEY: publishable,

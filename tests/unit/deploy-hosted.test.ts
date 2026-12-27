@@ -412,7 +412,7 @@ describe("hosted app commands", () => {
       "POST api.stripe.com/v1/prices",
       "POST api.stripe.com/v1/webhook_endpoints",
       "wrangler deploy --env production --name test-production --keep-vars",
-      "wrangler secret bulk --env production --name test-production",
+      "wrangler secret bulk --name test-production",
       "GET test-production.example.test/api/health",
       "GET test-production.example.test/api/ready",
       "wrangler deployments status --env production --name test-production --json",
