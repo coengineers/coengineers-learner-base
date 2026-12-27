@@ -11,7 +11,10 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
-import { afterEach, beforeEach, expect, it } from "vitest";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+
+// Each test runs Git many times, and a Windows PC can take ten seconds over it.
+vi.setConfig({ testTimeout: 60_000, hookTimeout: 60_000 });
 
 const script = "scripts/update-app.mjs";
 const address = "https://github.com/coengineers/coengineers-learner-base.git";
@@ -89,7 +92,14 @@ beforeEach(() => {
   git("app", "remote", "add", "origin", at("github"));
   git("app", "push", "-q", "-u", "origin", "main");
 });
-afterEach(() => rmSync(root, { recursive: true, force: true }));
+afterEach(() =>
+  rmSync(root, {
+    recursive: true,
+    force: true,
+    maxRetries: 20,
+    retryDelay: 100,
+  }),
+);
 
 const nextVersion = {
   "base-version.json": '{ "base": "coengineers-learner-base", "version": "2" }',

@@ -89,7 +89,15 @@ it.each(["darwin", "win32"])(
 
 it("writes to the log after the parent exits", async () => {
   const cwd = mkdtempSync(join(tmpdir(), "background-"));
-  onTestFinished(() => rmSync(cwd, { recursive: true, force: true }));
+  // Windows keeps the folder until the program in it has closed.
+  onTestFinished(() =>
+    rmSync(cwd, {
+      recursive: true,
+      force: true,
+      maxRetries: 20,
+      retryDelay: 100,
+    }),
+  );
   const helper = new URL("../../scripts/background.mjs", import.meta.url);
   writeFileSync(
     join(cwd, "child.mjs"),
