@@ -11,6 +11,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { needsShellTools, windows } from "./course-cli-fixture";
 
 const script = path.resolve("scripts/provision.mjs");
 const roots: string[] = [];
@@ -69,7 +70,8 @@ function fixture() {
   return { source, target, git, commit, calls, run };
 }
 
-test("with no version it copies the commit that is checked out", () => {
+test("with no version it copies the commit that is checked out", ({ skip }) => {
+  skip(windows, needsShellTools);
   const f = fixture();
   const result = f.run(f.target);
   expect(result.status, result.stderr).toBe(0);
@@ -108,7 +110,10 @@ test("a branch name cannot substitute for the named release tag", () => {
   expect(result.stderr).toContain("unavailable");
   expect(existsSync(f.target)).toBe(false);
 });
-test("explicit candidate archives the exact tag and preserves candidate provenance", () => {
+test("explicit candidate archives the exact tag and preserves candidate provenance", ({
+  skip,
+}) => {
+  skip(windows, needsShellTools);
   const f = fixture();
   f.git("tag", "v0.1.0-rc.3");
   writeFileSync(

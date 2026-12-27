@@ -1,6 +1,12 @@
 import { existsSync, statSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { cliFixture, fake } from "./course-cli-fixture";
+import {
+  cliFixture,
+  fake,
+  needsShellTools,
+  privateFileMode,
+  windows,
+} from "./course-cli-fixture";
 
 let fixture: ReturnType<typeof cliFixture>;
 
@@ -10,7 +16,10 @@ beforeEach(() => {
 afterEach(() => fixture.clean());
 
 describe("local Stripe commands", () => {
-  it("opens a private key file, keeps refused input and removes the file once saved", () => {
+  it("opens a private key file, keeps refused input and removes the file once saved", ({
+    skip,
+  }) => {
+    skip(windows, needsShellTools);
     const keyFile = ".local/stripe-test-key";
     const opened = fixture.stripe("key-file");
     expect(opened.status, opened.stderr).toBe(0);
@@ -56,7 +65,9 @@ describe("local Stripe commands", () => {
     );
     expect(fixture.read(".dev.vars")).toContain("SUPABASE_PUBLISHABLE_KEY");
     expect(fixture.read(".dev.vars")).toContain(fake.testKey);
-    expect(statSync(fixture.file(".dev.vars")).mode & 0o777).toBe(0o600);
+    expect(statSync(fixture.file(".dev.vars")).mode & 0o777).toBe(
+      privateFileMode,
+    );
   });
 
   it("looks up the price before making it and reuses it on a second run", () => {
@@ -78,7 +89,10 @@ describe("local Stripe commands", () => {
     expect(fixture.read(".dev.vars")).toContain('STRIPE_PRICE_ID="price_FAKE"');
   });
 
-  it("gets the signing secret and forwards events without printing the tool output", () => {
+  it("gets the signing secret and forwards events without printing the tool output", ({
+    skip,
+  }) => {
+    skip(windows, needsShellTools);
     fixture.stripe("save-key", fake.testKey);
     const result = fixture.stripe("listen");
     expect(result.status, result.stderr).toBe(0);
@@ -94,7 +108,8 @@ describe("local Stripe commands", () => {
     expect(fixture.read(".dev.vars")).toContain(fake.webhook);
   });
 
-  it.each([0, 1])(
+  // Skips on Windows: needsShellTools.
+  it.skipIf(windows).each([0, 1])(
     "fails when the listener exits %s before it is ready",
     (listenExitCode) => {
       fixture.stripe("save-key", fake.testKey);
@@ -108,7 +123,10 @@ describe("local Stripe commands", () => {
     },
   );
 
-  it("checks the saved settings and tool without calling Stripe", () => {
+  it("checks the saved settings and tool without calling Stripe", ({
+    skip,
+  }) => {
+    skip(windows, needsShellTools);
     fixture.write(
       ".dev.vars",
       "STRIPE_SECRET_KEY=" + fake.testKey + "\nSTRIPE_PRICE_ID=price_FAKE\n",

@@ -7,7 +7,13 @@ import {
   statSync,
 } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { cliFixture, fake } from "./course-cli-fixture";
+import {
+  cliFixture,
+  fake,
+  needsShellTools,
+  privateFileMode,
+  windows,
+} from "./course-cli-fixture";
 
 let fixture: ReturnType<typeof cliFixture>;
 
@@ -77,7 +83,10 @@ describe("hosted app commands", () => {
     },
   );
 
-  it("runs local sign-in and file steps without yes and accepts the old flag", () => {
+  it("runs local sign-in and file steps without yes and accepts the old flag", ({
+    skip,
+  }) => {
+    skip(windows, needsShellTools);
     passes(fixture.hosted("login", "staging"));
     passes(fixture.hosted("login", "production", "--yes"));
     passes(fixture.hosted("key-file", "staging", "--name", "supabase-token"));
@@ -110,7 +119,8 @@ describe("hosted app commands", () => {
     },
   );
 
-  it("checks tools and sign-ins without exposing their output", () => {
+  it("checks tools and sign-ins without exposing their output", ({ skip }) => {
+    skip(windows, needsShellTools);
     const settings = fixture.settings();
     settings.workersDevSubdomain = "test";
     fixture.write("hosted.json", JSON.stringify(settings));
@@ -120,7 +130,10 @@ describe("hosted app commands", () => {
     expect(fixture.calls()).toEqual(accountChecks);
   });
 
-  it("runs the local Wrangler script through Node before looking on PATH", () => {
+  it("runs the local Wrangler script through Node before looking on PATH", ({
+    skip,
+  }) => {
+    skip(windows, needsShellTools);
     fixture.setup("staging");
     mkdirSync(fixture.file("node_modules/wrangler/bin"), { recursive: true });
     fixture.write(
@@ -136,7 +149,10 @@ describe("hosted app commands", () => {
     ]);
   });
 
-  it("uses the pinned Supabase fallback when there is no installed CLI", () => {
+  it("uses the pinned Supabase fallback when there is no installed CLI", ({
+    skip,
+  }) => {
+    skip(windows, needsShellTools);
     fixture.setup("staging");
     rmSync(fixture.file("bin/supabase"));
     passes(fixture.hosted("check", "staging"));
@@ -147,7 +163,10 @@ describe("hosted app commands", () => {
     );
   });
 
-  it("checks live charges with a read-only request and retains the key", () => {
+  it("checks live charges with a read-only request and retains the key", ({
+    skip,
+  }) => {
+    skip(windows, needsShellTools);
     fixture.setup("production");
     saveLiveKey();
     const result = fixture.hosted("check", "production");
@@ -157,14 +176,18 @@ describe("hosted app commands", () => {
     expect(fixture.read(".prod.vars")).toContain(fake.liveKey);
   });
 
-  it("does not require Stripe when the app has no payments file", () => {
+  it("does not require Stripe when the app has no payments file", ({
+    skip,
+  }) => {
+    skip(windows, needsShellTools);
     fixture.setup("production");
     rmSync(fixture.file("payments.json"));
     passes(fixture.hosted("check", "production"));
     expect(fixture.calls()).toEqual(accountChecks);
   });
 
-  it.each([
+  // Skips on Windows: needsShellTools.
+  it.skipIf(windows).each([
     ["no key file", {}, false, missingLiveKey],
     ["charges disabled", { chargesEnabled: false }, true, missingLiveCharges],
     [
@@ -201,7 +224,8 @@ describe("hosted app commands", () => {
     },
   );
 
-  it("blocks live changes when another preflight check fails", () => {
+  it("blocks live changes when another preflight check fails", ({ skip }) => {
+    skip(windows, needsShellTools);
     fixture.setup("production");
     saveLiveKey();
     rmSync(fixture.file(".local/supabase-token"));
@@ -214,7 +238,10 @@ describe("hosted app commands", () => {
     expect(fixture.calls()).not.toContain("pnpm build");
   });
 
-  it("gives the exact Cloudflare instruction when the free address name is missing", () => {
+  it("gives the exact Cloudflare instruction when the free address name is missing", ({
+    skip,
+  }) => {
+    skip(windows, needsShellTools);
     const result = fixture.hosted("check", "staging");
     expect(result.status).toBe(1);
     expect(result.stdout.trim()).toBe(
@@ -222,7 +249,10 @@ describe("hosted app commands", () => {
     );
   });
 
-  it("asks the founder to choose between several Supabase organisations only until one is saved", () => {
+  it("asks the founder to choose between several Supabase organisations only until one is saved", ({
+    skip,
+  }) => {
+    skip(windows, needsShellTools);
     const settings = fixture.settings();
     settings.workersDevSubdomain = "test";
     fixture.write("hosted.json", JSON.stringify(settings));
@@ -262,7 +292,7 @@ describe("hosted app commands", () => {
       "PATCH api.supabase.com/v1/projects/" + fake.stagingRef + "/config/auth",
     ]);
     const privatePath = fixture.file(".local/hosted-staging.json");
-    expect(statSync(privatePath).mode & 0o777).toBe(0o600);
+    expect(statSync(privatePath).mode & 0o777).toBe(privateFileMode);
     const password = JSON.parse(
       readFileSync(privatePath, "utf8"),
     ).databasePassword;
@@ -271,7 +301,10 @@ describe("hosted app commands", () => {
     expect(fixture.hosted("create", "staging", "--yes").status).toBe(1);
   });
 
-  it("takes both private backups before pushing live migrations", () => {
+  it("takes both private backups before pushing live migrations", ({
+    skip,
+  }) => {
+    skip(windows, needsShellTools);
     fixture.setup("production");
     saveLiveKey();
     passes(fixture.hosted("database", "production", "--yes"));
@@ -299,7 +332,8 @@ describe("hosted app commands", () => {
       );
   });
 
-  it("stops a live migration when the backup fails", () => {
+  it("stops a live migration when the backup fails", ({ skip }) => {
+    skip(windows, needsShellTools);
     fixture.setup("production");
     saveLiveKey();
     fixture.state({ failBackup: true });
@@ -308,7 +342,10 @@ describe("hosted app commands", () => {
     expect(fixture.calls().join("\n")).not.toContain("db push");
   });
 
-  it("uses staging without a backup and makes both test members only once", () => {
+  it("uses staging without a backup and makes both test members only once", ({
+    skip,
+  }) => {
+    skip(windows, needsShellTools);
     fixture.setup("staging");
     passes(fixture.hosted("database", "staging", "--yes"));
     expect(fixture.calls().join("\n")).not.toContain("db dump");
@@ -325,7 +362,10 @@ describe("hosted app commands", () => {
     expect(statSync(membersFile).mode & 0o777).toBe(0o600);
   });
 
-  it("builds, records the previous version, deploys secrets, checks and records the new version", () => {
+  it("builds, records the previous version, deploys secrets, checks and records the new version", ({
+    skip,
+  }) => {
+    skip(windows, needsShellTools);
     fixture.setup("staging");
     fixture.setup("production");
     fixture.state({ live: fake.first, expectServiceKey: true });
@@ -364,7 +404,10 @@ describe("hosted app commands", () => {
     ]);
   });
 
-  it("gives the Cloudflare subdomain instruction on a first deploy without one", () => {
+  it("gives the Cloudflare subdomain instruction on a first deploy without one", ({
+    skip,
+  }) => {
+    skip(windows, needsShellTools);
     fixture.setup("staging");
     fixture.state({ noSubdomain: true });
     const result = fixture.hosted("deploy", "staging", "--yes");
@@ -374,7 +417,10 @@ describe("hosted app commands", () => {
     );
   });
 
-  it("refuses test and live keys on the wrong copy before making changes", () => {
+  it("refuses test and live keys on the wrong copy before making changes", ({
+    skip,
+  }) => {
+    skip(windows, needsShellTools);
     fixture.setup("staging");
     fixture.setup("production");
     fixture.write(".dev.vars", "STRIPE_SECRET_KEY=" + fake.liveKey);
@@ -497,7 +543,8 @@ describe("hosted app commands", () => {
 });
 
 describe("hosted sign-up emails", () => {
-  it("opens a private Resend key file", () => {
+  it("opens a private Resend key file", ({ skip }) => {
+    skip(windows, needsShellTools);
     const result = fixture.hosted("key-file", "staging", "--name", "resend");
     passes(result);
     expect(result.stdout.trim()).toBe(

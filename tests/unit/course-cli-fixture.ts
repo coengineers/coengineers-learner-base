@@ -25,6 +25,13 @@ export const fake = {
   third: "33333333-3333-4333-8333-333333333333",
 };
 
+export const windows = process.platform === "win32";
+// The reason a test gives when it skips on Windows. It runs everywhere else.
+export const needsShellTools =
+  "Its stand-in tools are #!/bin/sh scripts, which Windows cannot run.";
+// Windows has no owner-only files: Node reports this mode there for any file it can write.
+export const privateFileMode = windows ? 0o666 : 0o600;
+
 const root = fileURLToPath(new URL("../../", import.meta.url));
 
 export function cliFixture() {
@@ -88,6 +95,14 @@ export function cliFixture() {
         tool +
         ' "$@"\n',
       { mode: 0o700 },
+    );
+  }
+  // The scripts start Wrangler through Node when it is here, so this stand-in works on Windows.
+  if (windows) {
+    mkdirSync(file("node_modules/wrangler/bin"), { recursive: true });
+    write(
+      "node_modules/wrangler/bin/wrangler.js",
+      'process.argv.splice(2, 0, "wrangler"); require("../../../tool.cjs");',
     );
   }
   write("fetch.cjs", fetchSource);
