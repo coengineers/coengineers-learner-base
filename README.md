@@ -44,13 +44,13 @@ Your work is still there the next time you type **start my app**. To stop it, ty
 5. Try it at the link. Claude takes screenshots of each step. If it cannot take them, it asks you to take them yourself. It makes a page from the screenshots.
 6. Claude shows what it will save to your vault and your app. Say yes and it saves both to GitHub.
 
-## Keeping the weeks up to date
+## Keeping your app up to date
 
-Your copy carries the instructions Claude Code follows each week. When CoEngineers improves them, type this in Claude Code with your app's folder open:
+CoEngineers improves the base app, and the instructions Claude Code follows each week. To bring both into your copy, finish and save the week you are on. Then paste this in Claude Code, with your app's folder open:
 
-> Bring my app's skills up to date from the CoEngineers base app.
+> Bring my app up to date, code as well as skills. Follow "Bring the app up to date" in the README at https://github.com/coengineers/coengineers-learner-base, not the README in my app.
 
-Claude shows you what will change and saves it when you say yes.
+Claude makes the update beside your saved app, checks it and asks you to try it. Nothing is saved until you say yes. Your brand, pages, plans and data stay as you made them. If Claude cannot tell your work from the base app's, it stops and changes nothing.
 
 ## Stuck?
 
@@ -64,4 +64,15 @@ How the app is built, run and checked: [docs/DEVELOPING.md](docs/DEVELOPING.md) 
 
 Use the words test account, test member, test data and test file when describing the app checks to the founder.
 
-To bring the skills up to date: on a new branch from main, run `git fetch https://github.com/coengineers/coengineers-learner-base.git main && git restore --source=FETCH_HEAD --staged --worktree -- .claude/skills .claude/ship-skills-manifest.json`. Show the founder which weeks change, in plain words. On their yes, save it by a pull request you merge, never straight to main, and read main back. Touch nothing else.
+### Bring the app up to date
+
+Run each command on its own, in the app's folder. This works in any shell, on a Mac or a Windows PC.
+
+1. Stop the app if it is running: `node scripts/start-local.mjs --stop`.
+2. `git fetch https://github.com/coengineers/coengineers-learner-base.git main`
+3. `git restore --source=FETCH_HEAD -- scripts/update-app.mjs`
+4. `node scripts/update-app.mjs`. It puts the update on a new branch, or stops and changes nothing. If it stops, tell the founder what it said and stop too. Never copy files in or merge by hand.
+5. `pnpm install --frozen-lockfile`, then `pnpm verify:source`. If a check fails, run `git switch main` and say: "The update did not pass its checks, so your app is as it was. Bring this message to office hours." A problem in the package audit alone does not stop the update: say what it found.
+6. Start the app and give the founder its link. Ask them to sign in and try the pages they built.
+7. Say in plain words what changes and which files stayed as theirs. Ask "Shall I save this update?" On a no, run `git switch main`: their app is as it was.
+8. On a yes, save it the way the weeks do, never straight to main: `git push -u origin HEAD`, `gh pr create`, `gh pr merge --squash --match-head-commit <the commit you pushed>`, `git switch main`, `git pull --ff-only`. Then `git diff --stat main <the update's branch>` must show nothing.
