@@ -584,6 +584,54 @@ describe("hosted app commands", () => {
     expect(calls.some((c: string) => c.includes(" secret "))).toBe(false);
   });
 
+  it("finishes a half-done address move before it goes back a version", () => {
+    const own = "https://custom.example.test";
+    const domain = () =>
+      fixture.hosted(
+        "domain",
+        "production",
+        "--domain",
+        "custom.example.test",
+        "--yes",
+      );
+    fixture.setup("production", {
+      versions: [{ id: fake.second, date: "2026-12-01", note: "App update" }],
+    });
+    fixture.state({ live: fake.first, authAddress: own, notReady: own });
+    const slow = domain();
+    expect(slow.status).toBe(1);
+    expect(output(slow)).toContain("did not pass its health");
+    const half = fixture.settings();
+
+    const back = fixture.hosted("back", "production", "--yes");
+    expect(back.status).toBe(1);
+    expect(output(back)).toContain(
+      "Your app is part-way through its move to " +
+        own +
+        ". Run the domain step again to finish it",
+    );
+    expect(fixture.settings()).toEqual(half);
+    expect(fixture.calls().some((c: string) => c.includes(" rollback "))).toBe(
+      false,
+    );
+
+    fixture.state({ live: fake.first, authAddress: own });
+    passes(domain());
+    expect(fixture.settings().production).toMatchObject({ address: own });
+    expect(fixture.settings().production).not.toHaveProperty("movingTo");
+  });
+
+  it("lets the address change run after a deploy that did not pass its checks", () => {
+    const old = "https://test-production.example.test";
+    fixture.setup("production", { address: old, wentBack: true });
+    fixture.state({ live: fake.first, notReady: old });
+    fixture.write(".prod.vars", "STRIPE_SECRET_KEY=" + fake.liveKey);
+    const deploy = fixture.hosted("deploy", "production", "--yes");
+    expect(deploy.status).toBe(1);
+    expect(output(deploy)).toContain("did not pass its health");
+    expect(fixture.settings().production).not.toHaveProperty("wentBack");
+  });
+
   it("attaches a live custom domain and points email and Stripe back to it", () => {
     fixture.setup("production", { stripeWebhookEndpointId: "we_FAKE" });
     fixture.state({

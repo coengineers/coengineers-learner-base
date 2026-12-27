@@ -779,6 +779,12 @@ async function change(args) {
   }
   const { name, address } = resolveWorker(args);
   if (step === "back") {
+    if (entry.movingTo)
+      throw new StepError(
+        "Your app is part-way through its move to " +
+          entry.movingTo +
+          ". Run the domain step again to finish it, then go back if you still need to. Nothing was changed.",
+      );
     if (!entry.versions.length)
       throw new StepError("There is no earlier saved version for this copy.");
     const current = liveVersion(target, name);
@@ -845,6 +851,7 @@ async function change(args) {
       throw new StepError("Choose a different address from staging.");
     const current = liveVersion(target, name);
     remember(entry.versions, current, "Before the address change", address);
+    entry.movingTo = next;
     save();
     await workerSource(target, name, args.domain, entry.domain);
     requireTool(
@@ -866,6 +873,7 @@ async function change(args) {
     }
     await checkAddress(next);
     Object.assign(entry, { domain: args.domain, address: next });
+    delete entry.movingTo;
     remember(entry.versions, liveVersion(target, name), "Custom domain", next);
     save();
     console.log("Your live app is running: " + next);
@@ -895,7 +903,9 @@ async function change(args) {
     privateState,
   });
   deployWorker(target, name);
+  // Saved now, so the domain step can run even if the checks below fail.
   delete entry.wentBack;
+  save();
   uploadWorkerSettings(name, {
     APP_ORIGIN: address,
     SUPABASE_URL: "https://" + ref + ".supabase.co",
@@ -905,6 +915,7 @@ async function change(args) {
   });
   if (target === "production") rmSync(liveKeyFile, { force: true });
   await checkAddress(address);
+  delete entry.movingTo;
   remember(entry.versions, liveVersion(target, name), "App update", address);
   save();
   console.log("Your " + label + " app is running: " + address);

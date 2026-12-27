@@ -449,6 +449,12 @@ global.fetch = async (input, init = {}) => {
       }
       return reply({}, bearer.endsWith(fake.first) ? 200 : 404);
     }
+    if (state.notReady === url.origin) {
+      // The real step waits three seconds between tries.
+      const wait = globalThis.setTimeout;
+      globalThis.setTimeout = (run, ms, ...rest) => wait(run, ms === 3000 ? 1 : ms, ...rest);
+      return reply({ status: "starting" }, 503);
+    }
     if (["/", "/api/health", "/api/ready"].includes(url.pathname)) return reply({ status: "ok" });
   }
   throw Error("Unexpected fake request");
