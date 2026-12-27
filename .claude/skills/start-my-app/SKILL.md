@@ -1,6 +1,6 @@
 ---
 name: start-my-app
-description: "Starts the founder's app on their own computer and gives its localhost link. Use for start my app, open my app or stop my app, in Claude Code."
+description: "Use this for start my app, open my app or stop my app. Starts the founder's app on their own computer and gives its localhost link."
 license: Proprietary. CoEngineers apprenticeship use only.
 metadata:
   version: "1.0.2"
@@ -22,8 +22,8 @@ If you cannot run commands on this computer, or this folder has no `scripts/star
 ## Start it
 
 1. `docker info`. Not running: "Open Docker Desktop, wait until it says it's running, then tell me." Wait.
-2. Run `node scripts/start-local.mjs --background`. It returns at once and writes each step in plain words to `.local/start.log`. The first start can take a few minutes. Wait for the line "Your app is running: http://127.0.0.1:4310" there.
-3. Say: "Your app is running: http://127.0.0.1:4310. Open it in your browser. It keeps running while this chat is open."
+2. Run `node scripts/start-local.mjs --background`. It returns at once and writes each step in plain words to `.local/start.log`. The first start can take a few minutes. Wait for the line "Your app is running: http://127.0.0.1:4310" there. No `scripts/background.mjs` in this folder: this is an older copy of the app. On a Mac, run `mkdir -p .local && nohup node scripts/start-local.mjs > .local/start.log 2>&1 &` instead and wait for the same line. On Windows, there is no fix to try: give the help line that ends "When it fails", with "This copy of your app was made before it could run on a Windows PC" as what is wrong, and stop.
+3. Say: "Your app is running: http://127.0.0.1:4310. Open it in your browser. It keeps running until you type `stop my app`."
 4. First time on this app: "Choose **Create an account**, with an address ending in @example.test and a password of 12 or more characters."
 
 ## Stop it

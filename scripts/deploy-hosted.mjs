@@ -229,7 +229,7 @@ function preview(args) {
   ];
   const status = "wrangler deployments status" + wranglerEnv + " --json";
   const bulk =
-    "wrangler secret bulk" + wranglerEnv + " with [hidden] on standard input";
+    "wrangler secret bulk --name <worker-name> with [hidden] on standard input";
   const actions = {
     check: [
       "wrangler --version",
@@ -298,7 +298,6 @@ function preview(args) {
       status,
       "wrangler rollback <previous-version>" + wranglerEnv + " --yes",
       status,
-      "If the address changed, " + bulk,
       ...checks,
       "Record the restored version in hosted.json.",
     ],
@@ -691,9 +690,10 @@ async function paymentSettings({
   };
 }
 
-function remember(versions, version, note) {
+// Each version keeps its own settings, so it only works at the address it was saved with.
+function remember(versions, version, note, address) {
   if (version && versions.at(-1)?.id !== version.id)
-    versions.push({ ...version, note });
+    versions.push({ ...version, note, address });
 }
 
 async function change(args) {
@@ -779,6 +779,12 @@ async function change(args) {
   }
   const { name, address } = resolveWorker(args);
   if (step === "back") {
+    if (entry.movingTo)
+      throw new StepError(
+        "Your app is part-way through its move to " +
+          entry.movingTo +
+          ". Run the domain step again to finish it, then go back if you still need to. Nothing was changed.",
+      );
     if (!entry.versions.length)
       throw new StepError("There is no earlier saved version for this copy.");
     const current = liveVersion(target, name);
@@ -791,6 +797,12 @@ async function change(args) {
     const date = new Date(previous?.date);
     if (!workerVersion(previous?.id) || Number.isNaN(date.valueOf()))
       throw new StepError("There is no earlier saved version for this copy.");
+    if (entry.domain && previous.address !== address)
+      throw new StepError(
+        "The earlier version is from before your app moved to " +
+          address +
+          ", so it cannot be put back. Nothing was changed. Put the earlier code back, then run the deploy step.",
+      );
     requireTool(
       wrangler([
         "rollback",
@@ -810,18 +822,11 @@ async function change(args) {
       throw new StepError(
         "Cloudflare did not report the requested version as live.",
       );
-    if (entry.domain)
-      uploadWorkerSettings(target, name, { APP_ORIGIN: address });
-    await checkAddress(address);
+    // Cloudflare takes no change of settings until the next upload.
     entry.versions.length = previousIndex + 1;
-    if (entry.domain) {
-      entry.versions[previousIndex] = {
-        ...previous,
-        id: liveVersion(target, name).id,
-        note: "Restored with the current address",
-      };
-    }
+    entry.wentBack = true;
     save();
+    await checkAddress(address);
     console.log(
       "Put back version " +
         previous.id +
@@ -835,20 +840,25 @@ async function change(args) {
     return;
   }
 
+  if (step === "domain" && entry.wentBack)
+    throw new StepError(
+      "You put an earlier version back. Run the deploy step before you change the address. Nothing was changed.",
+    );
   const key = paymentKey(target, entry);
   if (step === "domain") {
     const next = domainAddress(args.domain);
     if (other.address && httpsAddress(other.address) === next)
       throw new StepError("Choose a different address from staging.");
     const current = liveVersion(target, name);
-    remember(entry.versions, current, "Before the address change");
+    remember(entry.versions, current, "Before the address change", address);
+    entry.movingTo = next;
     save();
     await workerSource(target, name, args.domain, entry.domain);
     requireTool(
       wrangler(["triggers", "deploy", "--env", target, "--name", name]),
       "Cloudflare could not attach the domain. Check that the domain is on this Cloudflare account.",
     );
-    uploadWorkerSettings(target, name, { APP_ORIGIN: next });
+    uploadWorkerSettings(name, { APP_ORIGIN: next });
     await hostedAuth(ref, next, { previousAddress: address });
     if (entry.stripeWebhookEndpointId) {
       if (!stripeId(entry.stripeWebhookEndpointId, "we_"))
@@ -863,7 +873,8 @@ async function change(args) {
     }
     await checkAddress(next);
     Object.assign(entry, { domain: args.domain, address: next });
-    remember(entry.versions, liveVersion(target, name), "Custom domain");
+    delete entry.movingTo;
+    remember(entry.versions, liveVersion(target, name), "Custom domain", next);
     save();
     console.log("Your live app is running: " + next);
     return;
@@ -876,7 +887,7 @@ async function change(args) {
     "The app did not build. Run the source checks before trying again.",
   );
   const current = liveVersion(target, name, entry.versions.length === 0);
-  remember(entry.versions, current, "Before the next update");
+  remember(entry.versions, current, "Before the next update", address);
   Object.assign(entry, { workerName: name, address });
   save();
   const { publishable, secret } = await projectKeys(
@@ -892,7 +903,10 @@ async function change(args) {
     privateState,
   });
   deployWorker(target, name);
-  uploadWorkerSettings(target, name, {
+  // Saved now, so the domain step can run even if the checks below fail.
+  delete entry.wentBack;
+  save();
+  uploadWorkerSettings(name, {
     APP_ORIGIN: address,
     SUPABASE_URL: "https://" + ref + ".supabase.co",
     SUPABASE_PUBLISHABLE_KEY: publishable,
@@ -901,7 +915,8 @@ async function change(args) {
   });
   if (target === "production") rmSync(liveKeyFile, { force: true });
   await checkAddress(address);
-  remember(entry.versions, liveVersion(target, name), "App update");
+  delete entry.movingTo;
+  remember(entry.versions, liveVersion(target, name), "App update", address);
   save();
   console.log("Your " + label + " app is running: " + address);
 }

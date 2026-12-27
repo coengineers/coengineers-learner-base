@@ -8,6 +8,7 @@ import {
 } from "node:fs";
 import { createHash } from "node:crypto";
 import path from "node:path";
+import { pnpmCommand } from "./local-tools.mjs";
 // A second working copy on this computer, for a developer. Founders take their copy on GitHub
 // with "Use this template" (see README.md) and never run this.
 const destination = process.argv[2];
@@ -44,7 +45,8 @@ const archive = execFileSync("git", ["archive", "--format=tar", commit], {
   maxBuffer: 20 * 1024 * 1024,
 });
 mkdirSync(target, { recursive: true });
-execFileSync("tar", ["-xf", "-", "-C", target], { input: archive });
+// Unpacked from inside the folder: the tar in Git Bash reads "C:" in a path as another computer.
+execFileSync("tar", ["-xf", "-"], { cwd: target, input: archive });
 // Give each independent copy its own Docker project and local ports.
 const digest = createHash("sha256").update(target).digest("hex");
 const firstPort = 20000 + (parseInt(digest.slice(0, 4), 16) % 3000) * 10;
@@ -89,11 +91,15 @@ writeFileSync(
     2,
   ) + "\n",
 );
-execFileSync("pnpm", ["install", "--frozen-lockfile"], {
+const [pnpm, ...prefix] = pnpmCommand();
+execFileSync(pnpm, [...prefix, "install", "--frozen-lockfile"], {
   cwd: target,
   stdio: "inherit",
 });
-execFileSync("pnpm", ["run", "doctor"], { cwd: target, stdio: "inherit" });
+execFileSync(pnpm, [...prefix, "run", "doctor"], {
+  cwd: target,
+  stdio: "inherit",
+});
 console.log(
   "Local preview port: " +
     (firstPort + 5) +

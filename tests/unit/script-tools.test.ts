@@ -6,6 +6,7 @@ import {
   rmSync,
   writeFileSync,
 } from "node:fs";
+import { rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { expect, it, onTestFinished, vi } from "vitest";
@@ -13,6 +14,7 @@ import { expect, it, onTestFinished, vi } from "vitest";
 import { startInBackground } from "../../scripts/background.mjs";
 // @ts-expect-error The scripts are JavaScript tools.
 import { migrationCopyFilter } from "../../scripts/hosted-supabase.mjs";
+import { portProblem } from "../../scripts/local-tools.mjs";
 // @ts-expect-error The scripts are JavaScript tools.
 import { editorCommand } from "../../scripts/open-editor.mjs";
 
@@ -34,6 +36,17 @@ it("chooses the text editor and waits only for the Mac and Linux openers", () =>
     args: [file],
     wait: true,
   });
+});
+
+it("tells a port Windows is keeping from one another program is using", () => {
+  const kept = portProblem(58322, "EACCES", "win32");
+  expect(kept).toContain("Windows is keeping port 58322");
+  expect(kept).toContain("Restart your computer, then run this again.");
+  expect(kept).not.toContain("in use by another program");
+  const busy =
+    "Port 4310 is in use by another program. Close it, or run node scripts/start-local.mjs --stop in the other app's folder.";
+  for (const platform of ["darwin", "linux", "win32"] as const)
+    expect(portProblem(4310, "EADDRINUSE", platform)).toBe(busy);
 });
 
 it.each(["darwin", "win32"])(
@@ -77,7 +90,15 @@ it.each(["darwin", "win32"])(
 
 it("writes to the log after the parent exits", async () => {
   const cwd = mkdtempSync(join(tmpdir(), "background-"));
-  onTestFinished(() => rmSync(cwd, { recursive: true, force: true }));
+  // Windows keeps the folder until the program in it has closed.
+  onTestFinished(() =>
+    rm(cwd, {
+      recursive: true,
+      force: true,
+      maxRetries: 20,
+      retryDelay: 100,
+    }),
+  );
   const helper = new URL("../../scripts/background.mjs", import.meta.url);
   writeFileSync(
     join(cwd, "child.mjs"),

@@ -4,6 +4,41 @@ A build week saves twice on one yes: the vault and the app's code. They are sepa
 
 GitHub on this computer: `gh auth status`. Not signed in: run `gh auth login --web --clipboard` and say "Your computer isn't signed in to GitHub yet. I've opened the sign-in page. If GitHub asks for a code, paste it: it's on your clipboard. Then tell me."
 
+## Start the app
+
+Before your first reply, look for `scripts/background.mjs` in the app folder. It is there: use the week's start lines as they are written. It is missing: this is an older copy of the base app, and `--background` stops with an error in it. Then:
+
+- **On a Mac,** use these lines wherever the week has `--background`, and wait for the same words in the same log. Say nothing about it to the founder.
+  - The app: `mkdir -p .local && nohup node scripts/start-local.mjs > .local/start.log 2>&1 &`
+  - The Stripe listener: `nohup node scripts/stripe-local.mjs listen > .local/stripe.log 2>&1 &`
+- **On Windows, in Week 14, with nothing built yet,** reply only with the fresh copy words below, and stop.
+- **On Windows, any other time,** there is no fix to try. Reply only with the week's help line under "When something fails", with "This copy of your app was made before it could run on a Windows PC" as what is wrong, and stop.
+
+Nothing is built yet only when all three of these are true in the app folder. Read them; never go by memory or by what anyone says. One you cannot read means something is built.
+
+1. `docs/epics/` holds only `example`.
+2. `git status --porcelain -- . ":(exclude).claude"` prints nothing.
+3. `git log --all --oneline -- . ":(exclude).claude"` prints one line, which is the copy itself.
+
+The fresh copy words, where <new name> is the old copy's name with `-2` before `-app`:
+
+"Your copy of the base app was made before it could run on a Windows PC. Nothing is built in it yet, so the fix is a fresh copy. It takes about five minutes.
+
+1. Sign in to GitHub and open https://github.com/coengineers/coengineers-learner-base
+2. Press **Use this template**, then **Create a new repository**.
+3. Name it `<new name>`. Choose **Private**. Look twice: GitHub sometimes sets it to Public.
+4. Press **Create repository**. Copy the address from your browser bar.
+5. In the Claude desktop app, choose **Code**, then **This computer**, and pick a new, empty folder. Make it in your home folder, not on the Desktop or in Documents, which can sync to OneDrive.
+6. Copy this line, swap ADDRESS for your new copy's address, and send it:
+
+   ```
+   My app is a private copy on GitHub at ADDRESS. Sign me in to GitHub, clone it into this folder, then follow .claude/skills/start-week-14/SKILL.md.
+   ```
+
+Leave the old copy and its folder as they are."
+
+Never delete, empty or overwrite the founder's old folder or their old copy on GitHub.
+
 ## Invite the founder to try
 
 Once this build is ready, give its actual test address and one action from its done test. End the turn there and wait for the founder’s reply before either save preview. An earlier “I can’t try it” predates this invitation. If they decline now, record “Not tried by you” and leave the week open. You may then offer to save the unfinished work. A check you ran counts only as your own.
@@ -33,7 +68,7 @@ With the GitHub connector, follow `vault-save.md`. For either route, read each s
 
 1. Read from main with `gh api "repos/<owner>/<vault>/contents/<path>?ref=main"` and decode the content. Record the main commit for the branch. Verify that main still points there after the reads, or repeat them.
 2. `gh pr list --repo <owner>/<vault> --state open`. One titled "Week N:" for this week: ask as `vault-save.md` step 2 says, and check its base as directed there. If reusing it, verify its files against the approval and go to step 6.
-3. Clone into a new temporary folder outside the app folder: `gh repo clone <owner>/<vault> <temp>/vault`. Never inside the app.
+3. Clone into a new temporary folder outside the app folder: `gh repo clone <owner>/<vault> <temp>/vault`. Never inside the app. In that clone, set Git's name to the founder's GitHub login and its email to `<id>+<login>@users.noreply.github.com` (from `gh api user`): a new computer has neither, and the save stops without them.
 4. `git switch -c week-NN-YYYYMMDD-HHMM <checked-main-commit>` (two-digit week, UK date and time now). Copy in the files from `week-N/save/`, exactly as they are. `git add` those files only. `git commit -m "Week N: <deliverable>"`. `git push -u origin HEAD`.
 5. `gh pr create --title "Week N: <deliverable>" --body "<the files>"`.
 6. `gh pr merge --squash --match-head-commit <the commit you pushed>`. Then go straight on to step 7. Refused: wait five seconds and try once more. Still refused: give the pull request's link and say, word for word, as the Challenge page says it: "If Claude cannot finish a save on its own, it asks you to press Merge. A pull request is its suggested change, waiting for your yes; merging adds it to your vault. Open its link, press **Merge pull request**, then **Confirm merge**, and tell me." This is the only fallback: never suggest adding or editing files on GitHub yourself, or any other way to save, and never save straight to main.

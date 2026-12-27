@@ -44,7 +44,7 @@ python3 scripts/vendor-ship-skills.py /path/to/coengineers-plugin --replace
 
 The plugin checkout must be committed and clean. The command copies the listed skills and every file they use, applies `TEMPLATE_EDITS`, records the plugin version, commit and each file's SHA-256 in `.claude/ship-skills-manifest.json`, and reads every installed file back. Running it again on the same plugin commit changes nothing. Without `--replace` it refuses to touch skills that are already there. With `--replace` it replaces them only if nobody has edited them since they were last brought in; otherwise it names the edited files and changes nothing. Open the result as a change and merge it when the check is green.
 
-`TEMPLATE_EDITS`, in the same script, is where this template changes the plugin's words: help lines true for every course that uses the template, the Windows steps, and Week 21's email sender. Each edit names its files, the exact old text and the new text. The vendor run applies them after every copy and records each one in the manifest's `templateEdits`, so a re-vendor keeps them. An old text that is missing, or found more than once, stops the run: the plugin changed, so check that edit. Change the edit list, never the skill files.
+`TEMPLATE_EDITS`, in the same script, is where this template changes the plugin's words, so they are true for every course that uses the template: the help line, and the name of the page a founder works from. Each edit names its files, the exact old text and the new text. The vendor run applies them after every copy and records each one in the manifest's `templateEdits`, so a re-vendor keeps them. An old text that is missing, or found more than once, stops the run: the plugin changed, so check that edit. Change the edit list, never the skill files.
 
 CI runs `python3 scripts/vendor-ship-skills.py --check` on every change. It compares every file under `.claude/skills` with the SHA-256 recorded in `.claude/ship-skills-manifest.json` and fails if a file was edited, added or removed by hand.
 
@@ -52,21 +52,21 @@ Run it after every plugin release that touches a build skill or a Ship lab.
 
 ### Bringing a learner's existing copy up to date
 
-A copy made from the template has the skills that were on `main` that day. To bring it up to date, the founder pastes this into Claude Code with their app chosen:
+The founder pastes the line under "Keeping your app up to date" in the [README](../README.md). It brings in code, packages and skills together. Claude Code follows the README on `main`, because an older copy has neither the steps nor the script.
 
-> Bring my app's skills up to date from the CoEngineers base app, as a change for me to approve.
+`scripts/update-app.mjs` does the work, on a new branch:
 
-Claude Code runs this one line in the app's folder and opens the change:
+- It finds the version the copy came from: `sourceCommit` in `base-version.json`, or the commit on `main` with the same files as the copy's first commit. So never rewrite the history of `main`.
+- It merges what changed here since then. A founder's own files are not touched. Where both sides changed the same lines, `brand.ts` and Markdown files stay as the founder's.
+- It stops, with nothing changed, for unsaved work, an unfinished week, the same lines of code changed on both sides (`pnpm-lock.yaml` too, if the founder added a package), a database changed on both sides, or a copy it does not recognise.
+- It never changes `.github/`, because GitHub can refuse that push.
+- It records the new `sourceCommit`, so the next update starts from there.
 
-```sh
-git fetch https://github.com/coengineers/coengineers-learner-base.git main && git restore --source=FETCH_HEAD --staged --worktree -- .claude/skills .claude/ship-skills-manifest.json
-```
+The start script keeps a local project ID in `supabase/config.toml`. A release that changes that file makes the update stop on any computer that has run the app.
 
-It replaces only the skills folder and its manifest. The founder's own app code is not touched.
+### When the update stops at a clash
 
-### Bringing a learner's code and dependencies up to date
-
-The line above brings in skills only. There is no script that updates a learner's app code or packages; it is a reviewed change that Claude Code makes in the learner's own copy, and it needs a person who understands the diff. The founder pastes this into Claude Code with their app chosen:
+It is then a reviewed change that Claude Code makes in the learner's own copy, and it needs a person who understands the diff. The founder pastes this into Claude Code with their app chosen:
 
 > Bring my app up to date with the CoEngineers base app version <new version>, as a change for me to approve. Do not overwrite my product files.
 
@@ -77,5 +77,3 @@ Claude Code then:
 3. Applies each listed file on a branch. Where the learner has edited the same file (usually `apps/web/src/brand.ts` or a page they built), it merges by hand and keeps the learner's product behaviour and their brand values; it never takes the template's version of those over theirs.
 4. Runs `pnpm install` and `pnpm verify`, and reports anything red.
 5. Opens the change. The learner approves it after the checks are green; only then does it go online.
-
-Skills and code are separate changes: a notice that promises a code or security update must say that the skills line does not apply it.

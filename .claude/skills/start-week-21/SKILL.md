@@ -1,6 +1,6 @@
 ---
 name: start-week-21
-description: "Runs Week 21, Epic 8: go live, in Claude Code. Use for start week 21. Puts the app live at the founder's own address with live payments and a way back."
+description: "Use this for start week 21. Epic 8: go live, in Claude Code. Puts the app live at the founder's own address with live payments and a way back."
 license: Proprietary. CoEngineers apprenticeship use only.
 metadata:
   version: "3.0.3"
@@ -25,7 +25,7 @@ This week runs in Claude Code, in the founder's app folder. If you cannot run co
 
 "This week runs in Claude Code. Open the Claude desktop app, choose Code, open your app folder and type `start week 21`."
 
-Otherwise, before your first reply, read: `references/session-rules.md` (how you sound; its vault search and five turns are replaced by this file), `references/code-save.md` (both saves) and, if Build Now tools are here, `references/build-now.md`.
+Otherwise, before your first reply, read: `references/session-rules.md` (how you sound; its vault search and five turns are replaced by this file), `references/code-save.md` (starting the app, both saves), `references/going-online.md` (older copies, going back) and, if Build Now tools are here, `references/build-now.md`. No `scripts/background.mjs` in the app: before anything else, follow "Start the app" in `code-save.md`.
 
 - **Outcome:** the app live at the founder's own address.
 - **Artifact:** a page of screenshots of a new member joining at that address.
@@ -39,7 +39,7 @@ The founder does not type commands or read code. You run every command and never
 1. **The vault.** Its address is in the app's `docs/vault.txt`. Not there: give the opening from what the app holds, with "Please paste your vault's address from GitHub, so I can read your plan." as its last line, then read it; the address goes in `docs/vault.txt` in this week's app save. Read from main (the GitHub connector, or `gh` as `code-save.md` says): `prd.md` (Epic 8), `what-i-learnt-epic-7.md`, `staging.md` (What runs where, How a change gets to staging), `hardening.md` (Security checks, Still to watch), `offer-facts.md` (Price and terms), `design.md`, `README.md` (My app).
 2. **The app.** `docs/epics/epic-7/`, `docs/DEVELOPING.md` (Going live), `docs/RECOVERY.md` (How to go back), `hosted.json`, `payments.json`.
 3. **Docker.** `docker info`, on its own. Not running: "Open Docker Desktop, then tell me." goes after the opening, as its last line.
-4. **Start the app** so it keeps running after your reply: `node scripts/start-local.mjs --background`. Wait until `.local/start.log` says "Your app is running"; an error line in the log, or nothing after five minutes: follow "When something fails".
+4. **Start the app** so it keeps running after your reply: `node scripts/start-local.mjs --background` (older copy: as above). Wait until `.local/start.log` says "Your app is running"; an error line in the log, or nothing after five minutes: follow "When something fails".
 5. **Build Now**, only if its tools are here: find the Week 21 task by `build-now.md`.
 6. **Week 20 first.** `hardening.md` has a member-data item under "Still to watch", or there is no `hardening.md`: your first reply is only "Hi <first name>. Your app still has a gap between members from Week 20, so it can't go live yet. Week 20 is still open." and nothing else this session. No staging address in `hosted.json`: nothing goes live this week; say so in one line after the opening, and the run builds the page from this computer and saves what is left.
 
@@ -79,7 +79,7 @@ My app is live at my own address, I can join it as a new member and use it, and 
 
 **How every live change goes.** Every hosted step is `node scripts/deploy-hosted.mjs <step> --target production`. Run a changing step first without `--yes`: it prints what it would do and changes nothing. Then ask: "I'm about to <change> on your live app. Shall I?" Only that change's yes counts, never the goal's; on yes, run it with `--yes`. A no: stop the live steps and ask what to change. A retry needs a new yes.
 
-**Privacy notice and terms**, on their yes, before the checks: write a `/privacy` page and a `/terms` page in the founder's brand, from `offer-facts.md`, `product.md` and what the app keeps (accounts, files, payments through Stripe, sign-up emails), with the business name and a contact email, and link both from the sign-in page. Show both in full before the save. Say once: "A UK business that keeps members' details may need to pay the ICO's data protection fee. ico.org.uk/fee tells you in a few minutes." They go live with the app.
+**Privacy notice and terms**, on their yes, before the checks: part 1 of `references/going-live.md`.
 
 1. **Checks first.** `pnpm verify:source` (record the package audit's summary line; do not chase it) and `node scripts/journeys.mjs --target staging`. A journey failing on staging: nothing goes live. Fix it on your computer, put it on staging as Week 20 does (`--target staging`, its own yes) and run the journeys again; still failing, nothing goes live.
 2. **The live Stripe key.** "In Stripe, turn on live payments: it asks for your business details, your bank account and proof of who you are, and approval can take a few days. Tell me when it's done." Then `node scripts/deploy-hosted.mjs key-file --target production --name stripe`: "I've opened a file. Paste your live secret key after the equals sign, save and close the file, then tell me." Never read it out. A key pasted in the chat: "Please delete that from this chat. I'll open the file for it." and never use it.
@@ -89,15 +89,11 @@ My app is live at my own address, I can join it as a new member and use it, and 
    - `create`: the live app's own hosted Supabase project, in London, apart from staging. Already recorded in `hosted.json`: say so and skip it.
    - `database`: a backup of the live data first, then the app's database changes, on the live project only.
    - `deploy`: the live app, with live payments. It sends the keys to Cloudflare's settings and deletes the key file. It ends "Your live app is running: <address>".
-   - `domain --domain <domain>`: the live app at the founder's own domain (it must be in the same Cloudflare account), with sign-in and payments moved to it. It needs the live key again: open the key file as in step 2 first.
+   - `domain --domain <domain>`: the live app at the founder's own domain (it must be in the same Cloudflare account), with sign-in and payments moved to it. It needs the live key again, as in step 2.
 6. **The join.** "Open <your address> signed out, join as a new member and use the app. Paying here is a real charge on your card: stop at the payment page, or pay and refund yourself in Stripe under **Payments**. Tell me how it went." Ask whether the sign-up email arrived. Supabase's own sender reaches only your Supabase team, so nobody else can finish joining until step 8.
 7. **The way back.** Write in `production.md` the version whose join passed. A live change breaks the join and an earlier version's join passed: "Shall I put back the version that worked?" On yes, `back --yes`, check the address answers, ask them to try the join again, and name the version running. No version's join has passed: the way back is not proven, and the week stays open.
-8. **Sign-up emails for real members**, once the live app answers at the domain. "Sign-up emails reach only you for now. Real members need them from your own address. Resend sends them: free for up to 100 a day, then from $20 a month. Shall we set it up? It takes about ten minutes." No domain yet, or a no: write "Sign-up emails: still to do" in `production.md`. On yes, one at a time:
-   - "Make a free account at resend.com. Open **Domains**, press **Add domain**, type <domain> and choose the Ireland region. Press **Sign in to Cloudflare** and allow it, so it adds Resend's records to your domain (no button: add each record Resend shows in Cloudflare, under **DNS**). Tell me when Resend shows **Verified**. It can take a few minutes."
-   - "Open **API Keys**, press **Create API key**, name it after your app, choose **Sending access** and your domain, press **Add** and copy the key." Then `node scripts/deploy-hosted.mjs key-file --target production --name resend`: "I've opened a file. Paste the key after the equals sign, save and close the file, then tell me." Never read it out. A key pasted in the chat: "Please delete that from this chat. I'll open the file for it." and never use it.
-   - `email --from hello@<domain> --sender "<app name>" --to <the founder's own email>`, with its own yes: "I'm about to send your app's sign-up emails from hello@<domain>, through Resend, and send you one test email. Shall I?" Then ask whether it arrived, and: "Ask someone you know to join, or join again with another address of yours. The email should arrive within a minute."
-   - Write the sender in `production.md` under Checks on the live app.
-9. **The free plan.** Say once: "Your live app is on Supabase's free plan. If nobody opens it for a week, Supabase pauses it. Before you invite members, choose a paid Supabase plan (from $25 a month), or open your app each week and press **Restore** in Supabase if it has paused." Write it in `production.md` under Checks on the live app.
+8. **Sign-up emails for real members**, once the live app answers at the domain: part 2 of `references/going-live.md`.
+9. **The free plan.** Part 3 of `references/going-live.md`.
 
 **Screenshots.** Write `docs/epics/epic-8/steps.json` (shape: `docs/epics/example/steps.json`) with the signed-out steps only, each with `"signedOut": true`: the first page at the founder's address, Create an account with the form empty. Run `node scripts/screens.mjs --url <your address> --steps docs/epics/epic-8/steps.json --out docs/epics/epic-8/screens/`. Not live yet: the same at `http://127.0.0.1:4310`, plus signed-in steps (the payment step with its price, the app in use), each captioned as on your computer. Live, for the steps after joining: "Please take a screenshot of the app after you joined, and of the payment step if you reached it, with no card or personal details showing, and drop them in docs/epics/epic-8/screens/. Then tell me." Any picture with an email address, a card number or a name: ask for it again. Name them `01-<step>.png` and so on, in order, and write `screens.json` in that folder yourself (`file`, `name`, `caption` for each).
 
@@ -123,23 +119,7 @@ Prepare these files, then follow “Show both saves” in `references/code-save.
 - **Vault files.** `production.md` and `what-i-learnt-epic-8.md` in full; the changed `## My app` lines in `README.md`; two rows: `production.md` | My live address and how to go back, and `what-i-learnt-epic-8.md` | What I built and learnt in epic 8.
 - **In your app:** every file the app check lists, one a line, by name, nothing grouped, pictures included (`hosted.json`: where the live app runs and its versions, no keys).
 
-```
-# Production
-## The live address
-## How a change goes live   (plain words: on staging first, then your yes for each live change)
-## How to go back           (the version that worked, and how Claude puts it back)
-## Checks on the live app   (the join, the date)
-```
-
-```
-# What I learnt: epic 8, go live
-## What we built
-## How it works        (plain words, no code)
-## What I learnt
-## What broke and how we fixed it
-## Screens             (the page link)
-## Next: Week 22
-```
+The headings of the two vault files are in part 4 of `references/going-live.md`.
 
 `README.md` `## My app` gains "- Live: <address>", and "- Epics done: 1, 2, 3, 4, 5, 6, 7, 8", adding 8 only if the done test passed. No key or secret in any file. On yes: both saves by `code-save.md`, reported only in the words its two checks print.
 

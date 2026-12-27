@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, it } from "vitest";
-import { cliFixture } from "./course-cli-fixture";
+import { cliFixture, needsShellTools, windows } from "./course-cli-fixture";
 
 let fixture: ReturnType<typeof cliFixture>;
 
@@ -11,7 +11,10 @@ afterEach(() => fixture.clean());
 
 const journeys = () => fixture.run("journeys", ["--target", "staging"]);
 
-it("installs missing Chromium and reports passed and skipped tests", () => {
+it("installs missing Chromium and reports passed and skipped tests", ({
+  skip,
+}) => {
+  skip(windows, needsShellTools);
   fixture.state({
     chromiumMissing: true,
     journeyTests: [
@@ -53,7 +56,10 @@ it.each([
   ]);
 });
 
-it("reports a browser install failure before running any journey", () => {
+it("reports a browser install failure before running any journey", ({
+  skip,
+}) => {
+  skip(windows, needsShellTools);
   fixture.state({ chromiumMissing: true, installFails: true });
   const result = journeys();
   expect(result.status).toBe(1);

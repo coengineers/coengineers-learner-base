@@ -25,6 +25,13 @@ export const fake = {
   third: "33333333-3333-4333-8333-333333333333",
 };
 
+export const windows = process.platform === "win32";
+// The reason a test gives when it skips on Windows. It runs everywhere else.
+export const needsShellTools =
+  "Its stand-in tools are #!/bin/sh scripts, which Windows cannot run.";
+// Windows has no owner-only files: Node reports this mode there for any file it can write.
+export const privateFileMode = windows ? 0o666 : 0o600;
+
 const root = fileURLToPath(new URL("../../", import.meta.url));
 
 export function cliFixture() {
@@ -88,6 +95,14 @@ export function cliFixture() {
         tool +
         ' "$@"\n',
       { mode: 0o700 },
+    );
+  }
+  // The scripts start Wrangler through Node when it is here, so this stand-in works on Windows.
+  if (windows) {
+    mkdirSync(file("node_modules/wrangler/bin"), { recursive: true });
+    write(
+      "node_modules/wrangler/bin/wrangler.js",
+      'process.argv.splice(2, 0, "wrangler"); require("../../../tool.cjs");',
     );
   }
   write("fetch.cjs", fetchSource);
@@ -192,6 +207,7 @@ if (name === "npx") {
   assert.deepEqual(args.slice(0, 2), ["--yes", "supabase@2.72.7"]);
   name = "supabase";
   args = args.slice(2);
+  state.supabaseVersion = "2.72.7";
 }
 const [a, b] = args;
 if (name === "pnpm" && a === "--version") {
@@ -204,7 +220,11 @@ if (name === "pnpm" && a === "exec") {
   state.chromiumMissing = false;
   save();
 }
-if (name === "supabase" && a !== "--version") {
+if (name === "supabase" && a === "--version") {
+  console.log(state.supabaseVersion ?? "2.72.7");
+  process.exit(0);
+}
+if (name === "supabase") {
   assert.equal(process.env.SUPABASE_ACCESS_TOKEN, fake.token);
   assert.equal(process.env.SUPABASE_DB_PASSWORD, fake.database);
   assert.ok(!args.includes(fake.token) && !args.includes(fake.database));
@@ -241,18 +261,27 @@ if (name === "wrangler") {
       process.exit(1);
     }
     state.live = fake.second;
+    state.wentBack = false;
     save();
   }
   if (a === "secret") {
+    if (state.wentBack) {
+      console.error("Secret edit failed. The latest version of your Worker isn't currently deployed.");
+      process.exit(1);
+    }
+    // As the real one does: given a name and an environment, it adds the environment to the name.
+    const worker = option("--name") + (args.includes("--env") ? "-" + option("--env") : "");
+    assert.match(worker, /^test-(staging|production)$/);
+    const staging = worker === "test-staging";
     const settings = JSON.parse(fs.readFileSync(0, "utf8"));
     assert.ok(settings.APP_ORIGIN.startsWith("https://"));
     if (settings.SUPABASE_URL) {
-      const expected = option("--env") === "staging" ? fake.stagingRef : fake.productionRef;
+      const expected = staging ? fake.stagingRef : fake.productionRef;
       assert.equal(settings.SUPABASE_URL, "https://" + expected + ".supabase.co");
       assert.equal(settings.SUPABASE_PUBLISHABLE_KEY, fake.publishable);
       assert.equal(settings.SUPABASE_SECRET_KEY, state.expectServiceKey ? fake.supabaseSecret : undefined);
       if (settings.STRIPE_SECRET_KEY) {
-        assert.equal(settings.STRIPE_SECRET_KEY, option("--env") === "staging" ? fake.testKey : fake.liveKey);
+        assert.equal(settings.STRIPE_SECRET_KEY, staging ? fake.testKey : fake.liveKey);
         assert.equal(settings.STRIPE_WEBHOOK_SECRET, fake.webhook);
       }
     }
@@ -263,6 +292,7 @@ if (name === "wrangler") {
   if (a === "rollback") {
     assert.ok(args.includes("--yes"));
     state.live = b;
+    state.wentBack = true;
     save();
   }
 }
@@ -418,6 +448,12 @@ global.fetch = async (input, init = {}) => {
         return reply({}, 201);
       }
       return reply({}, bearer.endsWith(fake.first) ? 200 : 404);
+    }
+    if (state.notReady === url.origin) {
+      // The real step waits three seconds between tries.
+      const wait = globalThis.setTimeout;
+      globalThis.setTimeout = (run, ms, ...rest) => wait(run, ms === 3000 ? 1 : ms, ...rest);
+      return reply({ status: "starting" }, 503);
     }
     if (["/", "/api/health", "/api/ready"].includes(url.pathname)) return reply({ status: "ok" });
   }

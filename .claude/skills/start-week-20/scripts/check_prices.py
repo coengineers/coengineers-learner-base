@@ -3,6 +3,7 @@ import argparse
 import json
 from pathlib import Path
 import re
+import sys
 
 
 def quotes_price(quote, price):
@@ -22,7 +23,7 @@ def check(vault, catalogue, observations, surfaces):
         ambiguous = any(other["price"] != price and quotes_price(quote, other["price"])
                         for other in catalogue.values())
         if not (option and price and any(c.isdigit() for c in price) and option in quote
-                and quotes_price(quote, price) and not ambiguous and quote in path.read_text()):
+                and quotes_price(quote, price) and not ambiguous and quote in path.read_text(encoding="utf-8")):
             raise ValueError(f"{option}: the option and price need an exact vault excerpt.")
         expected[option] = price
     seen = set()
@@ -44,9 +45,11 @@ def main():
     parser.add_argument("observations", type=Path)
     parser.add_argument("--surface", action="append", required=True)
     args = parser.parse_args()
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(encoding="utf-8")
     try:
-        check(args.vault, json.loads(args.catalogue.read_text()),
-              json.loads(args.observations.read_text()), args.surface)
+        check(args.vault, json.loads(args.catalogue.read_text(encoding="utf-8")),
+              json.loads(args.observations.read_text(encoding="utf-8")), args.surface)
     except (ValueError, KeyError, TypeError, OSError) as exc:
         parser.exit(1, f"Price check failed: {exc}\n")
     print("Every observed option price matches its vault excerpt.")

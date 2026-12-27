@@ -7,7 +7,13 @@ import {
   statSync,
 } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { cliFixture, fake } from "./course-cli-fixture";
+import {
+  cliFixture,
+  fake,
+  needsShellTools,
+  privateFileMode,
+  windows,
+} from "./course-cli-fixture";
 
 let fixture: ReturnType<typeof cliFixture>;
 
@@ -77,7 +83,10 @@ describe("hosted app commands", () => {
     },
   );
 
-  it("runs local sign-in and file steps without yes and accepts the old flag", () => {
+  it("runs local sign-in and file steps without yes and accepts the old flag", ({
+    skip,
+  }) => {
+    skip(windows, needsShellTools);
     passes(fixture.hosted("login", "staging"));
     passes(fixture.hosted("login", "production", "--yes"));
     passes(fixture.hosted("key-file", "staging", "--name", "supabase-token"));
@@ -110,7 +119,8 @@ describe("hosted app commands", () => {
     },
   );
 
-  it("checks tools and sign-ins without exposing their output", () => {
+  it("checks tools and sign-ins without exposing their output", ({ skip }) => {
+    skip(windows, needsShellTools);
     const settings = fixture.settings();
     settings.workersDevSubdomain = "test";
     fixture.write("hosted.json", JSON.stringify(settings));
@@ -120,7 +130,10 @@ describe("hosted app commands", () => {
     expect(fixture.calls()).toEqual(accountChecks);
   });
 
-  it("runs the local Wrangler script through Node before looking on PATH", () => {
+  it("runs the local Wrangler script through Node before looking on PATH", ({
+    skip,
+  }) => {
+    skip(windows, needsShellTools);
     fixture.setup("staging");
     mkdirSync(fixture.file("node_modules/wrangler/bin"), { recursive: true });
     fixture.write(
@@ -136,7 +149,10 @@ describe("hosted app commands", () => {
     ]);
   });
 
-  it("uses the pinned Supabase fallback when there is no installed CLI", () => {
+  it("uses the pinned Supabase fallback when there is no installed CLI", ({
+    skip,
+  }) => {
+    skip(windows, needsShellTools);
     fixture.setup("staging");
     rmSync(fixture.file("bin/supabase"));
     passes(fixture.hosted("check", "staging"));
@@ -147,7 +163,25 @@ describe("hosted app commands", () => {
     );
   });
 
-  it("checks live charges with a read-only request and retains the key", () => {
+  it("uses the pinned Supabase when the installed one is a newer major version", ({
+    skip,
+  }) => {
+    skip(windows, needsShellTools);
+    fixture.setup("staging");
+    fixture.state({ supabaseVersion: "3.7.0" });
+    passes(fixture.hosted("database", "staging", "--yes"));
+    expect(fixture.calls()).toContainEqual(
+      expect.stringMatching(/^npx --yes supabase@2\.72\.7 db push /),
+    );
+    expect(fixture.calls()).not.toContainEqual(
+      expect.stringMatching(/^supabase db push /),
+    );
+  });
+
+  it("checks live charges with a read-only request and retains the key", ({
+    skip,
+  }) => {
+    skip(windows, needsShellTools);
     fixture.setup("production");
     saveLiveKey();
     const result = fixture.hosted("check", "production");
@@ -157,14 +191,18 @@ describe("hosted app commands", () => {
     expect(fixture.read(".prod.vars")).toContain(fake.liveKey);
   });
 
-  it("does not require Stripe when the app has no payments file", () => {
+  it("does not require Stripe when the app has no payments file", ({
+    skip,
+  }) => {
+    skip(windows, needsShellTools);
     fixture.setup("production");
     rmSync(fixture.file("payments.json"));
     passes(fixture.hosted("check", "production"));
     expect(fixture.calls()).toEqual(accountChecks);
   });
 
-  it.each([
+  // Skips on Windows: needsShellTools.
+  it.skipIf(windows).each([
     ["no key file", {}, false, missingLiveKey],
     ["charges disabled", { chargesEnabled: false }, true, missingLiveCharges],
     [
@@ -201,7 +239,8 @@ describe("hosted app commands", () => {
     },
   );
 
-  it("blocks live changes when another preflight check fails", () => {
+  it("blocks live changes when another preflight check fails", ({ skip }) => {
+    skip(windows, needsShellTools);
     fixture.setup("production");
     saveLiveKey();
     rmSync(fixture.file(".local/supabase-token"));
@@ -214,7 +253,10 @@ describe("hosted app commands", () => {
     expect(fixture.calls()).not.toContain("pnpm build");
   });
 
-  it("gives the exact Cloudflare instruction when the free address name is missing", () => {
+  it("gives the exact Cloudflare instruction when the free address name is missing", ({
+    skip,
+  }) => {
+    skip(windows, needsShellTools);
     const result = fixture.hosted("check", "staging");
     expect(result.status).toBe(1);
     expect(result.stdout.trim()).toBe(
@@ -222,7 +264,10 @@ describe("hosted app commands", () => {
     );
   });
 
-  it("asks the founder to choose between several Supabase organisations only until one is saved", () => {
+  it("asks the founder to choose between several Supabase organisations only until one is saved", ({
+    skip,
+  }) => {
+    skip(windows, needsShellTools);
     const settings = fixture.settings();
     settings.workersDevSubdomain = "test";
     fixture.write("hosted.json", JSON.stringify(settings));
@@ -262,7 +307,7 @@ describe("hosted app commands", () => {
       "PATCH api.supabase.com/v1/projects/" + fake.stagingRef + "/config/auth",
     ]);
     const privatePath = fixture.file(".local/hosted-staging.json");
-    expect(statSync(privatePath).mode & 0o777).toBe(0o600);
+    expect(statSync(privatePath).mode & 0o777).toBe(privateFileMode);
     const password = JSON.parse(
       readFileSync(privatePath, "utf8"),
     ).databasePassword;
@@ -271,7 +316,10 @@ describe("hosted app commands", () => {
     expect(fixture.hosted("create", "staging", "--yes").status).toBe(1);
   });
 
-  it("takes both private backups before pushing live migrations", () => {
+  it("takes both private backups before pushing live migrations", ({
+    skip,
+  }) => {
+    skip(windows, needsShellTools);
     fixture.setup("production");
     saveLiveKey();
     passes(fixture.hosted("database", "production", "--yes"));
@@ -299,7 +347,8 @@ describe("hosted app commands", () => {
       );
   });
 
-  it("stops a live migration when the backup fails", () => {
+  it("stops a live migration when the backup fails", ({ skip }) => {
+    skip(windows, needsShellTools);
     fixture.setup("production");
     saveLiveKey();
     fixture.state({ failBackup: true });
@@ -308,7 +357,10 @@ describe("hosted app commands", () => {
     expect(fixture.calls().join("\n")).not.toContain("db push");
   });
 
-  it("uses staging without a backup and makes both test members only once", () => {
+  it("uses staging without a backup and makes both test members only once", ({
+    skip,
+  }) => {
+    skip(windows, needsShellTools);
     fixture.setup("staging");
     passes(fixture.hosted("database", "staging", "--yes"));
     expect(fixture.calls().join("\n")).not.toContain("db dump");
@@ -325,7 +377,10 @@ describe("hosted app commands", () => {
     expect(statSync(membersFile).mode & 0o777).toBe(0o600);
   });
 
-  it("builds, records the previous version, deploys secrets, checks and records the new version", () => {
+  it("builds, records the previous version, deploys secrets, checks and records the new version", ({
+    skip,
+  }) => {
+    skip(windows, needsShellTools);
     fixture.setup("staging");
     fixture.setup("production");
     fixture.state({ live: fake.first, expectServiceKey: true });
@@ -357,14 +412,17 @@ describe("hosted app commands", () => {
       "POST api.stripe.com/v1/prices",
       "POST api.stripe.com/v1/webhook_endpoints",
       "wrangler deploy --env production --name test-production --keep-vars",
-      "wrangler secret bulk --env production --name test-production",
+      "wrangler secret bulk --name test-production",
       "GET test-production.example.test/api/health",
       "GET test-production.example.test/api/ready",
       "wrangler deployments status --env production --name test-production --json",
     ]);
   });
 
-  it("gives the Cloudflare subdomain instruction on a first deploy without one", () => {
+  it("gives the Cloudflare subdomain instruction on a first deploy without one", ({
+    skip,
+  }) => {
+    skip(windows, needsShellTools);
     fixture.setup("staging");
     fixture.state({ noSubdomain: true });
     const result = fixture.hosted("deploy", "staging", "--yes");
@@ -374,7 +432,10 @@ describe("hosted app commands", () => {
     );
   });
 
-  it("refuses test and live keys on the wrong copy before making changes", () => {
+  it("refuses test and live keys on the wrong copy before making changes", ({
+    skip,
+  }) => {
+    skip(windows, needsShellTools);
     fixture.setup("staging");
     fixture.setup("production");
     fixture.write(".dev.vars", "STRIPE_SECRET_KEY=" + fake.liveKey);
@@ -465,6 +526,115 @@ describe("hosted app commands", () => {
     },
   );
 
+  it("goes back on a live app with its own address, but never past the address change", () => {
+    const own = "https://custom.example.test";
+    fixture.setup("production", {
+      domain: "custom.example.test",
+      address: own,
+      versions: [
+        {
+          id: fake.first,
+          date: "2026-12-01",
+          note: "App update",
+          address: "https://test-production.example.test",
+        },
+        {
+          id: fake.second,
+          date: "2026-12-02",
+          note: "Custom domain",
+          address: own,
+        },
+        {
+          id: fake.third,
+          date: "2026-12-03",
+          note: "App update",
+          address: own,
+        },
+      ],
+    });
+    fixture.state({ live: fake.third });
+    passes(fixture.hosted("back", "production", "--yes"));
+    const back = fixture.settings();
+    expect(back.production.versions.at(-1).id).toBe(fake.second);
+
+    const further = fixture.hosted("back", "production", "--yes");
+    expect(further.status).toBe(1);
+    expect(output(further)).toContain(
+      "The earlier version is from before your app moved to " +
+        own +
+        ", so it cannot be put back. Nothing was changed.",
+    );
+    const moved = fixture.hosted(
+      "domain",
+      "production",
+      "--domain",
+      "other.example.test",
+      "--yes",
+    );
+    expect(moved.status).toBe(1);
+    expect(output(moved)).toContain(
+      "Run the deploy step before you change the address. Nothing was changed.",
+    );
+    expect(fixture.settings()).toEqual(back);
+    const calls = fixture.calls();
+    expect(calls.filter((c: string) => c.includes(" rollback "))).toHaveLength(
+      1,
+    );
+    expect(calls.some((c: string) => c.includes(" triggers "))).toBe(false);
+    expect(calls.some((c: string) => c.includes(" secret "))).toBe(false);
+  });
+
+  it("finishes a half-done address move before it goes back a version", () => {
+    const own = "https://custom.example.test";
+    const domain = () =>
+      fixture.hosted(
+        "domain",
+        "production",
+        "--domain",
+        "custom.example.test",
+        "--yes",
+      );
+    fixture.setup("production", {
+      versions: [{ id: fake.second, date: "2026-12-01", note: "App update" }],
+    });
+    fixture.state({ live: fake.first, authAddress: own, notReady: own });
+    const slow = domain();
+    expect(slow.status).toBe(1);
+    expect(output(slow)).toContain("did not pass its health");
+    const half = fixture.settings();
+
+    const back = fixture.hosted("back", "production", "--yes");
+    expect(back.status).toBe(1);
+    expect(output(back)).toContain(
+      "Your app is part-way through its move to " +
+        own +
+        ". Run the domain step again to finish it",
+    );
+    expect(fixture.settings()).toEqual(half);
+    expect(fixture.calls().some((c: string) => c.includes(" rollback "))).toBe(
+      false,
+    );
+
+    fixture.state({ live: fake.first, authAddress: own });
+    passes(domain());
+    expect(fixture.settings().production).toMatchObject({ address: own });
+    expect(fixture.settings().production).not.toHaveProperty("movingTo");
+  });
+
+  it("lets the address change run after a deploy that did not pass its checks", ({
+    skip,
+  }) => {
+    skip(windows, needsShellTools);
+    const old = "https://test-production.example.test";
+    fixture.setup("production", { address: old, wentBack: true });
+    fixture.state({ live: fake.first, notReady: old });
+    fixture.write(".prod.vars", "STRIPE_SECRET_KEY=" + fake.liveKey);
+    const deploy = fixture.hosted("deploy", "production", "--yes");
+    expect(deploy.status).toBe(1);
+    expect(output(deploy)).toContain("did not pass its health");
+    expect(fixture.settings().production).not.toHaveProperty("wentBack");
+  });
+
   it("attaches a live custom domain and points email and Stripe back to it", () => {
     fixture.setup("production", { stripeWebhookEndpointId: "we_FAKE" });
     fixture.state({
@@ -497,7 +667,8 @@ describe("hosted app commands", () => {
 });
 
 describe("hosted sign-up emails", () => {
-  it("opens a private Resend key file", () => {
+  it("opens a private Resend key file", ({ skip }) => {
+    skip(windows, needsShellTools);
     const result = fixture.hosted("key-file", "staging", "--name", "resend");
     passes(result);
     expect(result.stdout.trim()).toBe(

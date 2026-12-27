@@ -29,7 +29,7 @@ Keep a working folder for the week, `week-N/` (on Claude's computer in a chat, o
 - `save/`: every file you will save, at its path in the vault, `README.md` included.
 - `back/`: each saved file as the default branch returns it after the merge, decoded and written exactly as returned, into a folder you start empty.
 
-On Windows, run each Python script in these files with `python -X utf8` in place of `python3`, and compare folders with `git diff --no-index --quiet` in place of `diff -r`.
+On Windows, run each Python script in these files with `python -X utf8` in place of `python3`, and compare folders with `git diff --no-index --stat` in place of `diff -r`: it prints nothing when they are the same.
 
 The checks, with `<skill>` this skill's folder and N the week:
 

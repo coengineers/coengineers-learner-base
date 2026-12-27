@@ -11,6 +11,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { needsShellTools, windows } from "./course-cli-fixture";
 
 const script = path.resolve("scripts/provision.mjs");
 const roots: string[] = [];
@@ -53,7 +54,7 @@ function fixture() {
   const stub = path.join(bin, "pnpm");
   writeFileSync(
     stub,
-    '#!/bin/sh\nprintf "%s\\n" "$*" >> "$PROVISION_TEST_CALLS"\n',
+    '#!/bin/sh\nprintf "%s\\n" "$*" >> "$PROVISION_TEST_CALLS"\n[ "$1" != --version ] || echo 10.33.2\n',
   );
   chmodSync(stub, 0o755);
   const run = (...args: string[]) =>
@@ -69,7 +70,8 @@ function fixture() {
   return { source, target, git, commit, calls, run };
 }
 
-test("with no version it copies the commit that is checked out", () => {
+test("with no version it copies the commit that is checked out", ({ skip }) => {
+  skip(windows, needsShellTools);
   const f = fixture();
   const result = f.run(f.target);
   expect(result.status, result.stderr).toBe(0);
@@ -108,7 +110,10 @@ test("a branch name cannot substitute for the named release tag", () => {
   expect(result.stderr).toContain("unavailable");
   expect(existsSync(f.target)).toBe(false);
 });
-test("explicit candidate archives the exact tag and preserves candidate provenance", () => {
+test("explicit candidate archives the exact tag and preserves candidate provenance", ({
+  skip,
+}) => {
+  skip(windows, needsShellTools);
   const f = fixture();
   f.git("tag", "v0.1.0-rc.3");
   writeFileSync(
@@ -128,7 +133,7 @@ test("explicit candidate archives the exact tag and preserves candidate provenan
     sourceTag: "v0.1.0-rc.3",
   });
   expect(readFileSync(f.calls, "utf8")).toBe(
-    "install --frozen-lockfile\nrun doctor\n",
+    "--version\ninstall --frozen-lockfile\nrun doctor\n",
   );
   expect(
     execFileSync("git", ["remote"], { cwd: f.target, encoding: "utf8" }),
@@ -136,6 +141,6 @@ test("explicit candidate archives the exact tag and preserves candidate provenan
   const repeated = f.run(f.target, "v0.1.0-rc.3");
   expect(repeated.stderr).toContain("Destination already exists");
   expect(readFileSync(f.calls, "utf8")).toBe(
-    "install --frozen-lockfile\nrun doctor\n",
+    "--version\ninstall --frozen-lockfile\nrun doctor\n",
   );
 });

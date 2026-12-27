@@ -15,7 +15,12 @@ import { basename, join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 import { startInBackground } from "./background.mjs";
-import { commandOutput, pnpmCommand, supabaseCommand } from "./local-tools.mjs";
+import {
+  commandOutput,
+  pnpmCommand,
+  portProblem,
+  supabaseCommand,
+} from "./local-tools.mjs";
 
 const windows = process.platform === "win32";
 const webPort = 4310;
@@ -38,14 +43,6 @@ let stopping = false;
 let stopDatabaseRequested = false;
 let finish;
 const finished = new Promise((resolve) => (finish = resolve));
-
-function portClash(port) {
-  return Error(
-    "Port " +
-      port +
-      " is in use by another program. Close it, or run node scripts/start-local.mjs --stop in the other app's folder.",
-  );
-}
 
 function run([file, ...args], more, server = false) {
   const child = spawn(file, [...args, ...more], {
@@ -98,11 +95,17 @@ async function stopChildren() {
 
 function listen(server, options) {
   return new Promise((resolve, reject) => {
-    server.once("error", reject);
-    server.listen(options, () => {
-      server.removeListener("error", reject);
+    const failed = (error) => {
+      server.removeListener("listening", ready);
+      reject(error);
+    };
+    const ready = () => {
+      server.removeListener("error", failed);
       resolve();
-    });
+    };
+    server.once("error", failed);
+    server.once("listening", ready);
+    server.listen(options);
   });
 }
 
@@ -122,19 +125,25 @@ function askStarter(request) {
 }
 
 async function claimStarter() {
-  try {
-    await listen(control, endpoint);
-  } catch (error) {
-    if (error.code !== "EADDRINUSE") throw error;
+  // A starter that has just stopped can hold its name for a moment longer.
+  const deadline = Date.now() + 10_000;
+  for (;;) {
+    try {
+      await listen(control, endpoint);
+      break;
+    } catch (error) {
+      if (error.code !== "EADDRINUSE") throw error;
+    }
     try {
       await askStarter("status");
       return false;
-    } catch (connectionError) {
-      if (windows || connectionError.code !== "ECONNREFUSED")
-        throw connectionError;
-      await unlink(endpoint);
-      await listen(control, endpoint);
+    } catch (error) {
+      if (Date.now() > deadline) throw error;
+      // Nothing answers here any more, so the name was left behind.
+      if (!windows && error.code === "ECONNREFUSED")
+        await unlink(endpoint).catch(() => {});
     }
+    await delay(200);
   }
   if (!windows) await chmod(endpoint, 0o600);
   return true;
@@ -156,7 +165,7 @@ async function checkPorts(ports, ownedPorts = new Set()) {
             ["EAFNOSUPPORT", "EADDRNOTAVAIL"].includes(error.code)
           )
             continue;
-          throw portClash(port);
+          throw Error(portProblem(port, error.code));
         }
       }
     }),

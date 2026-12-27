@@ -1,6 +1,6 @@
 ---
 name: start-week-18
-description: "Runs Week 18, Epic 5: test every feature, in Claude Code. Use for start week 18. Tests every PRD feature end to end as two members and makes the test results page."
+description: "Use this for start week 18. Epic 5: test every feature, in Claude Code. Tests every PRD feature as two members and makes the test results page."
 license: Proprietary. CoEngineers apprenticeship use only.
 metadata:
   version: "3.0.3"
@@ -27,7 +27,7 @@ This week runs in Claude Code, in the founder's app folder. If you cannot run co
 
 "This week runs in Claude Code. Open the Claude desktop app, choose Code, open your app folder and type `start week 18`."
 
-Otherwise, before your first reply, read: `references/session-rules.md` (how you sound and what is never said; its vault search and five turns are replaced by this file), `references/code-save.md` (both saves) and, if Build Now tools are here, `references/build-now.md`.
+Otherwise, before your first reply, read: `references/session-rules.md` (how you sound and what is never said; its vault search and five turns are replaced by this file), `references/code-save.md` (starting the app, both saves) and, if Build Now tools are here, `references/build-now.md`. No `scripts/background.mjs` in the app: before anything else, follow "Start the app" in `code-save.md`.
 
 - **Outcome:** every feature tested on the founder's computer, and two members kept apart.
 - **Artifact:** a page of the test results, with screenshots.
@@ -41,7 +41,7 @@ The founder does not type commands or read code. You run every command and never
 1. **The vault.** Its address is in the app's `docs/vault.txt`. Not there: give the opening from what the app holds, with "Please paste your vault's address from GitHub, so I can read your plan." as its last line, then read it; the address goes in `docs/vault.txt` in this week's app save. Read from main with the GitHub connector if its tools are here, otherwise with `gh` as `code-save.md` says: `prd.md` (What version 1 does, Epics 1 to 5), `what-i-learnt-epic-4.md`, `design.md`, `README.md` (My app).
 2. **The app.** `docs/epics/epic-2/` to `docs/epics/epic-4/` (each done test), `tests/e2e/journeys/`, `tests/e2e/members.ts`, `docs/EXTENDING.md`.
 3. **Docker.** `docker info`, on its own. Not running: "Open Docker Desktop, then tell me." goes after the opening, as its last line.
-4. **Start the app** so it keeps running after your reply: `node scripts/start-local.mjs --background`. Wait until `.local/start.log` says "Your app is running"; an error line in the log, or nothing after five minutes: follow "When something fails".
+4. **Start the app** so it keeps running after your reply: `node scripts/start-local.mjs --background` (no `scripts/background.mjs`: "Start the app" in `code-save.md`). Wait until `.local/start.log` says "Your app is running"; an error line in the log, or nothing after five minutes: follow "When something fails".
 5. **Build Now**, only if its tools are here: find the Week 18 task by `build-now.md`.
 
 ## 1. Session
