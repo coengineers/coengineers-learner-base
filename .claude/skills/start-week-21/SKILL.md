@@ -1,6 +1,6 @@
 ---
 name: start-week-21
-description: "Runs Week 21, Epic 8: go live, in Claude Code. Use for start week 21. Puts the app live at the founder's own address with live payments and a way back."
+description: "Use this for start week 21. Epic 8: go live, in Claude Code. Puts the app live at the founder's own address with live payments and a way back."
 license: Proprietary. CoEngineers apprenticeship use only.
 metadata:
   version: "3.0.3"

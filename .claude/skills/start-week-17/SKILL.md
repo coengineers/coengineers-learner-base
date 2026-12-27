@@ -1,6 +1,6 @@
 ---
 name: start-week-17
-description: "Runs Week 17, Epic 4: payments and access, in Claude Code. Use for start week 17. Builds and checks payments and access in Stripe test mode and makes the screenshots page."
+description: "Use this for start week 17. Epic 4: payments and access, in Claude Code. Builds and checks them in Stripe test mode and makes the screenshots page."
 license: Proprietary. CoEngineers apprenticeship use only.
 metadata:
   version: "3.0.3"

@@ -25,6 +25,10 @@ SKILLS = TASKS + [f"start-week-{week}" for week in range(13, 22)] + ["start-my-a
 BUILD_WEEKS = ["start-week-1[4-9]/SKILL.md", "start-week-2[01]/SKILL.md"]
 
 TEMPLATE_EDITS = [
+    {"why": "In the app folder these are the only copy, so there is no older one to pass over",
+     "files": BUILD_WEEKS + ["start-my-app/SKILL.md"],
+     "old": ", not the app folder's older copy. ",
+     "new": ". "},
     {"why": "Help that is true for every course",
      "files": BUILD_WEEKS + ["start-my-app/SKILL.md"],
      "old": '. Ask at Saturday office hours in Everyday with this message."',

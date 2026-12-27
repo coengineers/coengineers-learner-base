@@ -1,6 +1,6 @@
 ---
 name: start-week-15
-description: "Runs Week 15, Epic 2: first journey, in Claude Code. Use for start week 15. Builds the first journey from the PRD, runs it on localhost and makes the screenshots page."
+description: "Use this for start week 15. Epic 2: first journey, in Claude Code. Builds the first journey from the PRD, runs it and makes the screenshots page."
 license: Proprietary. CoEngineers apprenticeship use only.
 metadata:
   version: "3.0.3"

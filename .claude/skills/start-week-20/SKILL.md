@@ -1,6 +1,6 @@
 ---
 name: start-week-20
-description: "Runs Week 20, Epic 7: harden the app, in Claude Code. Use for start week 20. Checks members are kept apart and pages are quick, fixes the worst, re-checks on staging."
+description: "Use this for start week 20. Epic 7: harden the app, in Claude Code. Checks members are kept apart and pages are quick, fixes the worst, re-checks on staging."
 license: Proprietary. CoEngineers apprenticeship use only.
 metadata:
   version: "3.0.3"

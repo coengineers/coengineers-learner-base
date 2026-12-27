@@ -1,6 +1,6 @@
 ---
 name: start-week-16
-description: "Runs Week 16, Epic 3: next journey, in Claude Code. Use for start week 16. Builds the next journey, checks the first still works and makes the screenshots page."
+description: "Use this for start week 16. Epic 3: next journey, in Claude Code. Builds the next journey, checks the first still works and makes the screenshots page."
 license: Proprietary. CoEngineers apprenticeship use only.
 metadata:
   version: "3.0.3"

@@ -1,6 +1,6 @@
 ---
 name: start-week-18
-description: "Runs Week 18, Epic 5: test every feature, in Claude Code. Use for start week 18. Tests every PRD feature end to end as two members and makes the test results page."
+description: "Use this for start week 18. Epic 5: test every feature, in Claude Code. Tests every PRD feature as two members and makes the test results page."
 license: Proprietary. CoEngineers apprenticeship use only.
 metadata:
   version: "3.0.3"

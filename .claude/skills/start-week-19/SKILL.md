@@ -1,6 +1,6 @@
 ---
 name: start-week-19
-description: "Runs Week 19, Epic 6: move to staging, in Claude Code. Use for start week 19. Puts a private copy of the app online, re-runs every journey there and makes the page."
+description: "Use this for start week 19. Epic 6: move to staging, in Claude Code. Puts a private copy online, re-runs every journey there and makes the page."
 license: Proprietary. CoEngineers apprenticeship use only.
 metadata:
   version: "3.0.3"

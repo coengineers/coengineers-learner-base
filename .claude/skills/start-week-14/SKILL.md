@@ -1,6 +1,6 @@
 ---
 name: start-week-14
-description: "Runs Week 14, Epic 1: start from the base app, in Claude Code. Use for start week 14. Installs what the app needs, puts in the founder's brand, runs it and makes the screenshots page."
+description: "Use this for start week 14. Epic 1: start from the base app, in Claude Code. Installs what the app needs, adds the founder's brand and makes the screenshots page."
 license: Proprietary. CoEngineers apprenticeship use only.
 metadata:
   version: "3.0.3"
