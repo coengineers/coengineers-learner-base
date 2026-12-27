@@ -6,6 +6,7 @@ import {
   rmSync,
   writeFileSync,
 } from "node:fs";
+import { rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { expect, it, onTestFinished, vi } from "vitest";
@@ -91,7 +92,7 @@ it("writes to the log after the parent exits", async () => {
   const cwd = mkdtempSync(join(tmpdir(), "background-"));
   // Windows keeps the folder until the program in it has closed.
   onTestFinished(() =>
-    rmSync(cwd, {
+    rm(cwd, {
       recursive: true,
       force: true,
       maxRetries: 20,

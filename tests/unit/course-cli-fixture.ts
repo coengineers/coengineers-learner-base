@@ -207,6 +207,7 @@ if (name === "npx") {
   assert.deepEqual(args.slice(0, 2), ["--yes", "supabase@2.72.7"]);
   name = "supabase";
   args = args.slice(2);
+  state.supabaseVersion = "2.72.7";
 }
 const [a, b] = args;
 if (name === "pnpm" && a === "--version") {
@@ -219,7 +220,11 @@ if (name === "pnpm" && a === "exec") {
   state.chromiumMissing = false;
   save();
 }
-if (name === "supabase" && a !== "--version") {
+if (name === "supabase" && a === "--version") {
+  console.log(state.supabaseVersion ?? "2.72.7");
+  process.exit(0);
+}
+if (name === "supabase") {
   assert.equal(process.env.SUPABASE_ACCESS_TOKEN, fake.token);
   assert.equal(process.env.SUPABASE_DB_PASSWORD, fake.database);
   assert.ok(!args.includes(fake.token) && !args.includes(fake.database));

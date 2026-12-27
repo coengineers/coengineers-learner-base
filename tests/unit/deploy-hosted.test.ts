@@ -163,6 +163,21 @@ describe("hosted app commands", () => {
     );
   });
 
+  it("uses the pinned Supabase when the installed one is a newer major version", ({
+    skip,
+  }) => {
+    skip(windows, needsShellTools);
+    fixture.setup("staging");
+    fixture.state({ supabaseVersion: "3.7.0" });
+    passes(fixture.hosted("database", "staging", "--yes"));
+    expect(fixture.calls()).toContainEqual(
+      expect.stringMatching(/^npx --yes supabase@2\.72\.7 db push /),
+    );
+    expect(fixture.calls()).not.toContainEqual(
+      expect.stringMatching(/^supabase db push /),
+    );
+  });
+
   it("checks live charges with a read-only request and retains the key", ({
     skip,
   }) => {

@@ -44,11 +44,15 @@ export function pnpmCommand(announce = console.log) {
 }
 
 export function supabaseCommand(announce = console.log) {
+  const version = "2.72.7";
   const installed = [windows ? "supabase.exe" : "supabase"];
-  if (commandOutput(installed, "--version")) return installed;
+  // Version 3 stops at settings this version needs, so another major version will not do.
+  const major = version.split(".")[0] + ".";
+  if (commandOutput(installed, "--version")?.startsWith(major))
+    return installed;
 
   announce("Getting the Supabase CLI for this app. This may take a minute.");
-  const bootstrap = npx("supabase@2.72.7");
+  const bootstrap = npx("supabase@" + version);
   if (commandOutput(bootstrap, "--version")) return bootstrap;
   throw Error(
     "This app needs the Supabase CLI. Follow the install steps at https://supabase.com/docs/guides/local-development/cli/getting-started, then try again.",

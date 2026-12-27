@@ -1,6 +1,7 @@
 import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
-import { cpSync, mkdirSync, mkdtempSync, realpathSync, rmSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, realpathSync } from "node:fs";
+import { rm } from "node:fs/promises";
 import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -9,9 +10,10 @@ import { afterEach, expect, it } from "vitest";
 
 const scripts = fileURLToPath(new URL("../../scripts", import.meta.url));
 const folders: string[] = [];
-afterEach(() => {
+afterEach(async () => {
+  // Windows keeps the folder until the program in it has closed.
   for (const folder of folders.splice(0))
-    rmSync(folder, { recursive: true, force: true, maxRetries: 20 });
+    await rm(folder, { recursive: true, force: true, maxRetries: 20 });
 });
 
 it("waits for a starter that is still closing down", async () => {
