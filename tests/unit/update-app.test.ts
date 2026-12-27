@@ -95,6 +95,25 @@ const nextVersion = {
   "base-version.json": '{ "base": "coengineers-learner-base", "version": "2" }',
 };
 
+it("works in a folder that has no name set for Git", () => {
+  release(nextVersion);
+  const config = at("gitconfig");
+  writeFileSync(
+    config,
+    readFileSync(config, "utf8").replace(
+      /name = .*\nemail = .*/,
+      "useConfigOnly = true",
+    ),
+  );
+  expect(update()).toMatchObject({
+    status: 0,
+    said: expect.stringContaining("from base 1 to 2 is ready on the branch"),
+  });
+  expect(git("app", "log", "-1", "--format=%an <%ae>")).toBe(
+    "update <update@example.invalid>",
+  );
+});
+
 it("brings in code and skills on a branch and keeps the founder's work", () => {
   const work = {
     "README.md": lines("# Second Saddle"),

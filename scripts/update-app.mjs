@@ -177,13 +177,14 @@ function founderWork(start) {
   );
 }
 
+const identity = {
+  GIT_AUTHOR_NAME: "update",
+  GIT_AUTHOR_EMAIL: "update@example.invalid",
+  GIT_COMMITTER_NAME: "update",
+  GIT_COMMITTER_EMAIL: "update@example.invalid",
+};
+
 function merge(start, mine) {
-  const identity = {
-    GIT_AUTHOR_NAME: "update",
-    GIT_AUTHOR_EMAIL: "update@example.invalid",
-    GIT_COMMITTER_NAME: "update",
-    GIT_COMMITTER_EMAIL: "update@example.invalid",
-  };
   const commit = (tree, ...parent) =>
     run(["commit-tree", tree, ...parent, "-m", "update"], {
       env: identity,
@@ -294,14 +295,19 @@ function update() {
     set(["100644 " + version + "\t" + versionFile]);
   });
 
-  const commit = git(
-    "commit-tree",
-    result,
-    "-p",
-    "HEAD",
-    "-m",
-    "Bring the base app up to " + next.version,
-  );
+  // Week 14 sets the founder's name in Git. A folder that never got that far has none, and Git refuses to save.
+  const named = attempt("var", "GIT_AUTHOR_IDENT") !== null;
+  const commit = run(
+    [
+      "commit-tree",
+      result,
+      "-p",
+      "HEAD",
+      "-m",
+      "Bring the base app up to " + next.version,
+    ],
+    { env: named ? {} : identity },
+  ).trim();
   const branch =
     "base-update-" + new Date().toISOString().slice(0, 19).replace(/\D/g, "");
   const changed = [...changesBetween("HEAD", commit).keys()];
