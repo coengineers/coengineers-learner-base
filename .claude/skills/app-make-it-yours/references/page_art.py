@@ -91,6 +91,8 @@ def main():
     parser.add_argument("--photo-alt", default="", help="Description of the supplied photo")
     parser.add_argument("--screenshots-page", type=Path, help="Update the screenshots page in place")
     args = parser.parse_args()
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(encoding="utf-8")
     art = None
     if args.photo:
         try:
@@ -102,7 +104,8 @@ def main():
             art = drawing(json.loads(args.scene.read_text(encoding="utf-8")))
         if args.screenshots_page:
             page = args.screenshots_page.read_text(encoding="utf-8")
-            args.screenshots_page.write_text(screenshots_page(page, art), encoding="utf-8")
+            # Bytes, so Windows keeps the line endings Git stores.
+            args.screenshots_page.write_bytes(screenshots_page(page, art).encode("utf-8"))
         else:
             print(art)
     except (OSError, ValueError, TypeError, KeyError, AttributeError) as error:

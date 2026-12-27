@@ -360,7 +360,7 @@ def cmd_before_push(args):
     record = manifest_of(save)
     if not record.is_file():
         raise Stop("show the save and get a yes before pushing")
-    shown = json.loads(record.read_text())
+    shown = json.loads(record.read_text(encoding="utf-8"))
     if shown.get("week") != week or "base" not in shown:
         raise Stop("show a fresh preview against main and ask again")
     if current.resolve() in (Path(shown["main"]).resolve(), save.resolve()):
@@ -396,6 +396,10 @@ def cmd_preview(args):
     shown = []
     for path, name in zip(files, rel):
         before_path = main / name if main else None
+        # Git stores line feeds, so Windows line endings here could never match the read-back.
+        if data["code"] and not name.lower().endswith(PICTURES) and b"\r\n" in path.read_bytes() \
+                and not (before_path.is_file() and b"\r\n" in before_path.read_bytes()):
+            report.add(name, "has Windows line endings, which GitHub's copy will not have: write it again with line feeds only")
         if name == "README.md":
             before = text_of(before_path).splitlines() if before_path and before_path.is_file() else None
             check_readme(report, week, data, save, before, text_of(path).splitlines(), names, unsure)
@@ -432,7 +436,7 @@ def cmd_preview(args):
         report.finish([])
     manifest_of(save).write_text(json.dumps({
         "week": week, "files": digest(save), "main": str(main.resolve()), "base": base_hashes(main, rel),
-    }, indent=1))
+    }, indent=1), encoding="utf-8")
     saved_marker(save).unlink(missing_ok=True)
     out = ["PREVIEW OK. Say the week's save line, then paste everything between the two marker lines, exactly as it is, and ask for their yes.",
            "----- show from here -----"]
@@ -542,7 +546,7 @@ def cmd_saved(args):
         report.add("save", "these files were never shown: run the preview check, show its output and wait for a yes")
         report.finish([])
     try:
-        shown = json.loads(record.read_text())
+        shown = json.loads(record.read_text(encoding="utf-8"))
         files = shown["files"]
     except (ValueError, KeyError, TypeError):
         raise Stop("the record of what was shown is damaged: run the preview check again and show it again")
@@ -584,7 +588,7 @@ def cmd_saved(args):
         print("NOT SAVED AS SHOWN. Say only this to the founder, in one line: which file on GitHub is not what you showed them, and that the week stays open. Never say saved or merged.")
         print("\n".join(report.problems))
         sys.exit(1)
-    saved_marker(save).write_text(json.dumps({"week": week, "files": files}))
+    saved_marker(save).write_text(json.dumps({"week": week, "files": files}), encoding="utf-8")
     if data.get("code"):
         print('VAULT SAVED OK: every vault file on the default branch matches what the founder saw. For the app, run "lab_check.py app --after" and use its words.')
     else:
@@ -690,7 +694,7 @@ def cmd_app(args):
                 if base != hashes[path]:
                     raise Stop(f"{path} must be included among the app files to save")
         record.parent.mkdir(parents=True, exist_ok=True)
-        record.write_text(json.dumps(hashes, indent=1))
+        record.write_text(json.dumps(hashes, indent=1), encoding="utf-8")
         lines = ["APP FILES. Show this whole list under \"In your app\", one file a line, nothing grouped or left out. Add only these files:"]
         lines += [f"- `{p}`" + (" (taken out)" if not (app / p).exists() else "") for p in kept] or ["- (no changes)"]
         if page and page[0] not in kept:
@@ -703,7 +707,7 @@ def cmd_app(args):
         report.finish(lines)
     if not record.is_file():
         raise Stop("there is no record of the app files shown: run the app check before the save")
-    shown = json.loads(record.read_text())
+    shown = json.loads(record.read_text(encoding="utf-8"))
     if not fetched:
         print("APP NOT CONFIRMED. Say: \"I couldn't check your app's main copy, so its code isn't confirmed as saved yet.\" Never say it is saved.")
         sys.exit(1)
@@ -786,6 +790,8 @@ def main():
     state.add_argument("--done", action="store_true")
     state.add_argument("--open", action="store_true")
     args = parser.parse_args()
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(encoding="utf-8")
     try:
         {"page": cmd_page, "preview": cmd_preview, "before-push": cmd_before_push,
          "saved": cmd_saved, "app": cmd_app, "close": cmd_close}[args.command](args)

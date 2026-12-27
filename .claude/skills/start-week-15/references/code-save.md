@@ -4,6 +4,41 @@ A build week saves twice on one yes: the vault and the app's code. They are sepa
 
 GitHub on this computer: `gh auth status`. Not signed in: run `gh auth login --web --clipboard` and say "Your computer isn't signed in to GitHub yet. I've opened the sign-in page. If GitHub asks for a code, paste it: it's on your clipboard. Then tell me."
 
+## Start the app
+
+Before your first reply, look for `scripts/background.mjs` in the app folder. It is there: use the week's start lines as they are written. It is missing: this is an older copy of the base app, and `--background` stops with an error in it. Then:
+
+- **On a Mac,** use these lines wherever the week has `--background`, and wait for the same words in the same log. Say nothing about it to the founder.
+  - The app: `mkdir -p .local && nohup node scripts/start-local.mjs > .local/start.log 2>&1 &`
+  - The Stripe listener: `nohup node scripts/stripe-local.mjs listen > .local/stripe.log 2>&1 &`
+- **On Windows, in Week 14, with nothing built yet,** reply only with the fresh copy words below, and stop.
+- **On Windows, any other time,** there is no fix to try. Reply only with the week's help line under "When something fails", with "This copy of your app was made before it could run on a Windows PC" as what is wrong, and stop.
+
+Nothing is built yet only when all three of these are true in the app folder. Read them; never go by memory or by what anyone says. One you cannot read means something is built.
+
+1. `docs/epics/` holds only `example`.
+2. `git status --porcelain -- . ":(exclude).claude"` prints nothing.
+3. `git log --all --oneline -- . ":(exclude).claude"` prints one line, which is the copy itself.
+
+The fresh copy words, where <new name> is the old copy's name with `-2` before `-app`:
+
+"Your copy of the base app was made before it could run on a Windows PC. Nothing is built in it yet, so the fix is a fresh copy. It takes about five minutes.
+
+1. Sign in to GitHub and open https://github.com/coengineers/coengineers-learner-base
+2. Press **Use this template**, then **Create a new repository**.
+3. Name it `<new name>`. Choose **Private**. Look twice: GitHub sometimes sets it to Public.
+4. Press **Create repository**. Copy the address from your browser bar.
+5. In the Claude desktop app, choose **Code**, then **This computer**, and pick a new, empty folder. Make it in your home folder, not on the Desktop or in Documents, which can sync to OneDrive.
+6. Copy this line, swap ADDRESS for your new copy's address, and send it:
+
+   ```
+   My app is a private copy on GitHub at ADDRESS. Sign me in to GitHub, clone it into this folder, then follow .claude/skills/start-week-14/SKILL.md.
+   ```
+
+Leave the old copy and its folder as they are."
+
+Never delete, empty or overwrite the founder's old folder or their old copy on GitHub.
+
 ## Invite the founder to try
 
 Once this build is ready, give its actual test address and one action from its done test. End the turn there and wait for the founder’s reply before either save preview. An earlier “I can’t try it” predates this invitation. If they decline now, record “Not tried by you” and leave the week open. You may then offer to save the unfinished work. A check you ran counts only as your own.
