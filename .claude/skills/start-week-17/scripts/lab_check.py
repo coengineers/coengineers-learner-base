@@ -688,7 +688,7 @@ def cmd_app(args):
             path, checked = page
             if (app / path).read_bytes() != checked:
                 raise Stop(f"{path} changed during the check. Show the revised page and save preview")
-            hashes[path] = git(app, "hash-object", "--no-filters", "--stdin",
+            hashes[path] = git(app, "hash-object", "--path", path, "--stdin",
                                check=True, input_bytes=checked).stdout.decode().strip()
             if path not in kept:
                 base = git(app, "rev-parse", "-q", "--verify", f"origin/main:{path}").stdout.decode().strip()
