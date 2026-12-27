@@ -8,6 +8,7 @@ import {
 } from "node:fs";
 import { createHash } from "node:crypto";
 import path from "node:path";
+import { pnpmCommand } from "./local-tools.mjs";
 // A second working copy on this computer, for a developer. Founders take their copy on GitHub
 // with "Use this template" (see README.md) and never run this.
 const destination = process.argv[2];
@@ -89,11 +90,15 @@ writeFileSync(
     2,
   ) + "\n",
 );
-execFileSync("pnpm", ["install", "--frozen-lockfile"], {
+const [pnpm, ...prefix] = pnpmCommand();
+execFileSync(pnpm, [...prefix, "install", "--frozen-lockfile"], {
   cwd: target,
   stdio: "inherit",
 });
-execFileSync("pnpm", ["run", "doctor"], { cwd: target, stdio: "inherit" });
+execFileSync(pnpm, [...prefix, "run", "doctor"], {
+  cwd: target,
+  stdio: "inherit",
+});
 console.log(
   "Local preview port: " +
     (firstPort + 5) +

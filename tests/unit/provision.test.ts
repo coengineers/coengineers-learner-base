@@ -54,7 +54,7 @@ function fixture() {
   const stub = path.join(bin, "pnpm");
   writeFileSync(
     stub,
-    '#!/bin/sh\nprintf "%s\\n" "$*" >> "$PROVISION_TEST_CALLS"\n',
+    '#!/bin/sh\nprintf "%s\\n" "$*" >> "$PROVISION_TEST_CALLS"\n[ "$1" != --version ] || echo 10.33.2\n',
   );
   chmodSync(stub, 0o755);
   const run = (...args: string[]) =>
@@ -133,7 +133,7 @@ test("explicit candidate archives the exact tag and preserves candidate provenan
     sourceTag: "v0.1.0-rc.3",
   });
   expect(readFileSync(f.calls, "utf8")).toBe(
-    "install --frozen-lockfile\nrun doctor\n",
+    "--version\ninstall --frozen-lockfile\nrun doctor\n",
   );
   expect(
     execFileSync("git", ["remote"], { cwd: f.target, encoding: "utf8" }),
@@ -141,6 +141,6 @@ test("explicit candidate archives the exact tag and preserves candidate provenan
   const repeated = f.run(f.target, "v0.1.0-rc.3");
   expect(repeated.stderr).toContain("Destination already exists");
   expect(readFileSync(f.calls, "utf8")).toBe(
-    "install --frozen-lockfile\nrun doctor\n",
+    "--version\ninstall --frozen-lockfile\nrun doctor\n",
   );
 });
