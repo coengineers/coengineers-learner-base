@@ -1,7 +1,7 @@
 {
   "plugin": "coengineers",
   "version": "1.0.1",
-  "sourceCommit": "bb057a2b53b53711a71af438ba58136c6c642140",
+  "sourceCommit": "901b7ede6076cbebbeb6ae729e79793c241598c3",
   "skills": [
     "product-prd-builder",
     "app-make-it-yours",
@@ -101,7 +101,7 @@
     "start-week-13/references/week-13-session.md": "d547e8fd0d412181e882cfbc1b5551f72e2a6b9921db6ccc8eecd5db70d2266b",
     "start-week-13/scripts/check_prices.py": "e6de0644cf65b2a3ab9bb01976d9781856f5be62dce625edd39d98cc286368a7",
     "start-week-13/scripts/lab_check.py": "1658442ed60087427a67f508a58233c47a5212543790ce8312456d3419b99ca6",
-    "start-week-14/SKILL.md": "f4d6470a554f24e58d2f0e2fee7793667602639b1f7b6a914dd75c349b497956",
+    "start-week-14/SKILL.md": "d6ba361f5c81e047c10c9b4b8152ea13513ef7990d427b0b899250c0c893e4a4",
     "start-week-14/references/build-now.md": "603ecdaf0f290689028fc2d0cea9605e7f2fce2604bbc0c835ce6c160b4ff506",
     "start-week-14/references/code-save.md": "9c291e5296b6c9bbf49b410fe2c501e4bbbbb92291851f031b66cef80b9add76",
     "start-week-14/references/installs.md": "8932b3b50ca5d4e724c655e299452bcf75199ef8267f448180838e8fbd6d59b3",
