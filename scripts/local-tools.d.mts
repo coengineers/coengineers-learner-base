@@ -7,3 +7,8 @@ export function commandOutput(
 ): string | null;
 export function pnpmCommand(announce?: Announce): Command;
 export function supabaseCommand(announce?: Announce): Command;
+export function portProblem(
+  port: number,
+  code?: string,
+  platform?: NodeJS.Platform,
+): string;

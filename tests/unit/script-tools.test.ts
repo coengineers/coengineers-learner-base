@@ -13,6 +13,7 @@ import { expect, it, onTestFinished, vi } from "vitest";
 import { startInBackground } from "../../scripts/background.mjs";
 // @ts-expect-error The scripts are JavaScript tools.
 import { migrationCopyFilter } from "../../scripts/hosted-supabase.mjs";
+import { portProblem } from "../../scripts/local-tools.mjs";
 // @ts-expect-error The scripts are JavaScript tools.
 import { editorCommand } from "../../scripts/open-editor.mjs";
 
@@ -34,6 +35,17 @@ it("chooses the text editor and waits only for the Mac and Linux openers", () =>
     args: [file],
     wait: true,
   });
+});
+
+it("tells a port Windows is keeping from one another program is using", () => {
+  const kept = portProblem(58322, "EACCES", "win32");
+  expect(kept).toContain("Windows is keeping port 58322");
+  expect(kept).toContain("Restart your computer, then run this again.");
+  expect(kept).not.toContain("in use by another program");
+  const busy =
+    "Port 4310 is in use by another program. Close it, or run node scripts/start-local.mjs --stop in the other app's folder.";
+  for (const platform of ["darwin", "linux", "win32"] as const)
+    expect(portProblem(4310, "EADDRINUSE", platform)).toBe(busy);
 });
 
 it.each(["darwin", "win32"])(

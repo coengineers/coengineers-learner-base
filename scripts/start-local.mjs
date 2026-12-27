@@ -15,7 +15,12 @@ import { basename, join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 import { startInBackground } from "./background.mjs";
-import { commandOutput, pnpmCommand, supabaseCommand } from "./local-tools.mjs";
+import {
+  commandOutput,
+  pnpmCommand,
+  portProblem,
+  supabaseCommand,
+} from "./local-tools.mjs";
 
 const windows = process.platform === "win32";
 const webPort = 4310;
@@ -38,14 +43,6 @@ let stopping = false;
 let stopDatabaseRequested = false;
 let finish;
 const finished = new Promise((resolve) => (finish = resolve));
-
-function portClash(port) {
-  return Error(
-    "Port " +
-      port +
-      " is in use by another program. Close it, or run node scripts/start-local.mjs --stop in the other app's folder.",
-  );
-}
 
 function run([file, ...args], more, server = false) {
   const child = spawn(file, [...args, ...more], {
@@ -156,7 +153,7 @@ async function checkPorts(ports, ownedPorts = new Set()) {
             ["EAFNOSUPPORT", "EADDRNOTAVAIL"].includes(error.code)
           )
             continue;
-          throw portClash(port);
+          throw Error(portProblem(port, error.code));
         }
       }
     }),

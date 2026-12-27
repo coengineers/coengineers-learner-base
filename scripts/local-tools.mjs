@@ -54,3 +54,18 @@ export function supabaseCommand(announce = console.log) {
     "This app needs the Supabase CLI. Follow the install steps at https://supabase.com/docs/guides/local-development/cli/getting-started, then try again.",
   );
 }
+
+export function portProblem(port, code, platform = process.platform) {
+  // Windows sets ports aside for itself, often for Hyper-V. Nothing is using them, and a restart usually frees them.
+  if (platform === "win32" && code === "EACCES")
+    return (
+      "Windows is keeping port " +
+      port +
+      " for itself, so your app cannot use it. There is no program to close. Restart your computer, then run this again."
+    );
+  return (
+    "Port " +
+    port +
+    " is in use by another program. Close it, or run node scripts/start-local.mjs --stop in the other app's folder."
+  );
+}
