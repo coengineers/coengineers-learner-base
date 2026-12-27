@@ -308,8 +308,7 @@ function update() {
     ],
     { env: named ? {} : identity },
   ).trim();
-  const branch =
-    "base-update-" + new Date().toISOString().slice(0, 19).replace(/\D/g, "");
+  const branch = "base-update-" + new Date().toISOString().replace(/\D/g, "");
   const changed = [...changesBetween("HEAD", commit).keys()];
   git("switch", "--quiet", "-c", branch, commit);
   try {
