@@ -15,4 +15,6 @@ It is there: this copy was made before 1.0.1, and its upload can never finish. E
 
 `node scripts/deploy-hosted.mjs back` puts back the version before. It stops, with nothing changed, when that version is from before the app moved to its own address. Then the way back is the earlier code: put it back on this computer, run the checks, and `deploy` it with its own yes.
 
+It also stops while a move to a new address is half done. Run `domain` again to finish the move, on the yes the founder already gave for it. A new address can take a few minutes to answer.
+
 After going back, an address change waits for the next `deploy`. The step says so.
