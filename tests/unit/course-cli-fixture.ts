@@ -261,9 +261,14 @@ if (name === "wrangler") {
       process.exit(1);
     }
     state.live = fake.second;
+    state.wentBack = false;
     save();
   }
   if (a === "secret") {
+    if (state.wentBack) {
+      console.error("Secret edit failed. The latest version of your Worker isn't currently deployed.");
+      process.exit(1);
+    }
     // As the real one does: given a name and an environment, it adds the environment to the name.
     const worker = option("--name") + (args.includes("--env") ? "-" + option("--env") : "");
     assert.match(worker, /^test-(staging|production)$/);
@@ -287,6 +292,7 @@ if (name === "wrangler") {
   if (a === "rollback") {
     assert.ok(args.includes("--yes"));
     state.live = b;
+    state.wentBack = true;
     save();
   }
 }

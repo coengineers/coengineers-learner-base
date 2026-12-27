@@ -526,6 +526,64 @@ describe("hosted app commands", () => {
     },
   );
 
+  it("goes back on a live app with its own address, but never past the address change", () => {
+    const own = "https://custom.example.test";
+    fixture.setup("production", {
+      domain: "custom.example.test",
+      address: own,
+      versions: [
+        {
+          id: fake.first,
+          date: "2026-12-01",
+          note: "App update",
+          address: "https://test-production.example.test",
+        },
+        {
+          id: fake.second,
+          date: "2026-12-02",
+          note: "Custom domain",
+          address: own,
+        },
+        {
+          id: fake.third,
+          date: "2026-12-03",
+          note: "App update",
+          address: own,
+        },
+      ],
+    });
+    fixture.state({ live: fake.third });
+    passes(fixture.hosted("back", "production", "--yes"));
+    const back = fixture.settings();
+    expect(back.production.versions.at(-1).id).toBe(fake.second);
+
+    const further = fixture.hosted("back", "production", "--yes");
+    expect(further.status).toBe(1);
+    expect(output(further)).toContain(
+      "The earlier version is from before your app moved to " +
+        own +
+        ", so it cannot be put back. Nothing was changed.",
+    );
+    const moved = fixture.hosted(
+      "domain",
+      "production",
+      "--domain",
+      "other.example.test",
+      "--yes",
+    );
+    expect(moved.status).toBe(1);
+    expect(output(moved)).toContain(
+      "Run the deploy step before you change the address. Nothing was changed.",
+    );
+    expect(fixture.settings()).toEqual(back);
+    const calls = fixture.calls();
+    expect(calls.filter((c: string) => c.includes(" rollback "))).toHaveLength(
+      1,
+    );
+    expect(calls.some((c: string) => c.includes(" triggers "))).toBe(false);
+    expect(calls.some((c: string) => c.includes(" secret "))).toBe(false);
+  });
+
   it("attaches a live custom domain and points email and Stripe back to it", () => {
     fixture.setup("production", { stripeWebhookEndpointId: "we_FAKE" });
     fixture.state({
