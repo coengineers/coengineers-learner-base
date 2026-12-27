@@ -621,7 +621,10 @@ describe("hosted app commands", () => {
     expect(fixture.settings().production).not.toHaveProperty("movingTo");
   });
 
-  it("lets the address change run after a deploy that did not pass its checks", () => {
+  it("lets the address change run after a deploy that did not pass its checks", ({
+    skip,
+  }) => {
+    skip(windows, needsShellTools);
     const old = "https://test-production.example.test";
     fixture.setup("production", { address: old, wentBack: true });
     fixture.state({ live: fake.first, notReady: old });
