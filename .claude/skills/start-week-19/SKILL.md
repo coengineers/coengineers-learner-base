@@ -123,7 +123,7 @@ Prepare these files, then follow “Show both saves” in `references/code-save.
 ## What we built
 ## How it works        (plain words, no code)
 ## What I learnt
-## What broke and how we fixed it
+## What broke and how we fixed it   (only what you saw fail)
 ## Screens             (the page link)
 ## Next: epic 7
 ```

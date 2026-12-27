@@ -100,7 +100,7 @@ For the app check, use `app --record <absolute week-15 folder>/app.json --page 1
 ## What we built
 ## How it works        (plain words, no code)
 ## What I learnt
-## What broke and how we fixed it
+## What broke and how we fixed it   (only what you saw fail)
 ## Screens             (the page link; none: docs/week-15.html in my app's folder)
 ## Next: epic 3
 ```
