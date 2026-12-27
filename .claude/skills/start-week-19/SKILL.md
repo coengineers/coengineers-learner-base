@@ -25,7 +25,7 @@ This week runs in Claude Code, in the founder's app folder. If you cannot run co
 
 "This week runs in Claude Code. Open the Claude desktop app, choose Code, open your app folder and type `start week 19`."
 
-Otherwise, before your first reply, read: `references/session-rules.md` (how you sound and what is never said; its vault search and five turns are replaced by this file), `references/code-save.md` (starting the app, both saves) and, if Build Now tools are here, `references/build-now.md`. No `scripts/background.mjs` in the app: before anything else, follow "Start the app" in `code-save.md`.
+Otherwise, before your first reply, read: `references/session-rules.md` (how you sound and what is never said; its vault search and five turns are replaced by this file), `references/code-save.md` (starting the app, both saves), `references/going-online.md` (older copies, going back) and, if Build Now tools are here, `references/build-now.md`. No `scripts/background.mjs` in the app: before anything else, follow "Start the app" in `code-save.md`.
 
 - **Outcome:** the app at a private staging address, tested there.
 - **Artifact:** a page of screenshots of every journey at the staging address.

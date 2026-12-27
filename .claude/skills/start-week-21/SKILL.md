@@ -25,7 +25,7 @@ This week runs in Claude Code, in the founder's app folder. If you cannot run co
 
 "This week runs in Claude Code. Open the Claude desktop app, choose Code, open your app folder and type `start week 21`."
 
-Otherwise, before your first reply, read: `references/session-rules.md` (how you sound; its vault search and five turns are replaced by this file), `references/code-save.md` (starting the app, both saves) and, if Build Now tools are here, `references/build-now.md`. No `scripts/background.mjs` in the app: before anything else, follow "Start the app" in `code-save.md`.
+Otherwise, before your first reply, read: `references/session-rules.md` (how you sound; its vault search and five turns are replaced by this file), `references/code-save.md` (starting the app, both saves), `references/going-online.md` (older copies, going back) and, if Build Now tools are here, `references/build-now.md`. No `scripts/background.mjs` in the app: before anything else, follow "Start the app" in `code-save.md`.
 
 - **Outcome:** the app live at the founder's own address.
 - **Artifact:** a page of screenshots of a new member joining at that address.
@@ -89,7 +89,7 @@ My app is live at my own address, I can join it as a new member and use it, and 
    - `create`: the live app's own hosted Supabase project, in London, apart from staging. Already recorded in `hosted.json`: say so and skip it.
    - `database`: a backup of the live data first, then the app's database changes, on the live project only.
    - `deploy`: the live app, with live payments. It sends the keys to Cloudflare's settings and deletes the key file. It ends "Your live app is running: <address>".
-   - `domain --domain <domain>`: the live app at the founder's own domain (it must be in the same Cloudflare account), with sign-in and payments moved to it. It needs the live key again: open the key file as in step 2 first.
+   - `domain --domain <domain>`: the live app at the founder's own domain (it must be in the same Cloudflare account), with sign-in and payments moved to it. It needs the live key again, as in step 2.
 6. **The join.** "Open <your address> signed out, join as a new member and use the app. Paying here is a real charge on your card: stop at the payment page, or pay and refund yourself in Stripe under **Payments**. Tell me how it went." Ask whether the sign-up email arrived. Supabase's own sender reaches only your Supabase team, so nobody else can finish joining until step 8.
 7. **The way back.** Write in `production.md` the version whose join passed. A live change breaks the join and an earlier version's join passed: "Shall I put back the version that worked?" On yes, `back --yes`, check the address answers, ask them to try the join again, and name the version running. No version's join has passed: the way back is not proven, and the week stays open.
 8. **Sign-up emails for real members**, once the live app answers at the domain: part 2 of `references/going-live.md`.
