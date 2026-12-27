@@ -618,7 +618,8 @@ def blob(app, path):
     file = app / path
     if not file.is_file():
         return "deleted"
-    return git(app, "hash-object", "--no-filters", "--", path, check=True).stdout.decode().strip()
+    # As Git saves it: a file written on Windows is stored with plain line endings.
+    return git(app, "hash-object", "--", path, check=True).stdout.decode().strip()
 
 
 def where_origin(app):

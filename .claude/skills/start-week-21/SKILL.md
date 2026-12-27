@@ -25,7 +25,7 @@ This week runs in Claude Code, in the founder's app folder. If you cannot run co
 
 "This week runs in Claude Code. Open the Claude desktop app, choose Code, open your app folder and type `start week 21`."
 
-Otherwise, before your first reply, read: `references/session-rules.md` (how you sound; its vault search and five turns are replaced by this file), `references/code-save.md` (starting the app, both saves) and, if Build Now tools are here, `references/build-now.md`.
+Otherwise, before your first reply, read: `references/session-rules.md` (how you sound; its vault search and five turns are replaced by this file), `references/code-save.md` (starting the app, both saves) and, if Build Now tools are here, `references/build-now.md`. No `scripts/background.mjs` in the app: before anything else, follow "Start the app" in `code-save.md`.
 
 - **Outcome:** the app live at the founder's own address.
 - **Artifact:** a page of screenshots of a new member joining at that address.
@@ -39,7 +39,7 @@ The founder does not type commands or read code. You run every command and never
 1. **The vault.** Its address is in the app's `docs/vault.txt`. Not there: give the opening from what the app holds, with "Please paste your vault's address from GitHub, so I can read your plan." as its last line, then read it; the address goes in `docs/vault.txt` in this week's app save. Read from main (the GitHub connector, or `gh` as `code-save.md` says): `prd.md` (Epic 8), `what-i-learnt-epic-7.md`, `staging.md` (What runs where, How a change gets to staging), `hardening.md` (Security checks, Still to watch), `offer-facts.md` (Price and terms), `design.md`, `README.md` (My app).
 2. **The app.** `docs/epics/epic-7/`, `docs/DEVELOPING.md` (Going live), `docs/RECOVERY.md` (How to go back), `hosted.json`, `payments.json`.
 3. **Docker.** `docker info`, on its own. Not running: "Open Docker Desktop, then tell me." goes after the opening, as its last line.
-4. **Start the app** so it keeps running after your reply: `node scripts/start-local.mjs --background` (no `scripts/background.mjs`: "Start the app" in `code-save.md`). Wait until `.local/start.log` says "Your app is running"; an error line in the log, or nothing after five minutes: follow "When something fails".
+4. **Start the app** so it keeps running after your reply: `node scripts/start-local.mjs --background` (older copy: as above). Wait until `.local/start.log` says "Your app is running"; an error line in the log, or nothing after five minutes: follow "When something fails".
 5. **Build Now**, only if its tools are here: find the Week 21 task by `build-now.md`.
 6. **Week 20 first.** `hardening.md` has a member-data item under "Still to watch", or there is no `hardening.md`: your first reply is only "Hi <first name>. Your app still has a gap between members from Week 20, so it can't go live yet. Week 20 is still open." and nothing else this session. No staging address in `hosted.json`: nothing goes live this week; say so in one line after the opening, and the run builds the page from this computer and saves what is left.
 

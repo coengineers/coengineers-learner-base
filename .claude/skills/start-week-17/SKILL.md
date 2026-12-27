@@ -27,7 +27,7 @@ This week runs in Claude Code, in the founder's app folder. If you cannot run co
 
 "This week runs in Claude Code. Open the Claude desktop app, choose Code, open your app folder and type `start week 17`."
 
-Otherwise, before your first reply, read: `references/session-rules.md` (how you sound; its vault search and five turns are replaced by this file), `references/code-save.md` (starting the app, both saves) and, if Build Now tools are here, `references/build-now.md`.
+Otherwise, before your first reply, read: `references/session-rules.md` (how you sound; its vault search and five turns are replaced by this file), `references/code-save.md` (starting the app, both saves) and, if Build Now tools are here, `references/build-now.md`. No `scripts/background.mjs` in the app: before anything else, follow "Start the app" in `code-save.md`.
 
 - **Outcome:** members pay, get in, and lose access when they stop, in test mode.
 - **Artifact:** a screenshots page of paying, getting in, cancelling and being locked out.
@@ -41,7 +41,7 @@ The founder does not type commands or read code. You run every command and never
 1. **The vault.** Its address is in the app's `docs/vault.txt`. If it is missing, give the opening without the vault's lines, then ask once, as its last line: "Please paste your vault's address from GitHub, so I can read your plan." Read it once they do and bring epic 4 into round 1; the address goes in `docs/vault.txt` in this week's app save. Read from main with the GitHub connector if its tools are here, otherwise with `gh` as `code-save.md` says: `prd.md` (Epic 4), `what-i-learnt-epic-3.md` (What we built), `offer-facts.md` (Price and terms), `founding-members.md` (What a yes gets), `design.md` and `README.md` (My app).
 2. **The app.** `docs/epics/epic-2/` and `docs/epics/epic-3/` (their done tests), `tests/e2e/journeys/`, `docs/EXTENDING.md`, `docs/PAYMENTS.md`, `payments.json`.
 3. **Docker.** Run `docker info`. If it is not running: "Open Docker Desktop, then tell me." is the opening's last line; wait until it is running.
-4. **Start the app**, once Docker runs, so it keeps running after your reply: `node scripts/start-local.mjs --background` (no `scripts/background.mjs`: "Start the app" in `code-save.md`). Do not wait for it before the opening; before you build, check `.local/start.log` says "Your app is running". Refused, an error line in the log, or nothing after five minutes: the opening still comes first, then "When something fails".
+4. **Start the app**, once Docker runs, so it keeps running after your reply: `node scripts/start-local.mjs --background` (older copy: as above). Do not wait for it before the opening; before you build, check `.local/start.log` says "Your app is running". Refused, an error line in the log, or nothing after five minutes: the opening still comes first, then "When something fails".
 5. **Build Now**, only if its tools are here: find the Week 17 task by `build-now.md`.
 
 ## 1. Session
